@@ -4,7 +4,7 @@ Offline Android revision app for pharmacy in Tanzania, built around the Standard
 
 - **Revise by disease:** overview, causes, risk factors, pathophysiology, signs and symptoms, investigations, non-drug and drug treatment, special groups, danger signs, pharmacist advice, exam pearls, and "what changed from 2021".
 - **Revise by drug:** class, NEMLIT level, mechanism, uses, dosing, contraindications, side effects, drug–drug and food interactions, pregnancy/renal/hepatic notes, monitoring, counselling, storage.
-- **Daily course:** one short lesson a day (about 530 in total) covering every disease, drug, law topic and clinical case in order, with a quick check and a "Did you know?" fact, plus an optional **daily reminder notification**.
+- **Wow of the day:** one surprising fact a day in random order (120 items, about 4 months; missed days are skipped), with an "Explore more" button to the full topic and a quick question, plus an optional **daily reminder notification**.
 - **Practice:** quizzes (hand-written MCQs plus questions generated from the data), a **timed mock exam**, **calculations practice**, **clinical cases**, a **pharmacy law** hub, and **spaced-repetition flashcards**.
 - **Tools:** an interaction checker, dose calculators, a NEMLIT 2021 browser, class notes offline, bookmarks, personal notes, progress tracking, exam countdown, and light/dark themes.
 

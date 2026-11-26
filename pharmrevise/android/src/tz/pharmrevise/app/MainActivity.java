@@ -143,6 +143,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void updateReminderTexts(String title, String todayBody, String nextBody, String date) {
+            Reminders.saveTexts(MainActivity.this, title, todayBody, nextBody, date);
+        }
+
+        @JavascriptInterface
         public void testNotification(String title, String body) {
             Reminders.show(MainActivity.this, title, body);
         }

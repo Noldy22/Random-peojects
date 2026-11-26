@@ -19,7 +19,8 @@
     var s = A.S(), total = A.DIS.length + A.DRUGS.length;
     var studied = Object.keys(s.studied).length, pct = Math.round(100 * studied / total);
     var acc = s.quiz.answered ? Math.round(100 * s.quiz.correct / s.quiz.answered) + "%" : "—";
-    var t = Course.today(), L = t.lesson, fact = Course.factOfDay();
+    var w = Daily.today(), wl = Daily.link(w);
+    Daily.markViewed();
     var dueCount = Quiz.due(Quiz.cards()).filter(function (c) { return s.cards[c.id]; }).length;
     var exam = s.settings.examDate ? Math.ceil((new Date(s.settings.examDate) - new Date(Store.today())) / 86400000) : null;
     var recent = s.recent.slice(0, 4).map(function (k) {
@@ -33,13 +34,11 @@
       "<div class='chipstat'><b>" + studied + "</b><span>topics studied</span></div>" +
       "<div class='chipstat'><b>" + acc + "</b><span>quiz accuracy</span></div></div></div>" +
       "<div class='search-box'>" + ic("search", 18) + "<input class='search' id='homeSearch' placeholder='Search diseases, drugs, NEMLIT, notes…' enterkeyhint='search'></div>" +
-      A.secTitle("Today's lesson", "#/course", "Course map") +
-      "<a class='lesson-card" + (t.doneToday ? " done" : "") + "' href='#/lesson/" + L.n + "'><span class='kicker'>" + ic("calendar", 14) + " Day " + (L.n + 1) +
-      " of " + t.total + " · " + L.kind + "</span><h3>" + esc(L.title) + "</h3><div class='small muted' style='max-width:80%'>" +
-      (t.doneToday ? "Done for today — great work! Tap to review or learn one more." : "About 3–5 minutes · short lesson + 3 quick questions") +
-      "</div><span class='go'>" + ic(t.doneToday ? "check" : "play", 20) + "</span></a>" +
-      (fact ? "<div class='fact' style='margin-top:12px'><div class='kicker'>" + ic("sparkle", 14) + " Did you know?</div><p>" + esc(fact.text) + "</p>" +
-        (fact.topic && (A.drugById[fact.topic] || A.disById[fact.topic]) ? "<a class='small' href='#/" + (A.drugById[fact.topic] ? "drug/" : "disease/") + fact.topic + "'>Learn more →</a>" : "") + "</div>" : "") +
+      A.secTitle("Wow of the day", "#/daily", "Past wows") +
+      "<div class='wow'><div class='kicker'>" + ic("sparkle", 14) + " Wow of the day · " + Daily.seenCount() + " of " + Daily.total + " discovered</div>" +
+      "<h3>" + esc(w.title || "Did you know?") + "</h3><p>" + esc(w.text) + "</p>" +
+      "<div class='actions'>" + (wl ? "<a class='btn primary' style='flex:1' href='" + wl + "'>" + ic("search", 16) + " Explore more</a>" : "") +
+      "<a class='btn' href='#/daily'>" + ic("quiz", 16) + " Test me</a></div></div>" +
       (exam !== null && exam >= 0 ? "<div class='card countdown'>" + "<span class='bubble' style='--h:20'>" + ic("timer", 21) + "</span><div><b>" + exam + "</b> day(s) to your exam<div class='small muted'>" +
         esc(s.settings.examName || "Exam") + " · keep your streak going</div></div><span class='spacer'></span><a class='btn' href='#/exam'>Mock exam</a></div>" : "") +
       A.secTitle("Study tools") +
@@ -289,7 +288,7 @@
 
   function progress() {
     A.setTitle("My progress", true);
-    var s = A.S(), bt = s.quiz.byTopic, cs = Course.state(), total = Course.lessons().length;
+    var s = A.S(), bt = s.quiz.byTopic, seen = Daily.seenCount(), total = Daily.total;
     var studiedD = A.DIS.filter(function (z) { return s.studied[A.key("disease", z.id)]; }).length;
     var studiedG = A.DRUGS.filter(function (d) { return s.studied[A.key("drug", d.id)]; }).length;
     var cats = A.groupBy(A.DIS, function (z) { return z.category; }).map(function (g) {
@@ -304,10 +303,10 @@
     var hist = s.quiz.history.slice(0, 10).map(function (h) {
       return "<li><div class='item'><div class='t'><b>" + esc(h.label) + "</b><small>" + new Date(h.t).toLocaleDateString() + "</small></div><span class='badge'>" + h.score + "/" + h.n + "</span></div></li>";
     }).join("");
-    A.view().innerHTML = "<div class='card'><div class='stats'><div class='stat'><b>" + cs.next + "</b><span class='small muted'>lessons of " + total + "</span></div>" +
+    A.view().innerHTML = "<div class='card'><div class='stats'><div class='stat'><b>" + seen + "</b><span class='small muted'>wows of " + total + "</span></div>" +
       "<div class='stat'><b>" + studiedD + "</b><span class='small muted'>diseases studied</span></div>" +
       "<div class='stat'><b>" + studiedG + "</b><span class='small muted'>drugs studied</span></div></div>" +
-      "<div class='progress' style='margin-top:10px'><i style='width:" + Math.round(100 * cs.next / total) + "%'></i></div><div class='small muted center'>Daily course " + Math.round(100 * cs.next / total) + "% complete · " + Store.streak() + "-day streak</div></div>" +
+      "<div class='progress' style='margin-top:10px'><i style='width:" + Math.round(100 * seen / total) + "%'></i></div><div class='small muted center'>" + Math.round(100 * seen / total) + "% of daily wows discovered · " + Store.streak() + "-day streak</div></div>" +
       "<div class='card'><h2>Diseases studied by category</h2>" + cats + "</div>" +
       "<div class='card'><h2>Weakest quiz topics</h2>" + (weak ? "<ul class='list'>" + weak + "</ul><a class='btn primary block' href='#/quizrun/weak/x'>Practise weak topics</a>" : "<p class='muted'>Answer some quizzes to see this.</p>") + "</div>" +
       (hist ? "<div class='card'><h2>Recent quizzes & exams</h2><ul class='list'>" + hist + "</ul></div>" : "");
@@ -317,8 +316,8 @@
   function more() {
     A.setTitle("More", false);
     var rows = [
-      ["#/course", "calendar", 168, "Daily course", "Your step-by-step learning path"],
-      ["#/reminders", "bell", 40, "Reminders", "Daily notification for your lesson"],
+      ["#/daily", "sparkle", 40, "Wow of the day", "Something new and surprising every day"],
+      ["#/reminders", "bell", 40, "Reminders", "Daily notification with your wow"],
       ["#/notes", "notes", 200, "My class notes", "Offline copies of your Drive notes"],
       ["#/nemlit", "list", 210, "NEMLIT 2021 browser", "Medicines, forms and levels of use"],
       ["#/law", "law", 250, "Pharmacy law", "Flashcards, quiz and notes"],
@@ -327,7 +326,7 @@
       ["#/tools", "flask", 120, "Dose calculators", "Paediatric, ALu, artesunate, TB, CrCl…"],
       ["#/interactions", "alert", 5, "Interaction checker", "Drug–drug and food"],
       ["#/bookmarks", "bookmark", 300, "Bookmarks & my notes", "Saved topics"],
-      ["#/progress", "chart", 150, "My progress", "Course, studied topics, quiz performance"],
+      ["#/progress", "chart", 150, "My progress", "Wows discovered, studied topics, quiz performance"],
       ["#/settings", "settings", 220, "Settings", "Theme, text size, exam date, backup"],
       ["#/about", "info", 190, "About & sources", "Editions, disclaimer"]
     ];
@@ -367,8 +366,8 @@
   function about() {
     A.setTitle("About & sources", true);
     var c = A.META.counts;
-    A.view().innerHTML = "<div class='card md'><h2>PharmRevise TZ v1.1</h2><p>An offline revision companion for pharmacy in Tanzania: revise by disease or by drug, learn a little every day, test yourself, and keep your class notes in your pocket.</p>" +
-      "<h3>Content</h3><ul><li>" + c.diseases + " disease topics and " + c.drugs + " drug monographs</li><li>" + Course.lessons().length + " daily lessons and " + c.facts + " “Did you know?” facts</li><li>" + c.mcqs + " exam-style MCQs, " + c.cases + " clinical cases, " + c.law + " law flashcards, plus auto-generated questions</li><li>" + c.nemlit + " NEMLIT 2021 entries and " + c.notes + " class-note documents</li></ul>" +
+    A.view().innerHTML = "<div class='card md'><h2>PharmRevise TZ v1.2</h2><p>An offline revision companion for pharmacy in Tanzania: revise by disease or by drug, discover something new every day, test yourself, and keep your class notes in your pocket.</p>" +
+      "<h3>Content</h3><ul><li>" + c.diseases + " disease topics and " + c.drugs + " drug monographs</li><li>" + c.facts + " “Wow of the day” items in random order</li><li>" + c.mcqs + " exam-style MCQs, " + c.cases + " clinical cases, " + c.law + " law flashcards, plus auto-generated questions</li><li>" + c.nemlit + " NEMLIT 2021 entries and " + c.notes + " class-note documents</li></ul>" +
       "<h3>Sources & editions</h3><ul>" +
       "<li><b>STG/NEMLIT 7th Edition (2026)</b> — green-badge topics come from your class notes, written from the 7th Edition, including “what changed from 2021”.</li>" +
       "<li><b>STG/NEMLIT 6th Edition (2021)</b> — supplied the NEMLIT list and Chapter 1. Amber-badge topics follow the 2021 STG, WHO/IMCI and national programme guidelines — verify against the 7th Edition.</li>" +

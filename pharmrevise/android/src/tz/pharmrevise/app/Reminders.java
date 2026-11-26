@@ -10,10 +10,13 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 /**
- * Daily lesson reminder: stores the chosen time and text, schedules the next alarm and posts the
+ * Daily "Wow of the day" reminder: stores the chosen time and text, schedules the next alarm and posts the
  * notification. Compiled against API 23, so API 26+ notification channels are used via reflection.
  */
 final class Reminders {
@@ -40,7 +43,17 @@ final class Reminders {
     }
 
     static void saveText(Context c, String title, String body) {
-        prefs(c).edit().putString("title", title).putString("body", body).apply();
+        prefs(c).edit().putString("title", title).putString("body", body).remove("textDate").apply();
+    }
+
+    /** Text for a reminder firing today vs on a later day (the app picks the item when opened). */
+    static void saveTexts(Context c, String title, String todayBody, String nextBody, String date) {
+        prefs(c).edit().putString("title", title).putString("body", todayBody)
+                .putString("nextBody", nextBody).putString("textDate", date).apply();
+    }
+
+    private static String today() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
 
     static String statusJson(Context c) {
@@ -101,8 +114,8 @@ final class Reminders {
         try {
             Class<?> chCls = Class.forName("android.app.NotificationChannel");
             Object ch = chCls.getConstructor(String.class, CharSequence.class, int.class)
-                    .newInstance(CHANNEL, "Daily lesson reminders", 3 /* IMPORTANCE_DEFAULT */);
-            chCls.getMethod("setDescription", String.class).invoke(ch, "Your daily PharmRevise lesson and streak");
+                    .newInstance(CHANNEL, "Wow of the day reminders", 3 /* IMPORTANCE_DEFAULT */);
+            chCls.getMethod("setDescription", String.class).invoke(ch, "Your daily PharmRevise wow");
             NotificationManager.class.getMethod("createNotificationChannel", chCls).invoke(nm, ch);
         } catch (Exception ignored) {
         }
@@ -115,7 +128,12 @@ final class Reminders {
         ensureChannel(c, nm);
         SharedPreferences p = prefs(c);
         if (title == null) title = p.getString("title", "Your daily lesson is ready");
-        if (body == null) body = p.getString("body", "Open PharmRevise TZ to learn something new today.");
+        if (body == null) {
+            String date = p.getString("textDate", null);
+            boolean sameDay = date == null || date.equals(today());
+            body = sameDay ? p.getString("body", null) : p.getString("nextBody", p.getString("body", null));
+            if (body == null) body = "Open PharmRevise TZ to discover something new today.";
+        }
 
         Intent open = new Intent(c, MainActivity.class)
                 .putExtra(EXTRA_ROUTE, "/daily")

@@ -336,7 +336,7 @@
     step();
   }
   function caseView(id) {
-    var c = Course.caseById(id);
+    var c = Daily.caseById(id);
     if (!c) return A.go("#/cases");
     A.setTitle(c.title, true);
     var box = A.view();
@@ -361,129 +361,44 @@
       A.secTitle("Quick reference") + A.EX.law.map(function (c) { return A.sec(esc(c.front), A.ul(c.back), { icon: "law" }); }).join("");
   }
 
-  // ---------- daily course ----------
-  function lessonContent(L) {
-    var z, d;
-    if (L.type === "meet" || L.type === "treat" || L.type === "counsel") {
-      z = A.disById[L.id];
-      var n7 = z.source === "notes7";
-      if (L.type === "meet") {
-        return "<div class='md'>" + (n7 ? A.md(z.intro) : "<p>" + MD.inline(z.summary || "") + "</p>") + "</div>" +
-          A.sec("Key features", n7 ? (z.signsMd ? "<h4>Signs</h4>" + A.md(z.signsMd) : "") + (z.symptomsMd ? "<h4>Symptoms</h4>" + A.md(z.symptomsMd) : "") : A.ul(z.features), { icon: "eye", open: true }) +
-          A.sec("Causes & risk factors", n7 ? A.md(z.etiologyMd) + A.md(z.riskMd) : A.ul(z.causes) + A.ul(z.risk), { icon: "bug" }) +
-          A.sec("Investigations", A.ul(z.investigations), { icon: "search" });
-      }
-      if (L.type === "treat") {
-        return A.sec("Non-drug management", n7 ? A.md(z.nonpharmMd) : A.ul(z.nonpharm), { icon: "heart", open: true }) +
-          A.sec("Drug treatment", n7 ? A.md(z.pharmMd) : A.ul(z.treatment), { icon: "pill", open: true }) +
-          A.sec("Special groups", A.ul(z.special), { icon: "baby" });
-      }
-      return A.sec("Pharmacist advice to the patient", A.ul(z.advice), { icon: "info", cls: "advice", open: true }) +
-        A.sec("Danger signs & referral", A.ul(z.danger), { icon: "alert", cls: "alert", open: true }) +
-        A.sec("Exam pearls", A.ul(z.pearls), { icon: "star", cls: "pearl", open: true }) +
-        A.sec("What changed from 2021", z.changes ? A.md(z.changes) : "", { icon: "swap", cls: "changes" });
-    }
-    if (L.type === "drug") {
-      d = A.drugById[L.id];
-      var ddi = (d.ddi || []).filter(function (x) { return x.with; }).slice(0, 4).map(function (x) {
-        return "<div class='ddi'><b>" + esc(x.with) + "</b>" + esc(x.effect) + (x.action ? "<div class='act2'><b>What to do:</b> " + esc(x.action) + "</div>" : "") + "</div>";
-      }).join("");
-      var food = (d.food || []).filter(function (x) { return x.with; }).slice(0, 3).map(function (x) {
-        return "<div class='ddi food'><b>" + esc(x.with) + "</b>" + esc(x.effect) + (x.action ? "<div class='act2'><b>What to do:</b> " + esc(x.action) + "</div>" : "") + "</div>";
-      }).join("");
-      return "<div class='card'><dl class='kv'><dt>Class</dt><dd>" + esc(d.class) + "</dd><dt>NEMLIT</dt><dd>" + esc(d.nemlit || "—") + "</dd></dl></div>" +
-        A.sec("How it works", "<p>" + MD.inline(d.moa || "") + "</p>", { icon: "flask", open: true }) +
-        A.sec("Used for", A.ul(d.uses), { icon: "target", open: true }) +
-        A.sec("Key doses", A.ul(d.dose), { icon: "calc" }) +
-        A.sec("Main side effects", A.ul((d.se || []).slice(0, 5)), { icon: "alert" }) +
-        A.sec("Interactions to remember", ddi + food, { icon: "swap", cls: "alert", open: true }) +
-        A.sec("Tell the patient", A.ul(d.advice), { icon: "info", cls: "advice", open: true }) +
-        A.sec("Exam pearls", A.ul(d.pearls), { icon: "star", cls: "pearl" });
-    }
-    if (L.type === "law") {
-      return L.cards.map(function (c) { return A.sec(esc(c.front), A.ul(c.back), { icon: "law", open: true }); }).join("");
-    }
-    return "";
-  }
-  function lessonLink(L) {
-    if (L.type === "drug") return "#/drug/" + L.id;
-    if (L.type === "law") return "#/law";
-    if (L.type === "case") return "#/cases";
-    return "#/disease/" + L.id;
+  // ---------- wow of the day ----------
+  function wowCard(w, big) {
+    var link = Daily.link(w);
+    return "<div class='wow" + (big ? " big" : "") + "'><div class='kicker'>" + ic("sparkle", 14) + " Wow of the day</div><h3>" + esc(w.title || "Did you know?") + "</h3><p>" + esc(w.text) + "</p>" +
+      (link ? "<a class='btn primary block' href='" + link + "'>" + ic("search", 16) + " Explore more about this</a>" : "") + "</div>";
   }
 
-  function lesson(n) {
-    n = +n;
-    var all = Course.lessons(), L = all[n];
-    if (!L) return A.go("#/course");
-    A.setTitle("Day " + (n + 1), true);
-    if (!Course.isUnlocked(n)) {
-      A.view().innerHTML = A.empty("lock", "This lesson unlocks after you finish the earlier ones.") + "<a class='btn primary block' href='#/lesson/" + Course.state().next + "'>Go to my next lesson</a>";
-      return;
-    }
+  function daily(id) {
+    var w = id ? Daily.item(id) : Daily.today();
+    if (!w) return A.go("#/daily");
+    Daily.markViewed();
+    A.setTitle("Wow of the day", true);
     var box = A.view();
-    function header(stepIdx) {
-      return "<div class='lesson-steps'>" + [0, 1, 2].map(function (k) { return "<i class='" + (k <= stepIdx ? "on" : "") + "'></i>"; }).join("") + "</div>" +
-        "<span class='badge'>" + ic("calendar", 12) + " Day " + (n + 1) + " · " + L.kind + "</span><h2 style='font-size:1.3rem;margin:8px 0 12px'>" + esc(L.title) + "</h2>";
-    }
-    function finish(extra) {
-      var wasDone = !!Course.state().done[n];
-      Course.complete(n);
+    var hist = Daily.history().filter(function (h) { return h.item.id !== w.id; }).slice(0, 40);
+    box.innerHTML = "<div class='small muted center' style='margin:4px 0 10px'>" + Daily.seenCount() + " of " + Daily.total + " discovered · " + ic("flame", 13) + " " + Store.streak() + "-day streak</div>" +
+      wowCard(w, true) +
+      "<div class='card' id='tq'></div>" +
+      "<button class='btn block' id='another'>" + ic("sparkle", 16) + " Show me another wow</button>" +
+      (hist.length ? A.secTitle("Past discoveries") + "<div class='list-card'><ul class='list'>" + hist.map(function (h) {
+        return "<li><a href='#/wow/" + h.item.id + "'><span class='avatar' style='--h:40'>" + ic("sparkle", 18) + "</span><div class='t'><b>" + esc(h.item.title || h.item.text.slice(0, 50)) +
+          "</b><small>" + esc(h.day) + "</small></div>" + ic("chevron", 16, "chev") + "</a></li>";
+      }).join("") + "</ul></div>" : "");
+    // one quick question on the same topic
+    var qs = w.topic === "law" ? Quiz.build({ type: "law" }, 1)
+      : A.drugById[w.topic] ? Quiz.build({ type: "drug", id: w.topic }, 1)
+      : A.disById[w.topic] ? Quiz.build({ type: "disease", id: w.topic }, 1) : [];
+    var tq = A.$("#tq");
+    if (qs.length) {
+      tq.insertAdjacentHTML("beforebegin", A.secTitle("Test yourself"));
+      A.mcq(tq, qs[0], function (ok) { Store.recordAnswer(qs[0].topic, ok); Store.markDay(); Store.save(); });
+    } else tq.remove();
+    A.$("#another").addEventListener("click", function () {
+      Daily.another();
       Reminder.refreshText();
-      var fact = Course.factOfDay(), nextL = all[n + 1];
-      box.innerHTML = header(2) + "<div class='card center'><div style='font-size:2.6rem'>🎉</div><h2>" + (wasDone ? "Lesson reviewed" : "Lesson complete!") + "</h2>" +
-        (extra || "") + "<div class='row' style='justify-content:center;margin-top:6px'><span class='badge warn'>" + ic("flame", 14) + " " + Store.streak() + "-day streak</span>" +
-        "<span class='badge ok'>" + Course.state().next + "/" + all.length + " lessons</span></div></div>" +
-        (fact ? "<div class='fact'><div class='kicker'>" + ic("sparkle", 14) + " Did you know?</div><p>" + esc(fact.text) + "</p></div>" : "") +
-        (nextL ? "<div class='card'><div class='small muted'>Up next · Day " + (n + 2) + "</div><b>" + esc(nextL.title) + "</b><div class='actions'><a class='btn primary' style='flex:1' href='#/lesson/" + (n + 1) +
-          "'>Learn one more</a><a class='btn' href='#/'>Done for today</a></div></div>" : "<div class='card center'><b>You have completed the whole course!</b></div>") +
-        "<a class='btn block ghost' href='" + lessonLink(L) + "'>Open the full topic page</a>";
-    }
-    function check() {
-      var qs = L.type === "law" ? Quiz.build({ type: "law" }, 3) : Quiz.build({ type: L.type === "drug" ? "drug" : "disease", id: L.id }, 3);
-      qs = qs.slice(0, 3);
-      if (!qs.length) return finish();
-      var i = 0, score = 0;
-      (function step() {
-        if (i >= qs.length) return finish("<p class='muted'>Quick check: " + score + "/" + qs.length + " correct</p>");
-        box.innerHTML = header(1) + "<div class='small muted'>Quick check · " + (i + 1) + "/" + qs.length + "</div><div class='card' id='lq'></div>";
-        A.mcq(A.$("#lq"), qs[i], function (ok, p, after) {
-          if (ok) score++;
-          Store.recordAnswer(qs[i].topic, ok); Store.save();
-          after.insertAdjacentHTML("beforeend", "<button class='btn primary block' id='ln' style='margin-top:10px'>Continue " + ic("chevron", 16) + "</button>");
-          A.$("#ln").addEventListener("click", function () { i++; step(); });
-        });
-      })();
-    }
-    if (L.type === "case") {
-      var c = Course.caseById(L.id);
-      box.innerHTML = header(0) + "<div id='cbox'></div>";
-      runCase(c, A.$("#cbox"), function (score) { finish("<p class='muted'>Case score: " + score + "/" + c.steps.length + "</p>"); });
-      return;
-    }
-    box.innerHTML = header(0) + "<div class='lesson-body'>" + lessonContent(L) + "</div>" +
-      "<button class='btn primary block lg' id='toCheck' style='margin-top:14px'>I've read it — quick check " + ic("chevron", 16) + "</button>";
-    A.$("#toCheck").addEventListener("click", function () { window.scrollTo(0, 0); check(); });
-  }
-
-  function course() {
-    A.setTitle("Daily course", true);
-    var all = Course.lessons(), st = Course.state(), showAll = course.all;
-    var from = showAll ? 0 : Math.max(0, st.next - 3), to = showAll ? all.length : Math.min(all.length, st.next + 25);
-    var t = Course.today();
-    A.view().innerHTML = "<div class='card'><div class='row'><span class='bubble' style='--h:168'>" + ic("calendar", 21) + "</span><div class='spacer'><b>" + st.next + " of " + all.length + " lessons done</b>" +
-      "<div class='small muted'>One short lesson a day covers every disease, drug, law topic and case — about " + Math.round(all.length / 30) + " months at one a day.</div></div></div>" +
-      "<div class='progress' style='margin-top:12px'><i style='width:" + Math.round(100 * st.next / all.length) + "%'></i></div>" +
-      "<a class='btn primary block' style='margin-top:12px' href='#/lesson/" + t.lesson.n + "'>" + (t.doneToday ? "Review today's lesson" : "Start today's lesson") + "</a></div>" +
-      "<div class='list-card'>" + all.slice(from, to).map(function (L) {
-        var done = !!st.done[L.n], today = L.n === st.next, locked = !Course.isUnlocked(L.n);
-        return "<a class='course-step" + (done ? " done" : "") + (today ? " today" : "") + (locked ? " locked" : "") + "' href='#/lesson/" + L.n + "' style='color:var(--text)'>" +
-          "<span class='num'>" + (done ? ic("check", 16) : locked ? ic("lock", 14) : L.n + 1) + "</span><div class='t' style='flex:1;min-width:0'><b style='display:block;font-size:.93rem'>" + esc(L.title) +
-          "</b><small class='muted'>Day " + (L.n + 1) + " · " + L.kind + (done ? " · completed " + st.done[L.n] : "") + "</small></div></a>";
-      }).join("") + "</div>" +
-      (showAll ? "" : "<button class='btn block' id='all'>Show the whole course (" + all.length + " lessons)</button>");
-    var b = A.$("#all");
-    if (b) b.addEventListener("click", function () { course.all = true; course(); });
+      if (location.hash === "#/daily") daily(); else A.go("#/daily");
+      window.scrollTo(0, 0);
+    });
+    Store.markDay();
   }
 
   // ---------- reminders ----------
@@ -491,8 +406,8 @@
     A.setTitle("Reminders", true);
     var st = Reminder.status();
     var time = String(st.h).padStart(2, "0") + ":" + String(st.m).padStart(2, "0");
-    A.view().innerHTML = "<div class='card'><div class='row'><span class='bubble' style='--h:40'>" + ic("bell", 21) + "</span><div class='spacer'><b>Daily lesson reminder</b>" +
-      "<div class='small muted'>A notification each day with your next lesson and streak. Tap it to open the lesson.</div></div>" +
+    A.view().innerHTML = "<div class='card'><div class='row'><span class='bubble' style='--h:40'>" + ic("bell", 21) + "</span><div class='spacer'><b>Daily wow reminder</b>" +
+      "<div class='small muted'>A notification each day teasing your Wow of the day. Tap it to open the wow.</div></div>" +
       "<label class='switch'><input type='checkbox' id='en'" + (st.enabled ? " checked" : "") + (A.native ? "" : " disabled") + "><span></span></label></div>" +
       "<label class='f'>Reminder time</label><input class='in' type='time' id='tm' value='" + time + "'" + (A.native ? "" : " disabled") + ">" +
       (A.native ? "<div class='actions'><button class='btn' id='test'>" + ic("bell", 16) + " Send a test notification</button></div>" +
@@ -520,8 +435,8 @@
   A.route(/^\/cases$/, cases, "quiz");
   A.route(/^\/case\/([\w-]+)$/, caseView, "quiz");
   A.route(/^\/law$/, law, "more");
-  A.route(/^\/course$/, course, "home");
-  A.route(/^\/lesson\/(\d+)$/, lesson, "home");
-  A.route(/^\/daily$/, function () { A.go("#/lesson/" + Course.today().lesson.n); }, "home");
+  A.route(/^\/daily$/, function () { daily(); }, "home");
+  A.route(/^\/wow\/([\w-]+)$/, daily, "home");
+  A.route(/^\/(course|lesson\/\d+)$/, function () { A.go("#/daily"); }, "home");
   A.route(/^\/reminders$/, reminders, "more");
 })();

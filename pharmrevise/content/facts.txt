@@ -1,241 +1,601 @@
-# "Did you know?" facts — one is shown each day with the daily lesson. topic links to a disease/drug id.
+# "Wow of the day" items: a catchy headline + 2–3 surprising sentences + the topic to explore. Shown in random order.
 
 === fact: f1
+title: Your headache pill grew on a tree
 topic: aspirin
 text: Aspirin comes from salicin in willow bark — healers chewed willow bark for pain and fever for over 3,000 years before Bayer marketed aspirin in 1899.
 
 === fact: f2
+title: A Nobel Prize hidden in a 1,600-year-old herbal book
 topic: artemether-lumefantrine
 text: Artemisinin was discovered by Chinese scientist Tu Youyou from sweet wormwood (Artemisia annua), inspired by a 1,600-year-old herbal text. She won the 2015 Nobel Prize in Medicine.
 
 === fact: f3
+title: The bitter secret of tonic water
 topic: quinine
 text: Quinine comes from the bark of the South American cinchona tree. Tonic water was originally drunk by colonial officers to take their daily quinine.
 
 === fact: f4
+title: The holiday mistake that changed medicine forever
 topic: amoxicillin
 text: Penicillin was discovered by accident in 1928 when Alexander Fleming noticed mould killing bacteria on a plate he had left out over a holiday.
 
 === fact: f5
+title: From rat poison to life-saving medicine
 topic: warfarin
 text: Warfarin was first used as a rat poison. Its name comes from WARF (Wisconsin Alumni Research Foundation) + "-arin" from coumarin.
 
 === fact: f6
+title: A garden flower that controls the heart
 topic: digoxin
 text: Digoxin comes from the foxglove plant (Digitalis). William Withering described its use for "dropsy" (heart-failure swelling) in 1785.
 
 === fact: f7
+title: Diabetes' favourite drug came from a medieval weed
 topic: metformin
 text: Metformin is derived from guanidine found in French lilac (Galega officinalis), a plant used in medieval Europe to treat frequent urination.
 
 === fact: f8
+title: The painkiller named after the god of dreams
 topic: morphine
 text: Morphine is named after Morpheus, the Greek god of dreams. It was the first alkaloid ever isolated from a plant (opium poppy, 1804).
 
 === fact: f9
+title: Salt, sugar and water: the 20th century's greatest invention?
 topic: ors
 text: The Lancet called oral rehydration therapy "potentially the most important medical advance of the 20th century" — it has saved tens of millions of children from diarrhoea deaths.
 
 === fact: f10
+title: The boy who woke from a diabetic death sentence
 topic: insulin-soluble
 text: Insulin was discovered in 1921 by Banting and Best. Before that, type 1 diabetes was a death sentence within months; the first patient, 14-year-old Leonard Thompson, lived another 13 years.
 
 === fact: f11
+title: One glass of juice, three days of danger
 topic: simvastatin
 text: Grapefruit juice can raise blood levels of some drugs (simvastatin, nifedipine, amiodarone) for up to 72 hours, because it destroys intestinal CYP3A4 enzymes — not just while it is in the gut.
 
 === fact: f12
+title: Undetectable means untransmittable
 topic: tld
 text: With an undetectable viral load on ART, people living with HIV do not transmit HIV sexually — "U=U" (Undetectable = Untransmittable).
 
 === fact: f13
+title: Why a deadly disease gene survives in Tanzania
 topic: sickle-cell
 text: The sickle cell gene persists in East Africa because carriers (sickle cell trait) are partly protected from severe falciparum malaria.
 
 === fact: f14
+title: The antibiotic that turns your tears orange
 topic: rhze
 text: Rifampicin turns urine, sweat and tears orange-red — it can permanently stain soft contact lenses.
 
 === fact: f15
+title: The decimal point that kills
 topic: adrenaline
 text: "1:1000" means 1 gram in 1000 mL — exactly 1 mg per mL. Confusing 1:1000 with 1:10,000 is one of the most dangerous dosing errors in emergencies.
 
 === fact: f16
+title: The overdose that feels like nothing — at first
 topic: paracetamol
 text: Paracetamol overdose may cause almost no symptoms for the first day — patients can feel well while liver damage is already developing.
 
 === fact: f17
+title: Switching a baby's gene back on in adults
 topic: hydroxyurea
 text: Hydroxyurea helps sickle cell disease by switching back on production of fetal haemoglobin (HbF), which is normally turned off after infancy.
 
 === fact: f18
+title: The silent killer in plain sight
 topic: hypertension
 text: Hypertension is called the "silent killer" because most people feel completely well while it damages the heart, brain, kidneys and eyes.
 
 === fact: f19
+title: Why 24 March is World TB Day
 topic: tuberculosis
 text: Robert Koch announced the discovery of Mycobacterium tuberculosis on 24 March 1882 — which is why 24 March is World TB Day.
 
 === fact: f20
+title: Only the ladies bite
 topic: malaria-uncomplicated
 text: Only female Anopheles mosquitoes transmit malaria — they need blood proteins to develop their eggs, and they bite mostly at night.
 
 === fact: f21
+title: A metallic taste and a dangerous drink
 topic: metronidazole
 text: Metronidazole causes a metallic taste in many patients, and with alcohol a "disulfiram-like" reaction: flushing, vomiting and palpitations.
 
 === fact: f22
+title: The poison that once made eyes beautiful
 topic: atropine
 text: Atropine comes from deadly nightshade (Atropa belladonna). "Belladonna" means "beautiful lady" — women once used it to dilate their pupils.
 
 === fact: f23
+title: Why your thyroid test lags 6 weeks behind
 topic: levothyroxine
 text: Levothyroxine has a half-life of about a week, so it takes around 6 weeks for a dose change to fully show in the TSH result.
 
 === fact: f24
+title: The trial that crowned magnesium
 topic: magnesium-sulfate
 text: The 1995 Collaborative Eclampsia Trial showed magnesium sulfate was clearly better than diazepam and phenytoin for eclampsia — it is now on every essential medicines list.
 
 === fact: f25
+title: A heart drug's surprising side effect
 topic: sildenafil
 text: Sildenafil was originally developed to treat angina. Its famous "side effect" in trials led to its use for erectile dysfunction.
 
 === fact: f26
+title: Cholesterol drugs were born in mould
 topic: atorvastatin
 text: Statins come from fungi — the first statin (mevastatin) was isolated from Penicillium citrinum in Japan in the 1970s.
 
 === fact: f27
+title: A golf course bacterium that beat river blindness
 topic: ivermectin
 text: Ivermectin, from a soil bacterium found near a Japanese golf course, has been donated free for river blindness since 1987 — earning a 2015 Nobel Prize.
 
 === fact: f28
+title: The grey baby mystery
 topic: chloramphenicol
 text: Newborns given chloramphenicol can develop "grey baby syndrome" because their livers cannot yet conjugate the drug.
 
 === fact: f29
+title: Not everyone can call themselves a pharmacist
 topic: law
 text: In Tanzania only a registered pharmacist may use the title "pharmacist" — even "apothecary" or "druggist" in any language is protected (Pharmacy Act s.21).
 
 === fact: f30
+title: 5 years for the building, 1 year for the business
 topic: law
 text: A pharmacy premises certificate lasts 5 years, but the business permit must be renewed every year before 30 June.
 
 === fact: f31
+title: Ancient doctors tasted urine — and found sugar
 topic: diabetes
 text: The word "diabetes mellitus" means "siphon of honey" — ancient physicians tasted urine and noticed it was sweet.
 
 === fact: f32
+title: Two hours that decide a mother's life
 topic: pph
 text: Postpartum haemorrhage can kill a woman within 2 hours. Tranexamic acid given within 3 hours of birth reduces deaths from bleeding by about a third.
 
 === fact: f33
+title: The cheapest shield for people with HIV
 topic: cotrimoxazole
 text: Co-trimoxazole prophylaxis is one of the cheapest life-saving interventions for people with advanced HIV — it prevents PCP, toxoplasmosis and many bacterial infections.
 
 === fact: f34
+title: Your liver keeps a 6-month vitamin A savings account
 topic: vitamin-a
 text: A single high dose of vitamin A can protect a child for 4–6 months, because the liver stores it.
 
 === fact: f35
+title: Why your PPI wants an empty stomach
 topic: omeprazole
 text: Proton pump inhibitors work best when taken 30–60 minutes before breakfast, because the pumps they block are switched on by food.
 
 === fact: f36
+title: The antibiotic that paints children's teeth
 topic: doxycycline
 text: Tetracyclines bind calcium in growing bones and teeth — given to young children they can permanently stain teeth yellow-brown.
 
 === fact: f37
+title: A periodic-table element that prevents suicide
 topic: lithium
 text: Lithium is a simple element from the periodic table, yet it remains one of the most effective medicines for preventing bipolar relapse and suicide.
 
 === fact: f38
+title: The couple who invented half a pharmacy
 topic: allopurinol
 text: Allopurinol was developed by Gertrude Elion and George Hitchings, who also created drugs for leukaemia, herpes and transplant rejection — Nobel Prize 1988.
 
 === fact: f39
+title: Fifteen minutes of soap vs a deadly virus
 topic: rabies
 text: Washing a dog bite with soap and running water for 15 minutes removes much of the rabies virus — a simple step that saves lives.
 
 === fact: f40
+title: The water pump that founded epidemiology
 topic: cholera
 text: In 1854 John Snow stopped a London cholera outbreak by removing the handle of the Broad Street water pump — the birth of modern epidemiology.
 
 === fact: f41
+title: Dynamite for your heart
 topic: glyceryl-trinitrate
 text: Glyceryl trinitrate is the same chemical as nitroglycerin in dynamite. Alfred Nobel was prescribed it for his own angina.
 
 === fact: f42
+title: The injection that must never touch a vein
 topic: benzathine-penicillin
 text: Benzathine penicillin is a thick suspension that must NEVER be injected intravenously — accidental IV injection can cause cardiac arrest.
 
 === fact: f43
+title: Feeling better isn't the same as living longer
 topic: heart-failure
 text: Diuretics make heart-failure patients feel better, but it is ACE inhibitors, beta-blockers, MRAs and SGLT2 inhibitors that help them live longer.
 
 === fact: f44
+title: The drug that speeds up its own destruction
 topic: carbamazepine
 text: Carbamazepine speeds up its own breakdown ("autoinduction"), so the dose often has to be increased after 2–4 weeks.
 
 === fact: f45
+title: Medicines can't be dumped in Tanzania
 topic: law
 text: Imported medicines must arrive in Tanzania with at least 60% of their shelf-life remaining — so near-expiry products cannot be dumped on the market.
 
 === fact: f46
+title: An asthma inhaler that rescues the heart
 topic: salbutamol
 text: Salbutamol also pushes potassium into cells — high-dose nebulised salbutamol is used as an emergency treatment for hyperkalaemia.
 
 === fact: f47
+title: Tiny worms, big blood loss
 topic: albendazole
 text: Hookworms each drink up to 0.2 mL of blood a day — a heavy infection can cause severe iron-deficiency anaemia in children.
 
 === fact: f48
+title: Why the thigh beats the arm in anaphylaxis
 topic: anaphylaxis
 text: Adrenaline works better injected into the thigh muscle than under the skin, because the thigh has a rich blood supply for fast absorption.
 
 === fact: f49
+title: Once a week — or it can kill
 topic: methotrexate
 text: Low-dose methotrexate for arthritis is taken once a WEEK. Taking it daily by mistake has caused deaths worldwide — clear labelling saves lives.
 
 === fact: f50
+title: The heart drug that 1 in 3 people can't activate
 topic: clopidogrel
 text: Clopidogrel is a prodrug — about 1 in 3 people in some populations carry CYP2C19 variants that make it work poorly.
 
 === fact: f51
+title: A simple antiseptic that saves newborns
 topic: neonatal-sepsis
 text: Chlorhexidine applied to the umbilical cord stump reduces newborn deaths in home-birth settings where infections are common.
 
 === fact: f52
+title: One person, eighteen infections
 topic: measles
 text: Measles is so contagious that one infected person can infect 12–18 unvaccinated people — the virus can hang in the air of a room for 2 hours.
 
 === fact: f53
+title: Cool it for 20 minutes — even 3 hours later
 topic: burns
 text: Cooling a burn under running water for 20 minutes is effective up to 3 hours after the injury — ice, butter and toothpaste make burns worse.
 
 === fact: f54
+title: The disease most people can't catch
 topic: leprosy
 text: Leprosy is one of the least contagious infectious diseases — about 95% of people are naturally immune — and it is completely curable with free MDT.
 
 === fact: f55
+title: The antidepressant that lasts two weeks
 topic: fluoxetine
 text: Fluoxetine and its active metabolite last so long (up to 2 weeks) that missing a dose has little effect — and stopping causes few withdrawal symptoms.
 
 === fact: f56
+title: Sugar before vitamin B1 can damage the brain
 topic: thiamine
 text: Giving glucose to a malnourished or alcohol-dependent patient before thiamine can trigger Wernicke's encephalopathy.
 
 === fact: f57
+title: Three rules for a controlled-drug prescription
 topic: law
 text: A controlled-drug prescription must contain only one drug, be fully handwritten by the prescriber, and state the quantity in both words and figures.
 
 === fact: f58
+title: Your body can't get rid of iron
 topic: iron-sucrose
 text: The body has no active way to excrete iron — once absorbed, it is lost only through bleeding and shedding of cells, so iron overload must be removed by chelation.
 
 === fact: f59
+title: Why a heat-loving tablet beats an injection at rural clinics
 topic: oxytocin
 text: Oxytocin is heat-sensitive and must be kept at 2–8°C — misoprostol is used at many lower facilities because it survives tropical heat.
 
 === fact: f60
+title: The bladder-only antibiotic
 topic: nitrofurantoin
 text: Nitrofurantoin only reaches useful levels in urine — it treats bladder infections but is useless for kidney infection or any infection outside the urinary tract.
+
+=== fact: f61
+title: The malaria drug that needs a glass of milk
+topic: artemether-lumefantrine
+text: Lumefantrine is absorbed up to 16 times better with fatty food. A child who takes ALu with plain water on an empty stomach may get far too little drug — and fail treatment. One cup of milk can make the difference.
+
+=== fact: f62
+title: Two antimalarials, opposite rules
+topic: dihydroartemisinin-piperaquine
+text: ALu must be taken WITH fat; dihydroartemisinin-piperaquine must be taken WITHOUT a fatty meal, because fat raises piperaquine levels and the risk of heart-rhythm problems. Same disease, opposite counselling.
+
+=== fact: f63
+title: Your HIV pill hates your antacid
+topic: tld
+text: Antacids, iron, calcium and zinc grab dolutegravir in the gut and stop it being absorbed. A patient who takes TLD with an antacid every morning can slowly develop HIV drug resistance.
+
+=== fact: f64
+title: The TB drug that switches off contraception
+topic: rhze
+text: Rifampicin revs up liver enzymes so much that the pill and the implant stop working reliably. Women on TB treatment need DMPA, an IUD or condoms — or they risk an unplanned pregnancy.
+
+=== fact: f65
+title: The heart attack test you can't skip
+topic: coronary-heart-disease
+text: In a heart attack, every 30 minutes of delay costs heart muscle. That is why aspirin 300 mg is CHEWED (not swallowed) — chewing gets it into the blood within minutes.
+
+=== fact: f66
+title: The cough that tells you which drug to switch
+topic: enalapril
+text: Up to 1 in 10 people on an ACE inhibitor develop a dry, tickly cough from bradykinin build-up. Switching to an ARB like losartan usually stops it — because ARBs don't touch bradykinin.
+
+=== fact: f67
+title: Painkillers that can wreck kidneys
+topic: ibuprofen
+text: An ACE inhibitor + a diuretic + an NSAID is nicknamed the "triple whammy". Each squeezes kidney blood flow from a different side — together they can cause acute kidney failure in days.
+
+=== fact: f68
+title: Why diabetics should carry sugar
+topic: diabetes
+text: Glibenclamide can keep pushing out insulin for more than a day — especially in the elderly. One missed meal can cause a hypoglycaemic coma, so every patient on a sulfonylurea should carry sweets.
+
+=== fact: f69
+title: The silent epidemic of hookworm anaemia
+topic: anaemia
+text: In many Tanzanian children, iron tablets alone don't cure anaemia — because hookworms keep drinking blood. Deworming plus iron is the real cure.
+
+=== fact: f70
+title: The baby that gets one injection at birth
+topic: vitamin-k
+text: Newborns are born with very little vitamin K, so they can bleed into the brain in their first weeks. A single 1 mg injection at birth prevents this "haemorrhagic disease of the newborn".
+
+=== fact: f71
+title: The sore throat that can damage the heart
+topic: rheumatic-fever
+text: An untreated strep throat in a child can trigger rheumatic fever weeks later — and permanently scar the heart valves. A full 10-day penicillin course prevents it.
+
+=== fact: f72
+title: A monthly injection that protects a heart for life
+topic: benzathine-penicillin
+text: Children with rheumatic heart disease receive benzathine penicillin every 3–4 weeks for years. Each missed injection risks another attack that can destroy more of the heart valve.
+
+=== fact: f73
+title: The pill that must be swallowed standing up
+topic: doxycycline
+text: Doxycycline taken with a sip of water before lying down can stick in the oesophagus and burn a painful ulcer. A full glass of water and staying upright for 30 minutes prevents it.
+
+=== fact: f74
+title: The antibiotic you must never drink with
+topic: metronidazole
+text: Alcohol + metronidazole can cause violent flushing, vomiting and a racing heart. Even alcohol-containing mouthwash or local brew can trigger it — the rule is no alcohol until 48 hours after the last dose.
+
+=== fact: f75
+title: Two drugs, one deadly marrow
+topic: methotrexate
+text: Methotrexate and co-trimoxazole both block folate. Together they can wipe out the bone marrow — patients have died from this combination. Always check before dispensing.
+
+=== fact: f76
+title: The seizure drug that can ruin a pregnancy
+topic: sodium-valproate
+text: Valproate taken in pregnancy carries about a 1 in 10 risk of birth defects and up to 4 in 10 risk of developmental problems. Women who might get pregnant should use a different antiepileptic where possible.
+
+=== fact: f77
+title: An antibiotic that switches off an anticonvulsant
+topic: meropenem
+text: Meropenem can drop valproate levels to almost zero within 24 hours — and the patient starts seizing again. Increasing the valproate dose doesn't fix it; a different anticonvulsant is needed.
+
+=== fact: f78
+title: The rash that means stop — now
+topic: urticaria-sjs
+text: A new rash with mouth ulcers and red eyes a few weeks after starting co-trimoxazole, nevirapine or carbamazepine may be Stevens–Johnson syndrome. Stopping the drug immediately can save a life.
+
+=== fact: f79
+title: Why burns patients need litres of fluid
+topic: burns
+text: A large burn leaks fluid out of blood vessels for 24–48 hours. A 60 kg adult with 30% burns may need over 7 litres of Ringer's lactate in the first day — the Parkland formula tells you how much.
+
+=== fact: f80
+title: The snakebite "cure" that causes harm
+topic: bites-stings
+text: Tourniquets, cutting the wound and the "black stone" do not remove venom — they cause gangrene and infection. Immobilise the limb and get to hospital fast; antivenom is the real treatment.
+
+=== fact: f81
+title: Malnourished children hide their infections
+topic: sam
+text: A child with severe acute malnutrition may have a serious infection without any fever. That's why every child with SAM gets antibiotics — even if they look like they have no infection.
+
+=== fact: f82
+title: Why iron waits in malnutrition
+topic: sam
+text: Giving iron too early to a severely malnourished child can feed bacteria and cause oxidative damage. Iron is only started once the child is recovering and gaining weight.
+
+=== fact: f83
+title: The newborn yellow that needs no sunlight
+topic: neonatal-jaundice
+text: Putting a jaundiced baby in direct sunlight is common advice — but it risks burns and overheating and is unreliable. Phototherapy with special blue light is the safe treatment.
+
+=== fact: f84
+title: The one antibiotic newborns with jaundice must avoid
+topic: ceftriaxone
+text: Ceftriaxone pushes bilirubin off albumin and can also form deadly crystals with calcium. That's why jaundiced or calcium-receiving newborns get cefotaxime instead.
+
+=== fact: f85
+title: Vitamin A cuts measles deaths
+topic: measles
+text: Two doses of vitamin A given to a child with measles reduce the risk of death and blindness dramatically. It costs a few shillings — and it is the most important drug in measles.
+
+=== fact: f86
+title: Dengue: the painkiller you must not give
+topic: vhf
+text: In dengue fever, ibuprofen, diclofenac and aspirin can trigger dangerous bleeding. Paracetamol is the only safe painkiller — a key counselling point during Dar es Salaam outbreaks.
+
+=== fact: f87
+title: Leprosy damages nerves, not just skin
+topic: leprosy
+text: The lost fingers and toes in leprosy are not "falling off" — nerve damage makes people unable to feel injuries and burns. Daily self-checks of hands and feet prevent most disability.
+
+=== fact: f88
+title: An eye drop that can trigger asthma
+topic: timolol
+text: Timolol eye drops drain into the nose and get absorbed into the blood. In an asthmatic, a few drops of this beta-blocker can cause a serious attack — ask about asthma before dispensing.
+
+=== fact: f89
+title: Glaucoma steals sight without pain
+topic: glaucoma
+text: Open-angle glaucoma slowly narrows vision from the edges with no pain or redness. By the time people notice, the damage is permanent — which is why daily drops must never be skipped.
+
+=== fact: f90
+title: Antibiotics don't cure a dental abscess
+topic: dental
+text: Antibiotics only calm the spreading infection — the pus inside the tooth stays. Draining it, extracting the tooth or doing a root canal is the actual cure.
+
+=== fact: f91
+title: Sickle cell bones and an unexpected germ
+topic: bone-joint-infection
+text: In children with sickle cell disease, bone infections are often caused by Salmonella — the same family as typhoid. Antibiotics must cover it, usually with ceftriaxone.
+
+=== fact: f92
+title: The pellagra clue in a maize diet
+topic: vitamin-deficiency
+text: Pellagra causes the "3 Ds": dermatitis, diarrhoea and dementia. It appears in people eating mostly maize, and in some patients on isoniazid — a rash on the sun-exposed neck is a classic sign.
+
+=== fact: f93
+title: Lidocaine's hidden danger
+topic: lidocaine
+text: Tingling lips, ringing ears and confusion after a local anaesthetic injection can be the start of toxicity. Always calculate the maximum dose: 3 mg/kg plain, 7 mg/kg with adrenaline.
+
+=== fact: f94
+title: The anaesthetic that keeps blood pressure up
+topic: ketamine
+text: Most anaesthetics drop blood pressure — ketamine raises it and opens the airways. That's why it is the go-to anaesthetic for shocked or asthmatic patients in district hospitals.
+
+=== fact: f95
+title: Why pregnant women take aspirin at night
+topic: pregnancy-hypertension
+text: Low-dose aspirin started at 12 weeks in high-risk women reduces pre-eclampsia. Some studies suggest a bedtime dose works best — and it is continued until about 36 weeks.
+
+=== fact: f96
+title: The drug that replaced diazepam in eclampsia
+topic: magnesium-sulfate
+text: Magnesium sulfate prevents more eclamptic fits than diazepam or phenytoin. Before each dose, check three things: knee reflexes, breathing rate ≥16 and urine output ≥30 mL/hour.
+
+=== fact: f97
+title: Steroids that help a baby breathe
+topic: dexamethasone
+text: Four injections of dexamethasone given to a mother in preterm labour speed up the baby's lung maturation. It reduces breathing problems and deaths in premature babies.
+
+=== fact: f98
+title: The PROM antibiotic that hurts babies' guts
+topic: prom-preterm
+text: Co-amoxiclav given for preterm rupture of membranes increases necrotising enterocolitis in newborns. Erythromycin is the preferred choice.
+
+=== fact: f99
+title: The fastest way to lose your blood after birth
+topic: pph
+text: A soft, boggy uterus after delivery can lose litres of blood within minutes. Uterine massage plus oxytocin is the first response — and oxytocin needs a fridge to stay effective.
+
+=== fact: f100
+title: The cheapest drug in the ANC clinic saves brains
+topic: folic-acid
+text: Folic acid taken before and in early pregnancy prevents most spina bifida and anencephaly. The neural tube closes by day 28 — often before a woman knows she is pregnant.
+
+=== fact: f101
+title: Why you check the glucose in every fitting child
+topic: epilepsy
+text: Low blood sugar from malaria, sepsis or skipped meals causes seizures that no anticonvulsant will stop. A finger-prick glucose takes 30 seconds and can reveal the real cure: dextrose.
+
+=== fact: f102
+title: The opioid antidote that wears off too soon
+topic: naloxone
+text: Naloxone reverses an overdose in minutes — but lasts only 30–90 minutes. Long-acting opioids like methadone can put the patient back to sleep, so observation must continue.
+
+=== fact: f103
+title: Paracetamol has a hidden maximum
+topic: paracetamol
+text: Many cough and cold mixtures also contain paracetamol. A patient taking 8 tablets a day plus a "flu remedy" can overdose without realising — always ask what else they're taking.
+
+=== fact: f104
+title: Why morphine always comes with a laxative
+topic: morphine
+text: The body gets used to most opioid side effects within days — but never to constipation. Every patient on regular morphine needs a regular laxative from day one.
+
+=== fact: f105
+title: Tramadol's double life
+topic: tramadol
+text: Tramadol is both a weak opioid and a serotonin booster. Combined with an SSRI like fluoxetine it can cause serotonin syndrome — and it lowers the seizure threshold.
+
+=== fact: f106
+title: The asthma inhaler that must be rinsed away
+topic: beclometasone
+text: Inhaled steroids that stay in the mouth can cause oral thrush and a hoarse voice. Rinsing and spitting after every dose prevents both.
+
+=== fact: f107
+title: Needing your reliever often is a warning
+topic: asthma
+text: Using salbutamol more than twice a week means asthma is not controlled. The answer is a daily steroid preventer — not more salbutamol.
+
+=== fact: f108
+title: A drip that goes faster than you think
+topic: childhood-diarrhoea
+text: A severely dehydrated toddler needs 30 mL/kg of Ringer's lactate in the first 30 minutes. For a 10 kg child that's 300 mL — fast enough to save a life, slow enough not to drown the lungs.
+
+=== fact: f109
+title: Zinc for diarrhoea — even after it stops
+topic: zinc
+text: Zinc for 10 days shortens childhood diarrhoea and protects against new episodes for 2–3 months. That's why the course continues even after the diarrhoea has stopped.
+
+=== fact: f110
+title: The typhoid test that misleads
+topic: typhoid
+text: The Widal test is cheap and popular — but often wrong. Blood culture is the real diagnosis; many "typhoid" patients actually have malaria or another infection.
+
+=== fact: f111
+title: Gonorrhoea is outsmarting antibiotics
+topic: sti-urethral-vaginal
+text: Gonorrhoea has become resistant to penicillin, tetracyclines and ciprofloxacin. Ceftriaxone is one of the last reliable options — so partner treatment is crucial to stop spread.
+
+=== fact: f112
+title: Why every pregnant woman is tested for syphilis
+topic: genital-ulcer-syphilis
+text: Syphilis passes to the baby and can cause stillbirth. One injection of benzathine penicillin in time prevents congenital syphilis.
+
+=== fact: f113
+title: Steroids that do harm in COVID
+topic: covid19
+text: Dexamethasone saves lives in hypoxic COVID-19 patients — but may harm those with mild disease who don't need oxygen.
+
+=== fact: f114
+title: The cancer drug made for one chromosome
+topic: imatinib
+text: Imatinib was designed to block the abnormal protein made by the "Philadelphia chromosome" in chronic myeloid leukaemia. It turned a deadly cancer into a manageable disease.
+
+=== fact: f115
+title: A breast cancer drug that needs your liver
+topic: tamoxifen
+text: Tamoxifen must be activated by the liver enzyme CYP2D6. Fluoxetine blocks that enzyme — so the two together can make tamoxifen less effective.
+
+=== fact: f116
+title: Don't give this to G6PD-deficient patients
+topic: rasburicase
+text: Rasburicase rapidly clears uric acid in tumour lysis syndrome — but in G6PD deficiency it can destroy red cells. Test first.
+
+=== fact: f117
+title: The bone pill with strict morning rules
+topic: alendronate
+text: Alendronate is absorbed only on an empty stomach with plain water, and it can burn the oesophagus. Take it first thing, stay upright for 30 minutes, and eat nothing else.
+
+=== fact: f118
+title: The antiepileptic that needs patience
+topic: lamotrigine
+text: Starting lamotrigine too quickly can trigger a life-threatening rash. The dose is increased slowly over weeks — and halved if the patient also takes valproate.
+
+=== fact: f119
+title: Free medicine that can cure leprosy in 12 months
+topic: leprosy-mdt
+text: WHO multidrug therapy for leprosy is donated free. Clofazimine may darken the skin — but the change fades after treatment ends.
+
+=== fact: f120
+title: Why every ADR report matters
+topic: law
+text: Pharmacists are expected to report suspected adverse drug reactions to TMDA. Many medicine safety warnings started with a handful of reports from health workers.
