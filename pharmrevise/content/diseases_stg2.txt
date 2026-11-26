@@ -1,0 +1,1035 @@
+# v1.1 disease topics for STG chapters not covered before. Written from the STG/NEMLIT 6th Ed. (2021)
+# structure, WHO/IMCI and national programme guidance — cross-check against the 7th Edition (2026).
+
+=== disease: neonatal-sepsis
+name: Neonatal Sepsis (Possible Serious Bacterial Infection)
+category: Paediatrics
+stg: Neonatal care; Ch. 1 (§1.12); IMNCI
+source: stg2021
+aka: neonatal infection; PSBI; newborn sepsis; omphalitis; umbilical infection
+summary: Systemic bacterial infection in the first 28 days of life. Signs are subtle and non-specific, so any sick newborn with danger signs is treated as possible serious bacterial infection (PSBI) without waiting for cultures. A leading cause of neonatal death in Tanzania.
+causes:
+- Early onset (<72 h): maternal genital flora — Group B Streptococcus, E. coli, Listeria
+- Late onset: hospital or community organisms — Klebsiella, S. aureus, E. coli, Pseudomonas
+risk:
+- Prematurity, low birth weight, prolonged rupture of membranes (>18 h), maternal fever/chorioamnionitis, unhygienic delivery or cord care, resuscitation at birth
+features:
+- Not feeding well, convulsions, fast breathing (≥60/min), severe chest indrawing, temperature ≥37.5°C or <35.5°C, movement only when stimulated or no movement
+- Jaundice in the first 24 hours, lethargy, apnoea, abdominal distension, bulging fontanelle
+- Local infection: red umbilicus extending to skin, skin pustules, eye discharge
+investigations:
+- Blood culture before antibiotics (where available), FBC, CRP, blood glucose, LP if stable (meningitis), bilirubin
+diagnosis: IMNCI danger signs (any one) = PSBI.
+nonpharm:
+- Keep warm (skin-to-skin/kangaroo care), continue breastfeeding or expressed milk by cup/NG, oxygen if SpO2 <90%, treat hypoglycaemia, clean cord care with chlorhexidine where recommended
+treatment:
+- ## First line
+- Ampicillin 50 mg/kg IV/IM every 12 hours (week 1) / every 8 hours (week 2–4) PLUS gentamicin 5 mg/kg IV/IM once daily (3 mg/kg if <2 kg in week 1), for 7–10 days (14–21 days for meningitis)
+- Benzylpenicillin 50,000 IU/kg can replace ampicillin
+- ## Second line (no improvement in 48–72 h or hospital-acquired)
+- Cefotaxime 50 mg/kg every 8–12 hours (preferred over ceftriaxone in jaundice) + gentamicin; carbapenem per culture
+- ## When referral is not possible (WHO simplified)
+- Gentamicin IM once daily for 7 days + oral amoxicillin 50 mg/kg twice daily
+- ## Local infection only
+- Umbilical/skin: gentian violet or chlorhexidine; oral cloxacillin/amoxicillin if spreading
+special:
+- Hypoglycaemia (glucose <2.6 mmol/L): 10% dextrose 2 mL/kg IV, then feeding/maintenance
+complications:
+- Meningitis, septic shock, NEC, DIC, death; neurodevelopmental disability
+danger:
+- Any IMNCI danger sign → give first doses of antibiotics and refer urgently
+advice:
+- Teach mothers the newborn danger signs; exclusive breastfeeding; keep the baby warm; keep the cord clean and dry
+pearls:
+- Ceftriaxone is avoided in jaundiced neonates and must never be given with calcium-containing fluids
+- Gentamicin + ampicillin = core neonatal sepsis regimen
+drugs: ampicillin, gentamicin, benzylpenicillin, cefotaxime, amoxicillin, cloxacillin, meropenem, dextrose-50
+
+=== disease: neonatal-jaundice
+name: Neonatal Jaundice
+category: Paediatrics
+stg: Neonatal care
+source: stg2021
+aka: newborn jaundice; hyperbilirubinaemia; manjano kwa watoto; kernicterus
+summary: Yellow discolouration of skin and eyes from raised bilirubin, common in the first week. Physiological jaundice appears after 24 hours and resolves by 2 weeks; pathological jaundice (first 24 h, rapidly rising, prolonged, or conjugated) needs investigation because unconjugated bilirubin can cause kernicterus.
+causes:
+- Physiological: immature liver conjugation, high RBC turnover
+- Pathological: haemolysis (ABO/Rh incompatibility, G6PD deficiency), sepsis, breastfeeding inadequacy, hypothyroidism, biliary atresia (conjugated)
+risk:
+- Prematurity, G6PD deficiency, blood group incompatibility, bruising/cephalhaematoma, poor feeding, maternal diabetes
+features:
+- Yellow skin progressing head to toe (Kramer zones), yellow sclerae
+- Danger: jaundice on day 1, yellow palms/soles, lethargy, poor feeding, high-pitched cry, arching (bilirubin encephalopathy)
+- Pale stools and dark urine (conjugated/obstructive)
+investigations:
+- Total serum (or transcutaneous) bilirubin plotted on age-specific nomogram; blood groups of mother and baby, Coombs test, Hb, reticulocytes, G6PD, sepsis screen; conjugated bilirubin if prolonged (>14 days)
+diagnosis: Bilirubin above phototherapy/exchange thresholds for age in hours and gestation.
+nonpharm:
+- Frequent breastfeeding (8–12 times/day); phototherapy (eyes covered, turn baby, monitor temperature and hydration); exchange transfusion for very high levels or encephalopathy
+treatment:
+- ## Main treatment is non-drug
+- Phototherapy by threshold; exchange transfusion when indicated
+- ## Supportive drugs
+- Treat sepsis if suspected (ampicillin + gentamicin; cefotaxime rather than ceftriaxone)
+- Vitamin K 1 mg IM at birth (routine)
+- Phenobarbital is NOT recommended to treat neonatal jaundice
+special:
+- Prolonged jaundice >14 days (>21 days preterm) with pale stools → refer urgently (biliary atresia — surgery before 60 days)
+complications:
+- Kernicterus (cerebral palsy, deafness), death
+danger:
+- Jaundice in first 24 h, yellow palms/soles, poor feeding or lethargy → urgent referral
+advice:
+- Breastfeed often; check the baby's skin colour in daylight; do not put the baby in direct sunlight as treatment
+- Avoid mothballs/naphthalene and herbal remedies (haemolysis in G6PD deficiency)
+pearls:
+- Ceftriaxone displaces bilirubin from albumin — avoid in jaundiced neonates
+drugs: vitamin-k, ampicillin, gentamicin, cefotaxime
+
+=== disease: sam
+name: Severe Acute Malnutrition (Children)
+category: Nutrition
+stg: Ch. 24 (§24.4)
+source: stg2021
+aka: SAM; kwashiorkor; marasmus; utapiamlo; wasting
+summary: Very low weight-for-height (z-score <−3), MUAC <11.5 cm (6–59 months) or bilateral pitting oedema. Children with complications need inpatient care following the WHO 10 steps; those with appetite and no complications are treated as outpatients with RUTF.
+causes:
+- Inadequate food intake, recurrent infections (diarrhoea, measles, TB, HIV), poor feeding practices, poverty, food insecurity
+risk:
+- Early weaning, HIV, TB, low birth weight, maternal illness, measles
+features:
+- Marasmus: severe wasting, "old man" face, loose skin folds
+- Kwashiorkor: bilateral pitting oedema, flaky-paint dermatosis, hair changes, apathy, hepatomegaly
+- Hypoglycaemia, hypothermia, dehydration and infection without fever are common
+investigations:
+- MUAC, weight-for-height z-score, oedema check; glucose, Hb, malaria test, HIV test, TB screening, urinalysis
+diagnosis: WHZ <−3, MUAC <11.5 cm or bilateral oedema; complicated if no appetite, danger signs, or severe oedema.
+nonpharm:
+- WHO 10 steps: treat/prevent hypoglycaemia, hypothermia, dehydration; correct electrolytes; treat infection; correct micronutrients; start cautious feeding (F-75); rebuild (F-100/RUTF); stimulation; prepare follow-up
+- Appetite test with RUTF; keep warm; feed every 2–3 hours day and night
+treatment:
+- ## Antibiotics for all
+- Uncomplicated: oral amoxicillin 40 mg/kg twice daily for 5 days
+- Complicated: ampicillin 50 mg/kg IV/IM 6-hourly for 2 days then oral amoxicillin, PLUS gentamicin 7.5 mg/kg once daily for 7 days; add ceftriaxone if no improvement
+- ## Dehydration
+- ReSoMal 5 mL/kg every 30 min for 2 h, then 5–10 mL/kg/h (NOT standard ORS or rapid IV fluids unless shock)
+- ## Micronutrients
+- Vitamin A on day 1 (if eye signs or recent measles; otherwise routine in RUTF/F-100), folic acid 5 mg day 1, zinc and copper in F-75/F-100; give iron only in rehabilitation phase (not initially)
+- ## Other
+- Albendazole/mebendazole once in rehabilitation; measles vaccine if unvaccinated; malaria treatment if positive; refer for ART/TB care
+special:
+- Infants <6 months: supported breastfeeding, F-75/diluted F-100 — not RUTF
+complications:
+- Hypoglycaemia, hypothermia, heart failure from fluid overload, refeeding syndrome, sepsis, death
+danger:
+- Lethargy, hypothermia, hypoglycaemia, no appetite, severe oedema → inpatient stabilisation
+advice:
+- Give RUTF in small amounts often, with clean water to drink; do not share RUTF with siblings
+- Continue breastfeeding; return weekly for weighing
+pearls:
+- Iron is withheld in the stabilisation phase (feeds bacteria, oxidative stress)
+- Rapid IV fluids can cause fatal heart failure in SAM
+drugs: amoxicillin, ampicillin, gentamicin, ceftriaxone, vitamin-a, folic-acid, albendazole, ferrous-sulfate, zinc
+
+=== disease: early-pregnancy-bleeding
+name: Bleeding in Early Pregnancy (Abortion & Ectopic Pregnancy)
+category: Obstetrics & Gynaecology
+stg: Ch. 11 (§11.1–11.2)
+source: stg2021
+aka: miscarriage; abortion; threatened abortion; incomplete abortion; septic abortion; ectopic pregnancy; mimba kuharibika
+summary: Vaginal bleeding before 22–28 weeks. Types of abortion (threatened, inevitable, incomplete, complete, missed, septic) are managed according to cervical status and uterine contents. Always exclude ectopic pregnancy, which can rupture and cause life-threatening haemorrhage.
+causes:
+- Abortion: chromosomal abnormality, infection (malaria, syphilis), uterine anomalies, trauma, unsafe induced abortion
+- Ectopic: tubal damage from PID (chlamydia/gonorrhoea), previous ectopic, tubal surgery, IUD failure
+risk:
+- Previous miscarriage/ectopic, PID, smoking, advanced maternal age, uncontrolled diabetes, unsafe abortion
+features:
+- Abortion: bleeding, lower abdominal cramps, passage of tissue, open or closed cervix
+- Septic abortion: fever, foul-smelling discharge, tender uterus
+- Ectopic: amenorrhoea, lower abdominal pain, slight bleeding; rupture → shoulder-tip pain, collapse, shock, peritonism
+investigations:
+- Pregnancy test (urine β-hCG), pelvic/transvaginal ultrasound, Hb, grouping and cross-match, Rh status
+diagnosis: Clinical + ultrasound; positive test with empty uterus and pain = ectopic until proven otherwise.
+nonpharm:
+- Resuscitate (two large IV lines, fluids, blood); manual vacuum aspiration (MVA) for incomplete abortion <13 weeks; laparotomy/salpingectomy for ruptured ectopic
+treatment:
+- ## Incomplete abortion (<13 weeks)
+- MVA, or misoprostol 600 mcg orally / 400 mcg sublingually single dose
+- ## Missed abortion
+- Mifepristone 200 mg then misoprostol 800 mcg 24–48 h later (or misoprostol alone per protocol)
+- ## Septic abortion
+- Ampicillin 2 g IV 6-hourly + gentamicin 5 mg/kg daily + metronidazole 500 mg IV 8-hourly, then evacuate uterus once antibiotics started
+- ## Bleeding after evacuation
+- Oxytocin 10 IU IM or ergometrine 0.2 mg IM (if no hypertension)
+- ## Unruptured ectopic (stable, small, low β-hCG)
+- Methotrexate 50 mg/m² IM single dose (specialist), with β-hCG monitoring
+- ## Rh-negative mothers
+- Anti-D immunoglobulin after abortion/ectopic
+special:
+- Post-abortion care: counselling and contraception before discharge (fertility returns within 2 weeks)
+complications:
+- Haemorrhage, sepsis, uterine perforation, infertility, death (unsafe abortion is a major cause of maternal mortality)
+danger:
+- Heavy bleeding, fainting, severe pain, fever, shoulder-tip pain → emergency
+advice:
+- Offer contraception immediately after post-abortion care; return for fever, heavy bleeding or foul discharge
+pearls:
+- Ectopic pregnancy must be excluded in any woman of reproductive age with abdominal pain and a positive pregnancy test
+drugs: misoprostol, oxytocin, ergometrine, ampicillin, gentamicin, metronidazole, methotrexate, ferrous-sulfate
+
+=== disease: prom-preterm
+name: Prelabour Rupture of Membranes & Preterm Labour
+category: Obstetrics & Gynaecology
+stg: Ch. 11 (§11.6, §11.7.12)
+source: stg2021
+aka: PROM; PPROM; preterm labour; premature labour; leaking liquor
+summary: Rupture of fetal membranes before labour onset (PROM; preterm PROM before 37 weeks) and labour before 37 completed weeks. Management balances infection risk against prematurity: antibiotics, corticosteroids for fetal lungs, tocolysis in selected cases, and MgSO4 for neuroprotection.
+causes:
+- Ascending genital infection (BV, GBS), multiple pregnancy, polyhydramnios, cervical insufficiency, UTI, malaria
+risk:
+- Previous preterm birth, infections, smoking, low socioeconomic status, short cervix
+features:
+- Gush or continuous leak of clear fluid (PROM); regular painful contractions with cervical change (preterm labour)
+- Chorioamnionitis: fever, foul liquor, uterine tenderness, fetal tachycardia
+investigations:
+- Sterile speculum exam (pooling of liquor), avoid digital exams; urine culture, high vaginal swab, FBC, ultrasound (gestation, liquor volume, presentation)
+diagnosis: Clinical (speculum).
+nonpharm:
+- Admit, avoid repeated vaginal exams, fetal monitoring, plan delivery place with neonatal care
+treatment:
+- ## PPROM antibiotics
+- Erythromycin 250 mg orally 6-hourly for 10 days (or until delivery); add ampicillin/amoxicillin per protocol; avoid co-amoxiclav (NEC risk)
+- ## Fetal lung maturation (24–34 weeks)
+- Dexamethasone 6 mg IM every 12 hours × 4 doses (or betamethasone 12 mg IM × 2, 24 h apart)
+- ## Tocolysis (to allow steroids, if no infection/bleeding)
+- Nifedipine 20 mg orally, then 10–20 mg every 6–8 h for 48 hours
+- ## Neuroprotection (<32 weeks, birth imminent)
+- Magnesium sulfate 4 g IV loading then 1 g/hour
+- ## Chorioamnionitis
+- Ampicillin + gentamicin (+ metronidazole after caesarean) and expedite delivery
+- ## Term PROM
+- Induce with oxytocin if no labour within 12–24 h; antibiotics if >18 h
+special:
+- GBS prophylaxis in labour: benzylpenicillin where policy applies
+complications:
+- Chorioamnionitis, neonatal sepsis, cord prolapse, abruption, prematurity complications (RDS, IVH, NEC)
+danger:
+- Fever, foul-smelling liquor, cord prolapse, bleeding, reduced fetal movement → urgent
+advice:
+- Come to hospital immediately if fluid leaks from the vagina; do not insert anything vaginally; no sexual intercourse
+pearls:
+- Co-amoxiclav in PPROM increases necrotising enterocolitis — use erythromycin
+drugs: erythromycin, ampicillin, amoxicillin, dexamethasone, nifedipine, magnesium-sulfate, gentamicin, metronidazole, oxytocin, benzylpenicillin
+
+=== disease: hyperemesis
+name: Nausea & Vomiting in Pregnancy / Hyperemesis Gravidarum
+category: Obstetrics & Gynaecology
+stg: Ch. 11 (§11.7.9–11.7.10)
+source: stg2021
+aka: morning sickness; hyperemesis gravidarum; heartburn in pregnancy; kichefuchefu cha mimba
+summary: Nausea and vomiting affect most pregnant women in the first trimester. Hyperemesis gravidarum is severe persistent vomiting with dehydration, ketosis, electrolyte imbalance and weight loss >5%, requiring admission.
+causes:
+- Rising β-hCG and oestrogen; more common in multiple and molar pregnancy
+risk:
+- Multiple pregnancy, molar pregnancy, previous hyperemesis, first pregnancy
+features:
+- Persistent vomiting, inability to keep fluids down, weight loss, dehydration, ketonuria, dizziness
+investigations:
+- Urine ketones, electrolytes (K+, Na+), creatinine, LFTs, TFTs, ultrasound (multiple/molar pregnancy), malaria test, UTI screen
+diagnosis: Clinical with dehydration/ketosis.
+nonpharm:
+- Small frequent dry meals, ginger, avoid triggers, rest; IV fluids for hyperemesis (normal saline with potassium — avoid dextrose until thiamine given)
+treatment:
+- ## First line antiemetics
+- Promethazine 12.5–25 mg every 8 hours (oral/IM), or doxylamine-pyridoxine where available
+- ## Second line
+- Metoclopramide 10 mg three times daily (max 5 days), or ondansetron 4–8 mg every 8 hours (avoid first trimester if possible)
+- ## Hyperemesis supportive
+- Thiamine 100 mg daily (prevents Wernicke's), IV fluids with KCl, enoxaparin thromboprophylaxis if admitted; hydrocortisone for refractory cases (specialist)
+- ## Heartburn
+- Lifestyle; antacid (magnesium trisilicate/alginate); omeprazole if persistent
+special:
+- Separate iron supplements until vomiting settles (iron worsens nausea)
+complications:
+- Wernicke's encephalopathy, hyponatraemia, hypokalaemia, VTE, low birth weight
+danger:
+- Unable to keep fluids for 24 h, confusion, blood in vomit, abdominal pain → admit
+advice:
+- Eat small, frequent, bland meals; sip fluids; dry biscuits before getting up
+pearls:
+- Give thiamine before dextrose in prolonged vomiting
+drugs: promethazine, metoclopramide, ondansetron, thiamine, antacid, omeprazole, enoxaparin
+
+=== disease: puerperal-sepsis
+name: Puerperal Sepsis & Mastitis
+category: Obstetrics & Gynaecology
+stg: Ch. 11 (§11.8.1–11.8.2)
+source: stg2021
+aka: postpartum infection; endometritis; puerperal fever; mastitis; breast abscess
+summary: Infection of the genital tract between rupture of membranes and 42 days postpartum, a leading cause of maternal death. Mastitis is inflammation/infection of the breast, usually from milk stasis and S. aureus.
+causes:
+- Puerperal sepsis: polymicrobial (Group A Strep, E. coli, anaerobes, GBS, S. aureus)
+- Mastitis: milk stasis, cracked nipples, S. aureus
+risk:
+- Caesarean section, prolonged labour/PROM, repeated vaginal exams, retained products, unhygienic delivery, anaemia, HIV, diabetes
+features:
+- Fever ≥38°C, lower abdominal pain, tender uterus, foul-smelling lochia, subinvolution
+- Mastitis: painful, red, hot wedge of breast, fever, flu-like symptoms; abscess — fluctuant mass
+investigations:
+- FBC, blood cultures, high vaginal swab, urine culture, ultrasound (retained products, abscess), malaria test
+diagnosis: Clinical with fever and pelvic/breast signs.
+nonpharm:
+- Puerperal sepsis: IV fluids, evacuation of retained products, drainage of pelvic abscess
+- Mastitis: continue breastfeeding/expressing from both breasts, warm compresses, good attachment; drain abscess
+treatment:
+- ## Puerperal sepsis
+- Ampicillin 2 g IV every 6 hours + gentamicin 5 mg/kg IV daily + metronidazole 500 mg IV every 8 hours until afebrile 48 h; then oral amoxicillin-clavulanate/metronidazole to complete 7 days (STG sepsis algorithm if shock)
+- ## Mastitis
+- Cloxacillin/flucloxacillin 500 mg every 6 hours for 10–14 days (erythromycin if penicillin allergy) + paracetamol/ibuprofen
+special:
+- Breastfeeding is safe and encouraged during mastitis treatment
+complications:
+- Septic shock, peritonitis, pelvic abscess, VTE, infertility, death; breast abscess
+danger:
+- High fever, hypotension, confusion, severe abdominal pain → emergency
+advice:
+- Keep breastfeeding from the affected breast; good perineal hygiene; seek care early for fever after delivery
+pearls:
+- Stopping breastfeeding worsens mastitis (milk stasis)
+drugs: ampicillin, gentamicin, metronidazole, amoxicillin-clavulanate, cloxacillin, erythromycin, paracetamol, ibuprofen
+
+=== disease: antenatal-care
+name: Antenatal Care (Focused ANC Medicines)
+category: Obstetrics & Gynaecology
+stg: Ch. 11 (§11.7)
+source: stg2021
+aka: ANC; clinic ya mama mjamzito; pregnancy care; IPTp; prevention of mother to child transmission
+summary: WHO recommends at least 8 ANC contacts. Routine preventive medicines and screening at ANC prevent anaemia, malaria, neural tube defects, tetanus, syphilis, HIV transmission and pre-eclampsia.
+causes:
+- Not applicable
+risk:
+- Not applicable
+features:
+- Screening: BP, urine protein/glucose, Hb, blood group/Rh, syphilis, HIV, hepatitis B, malaria test (if symptomatic), ultrasound before 24 weeks
+investigations:
+- As above at booking; repeat Hb and HIV test in third trimester
+diagnosis: Not applicable.
+nonpharm:
+- Nutrition counselling, insecticide-treated net, birth preparedness plan, danger-sign education, facility delivery
+treatment:
+- ## Routine supplements
+- Iron 60 mg elemental + folic acid 400 mcg daily throughout pregnancy (start folic acid before conception if possible)
+- Calcium 1.5–2 g daily in low-calcium diets (pre-eclampsia prevention)
+- ## Malaria
+- IPTp: sulfadoxine-pyrimethamine 3 tablets at each scheduled visit from 13 weeks, ≥1 month apart (not if on co-trimoxazole); insecticide-treated net
+- ## Deworming
+- Albendazole 400 mg single dose after the first trimester
+- ## Immunisation
+- Tetanus-diphtheria (Td) vaccine per schedule
+- ## High-risk pre-eclampsia
+- Aspirin 75–150 mg at night from 12 weeks until 36 weeks
+- ## Infections
+- Syphilis-positive: benzathine penicillin 2.4 MU IM (weekly × 3 if late/unknown); HIV-positive: TLD for life
+special:
+- Avoid in pregnancy: ACE inhibitors/ARBs, warfarin, statins, tetracyclines, isotretinoin, valproate, methotrexate, misoprostol
+complications:
+- Not applicable
+danger:
+- Vaginal bleeding, severe headache/blurred vision, convulsions, fever, reduced fetal movement, leaking fluid, severe abdominal pain → go to hospital immediately
+advice:
+- Take iron with orange juice, not tea; black stools are normal
+- Swallow SP in front of the health worker; sleep under a net
+- Attend all visits and deliver at a health facility
+pearls:
+- Folic acid 400 mcg prevents neural tube defects — 5 mg for high-risk women (antiepileptics, previous NTD, diabetes, sickle cell)
+drugs: ferrous-sulfate, folic-acid, sulfadoxine-pyrimethamine, albendazole, aspirin, benzathine-penicillin, tld
+
+=== disease: measles
+name: Measles
+category: Infectious Diseases
+stg: Ch. 4 (§4.2.2)
+source: stg2021
+aka: rubeola; surua; measles outbreak
+summary: Highly contagious viral illness (notifiable) causing fever, rash and immunosuppression. Complications (pneumonia, diarrhoea, croup, encephalitis, blindness) cause deaths in malnourished children. Vitamin A reduces mortality and blindness.
+causes:
+- Measles virus (paramyxovirus), airborne/droplet spread; infectious 4 days before to 4 days after rash
+risk:
+- Unvaccinated children, malnutrition, vitamin A deficiency, HIV, crowding
+features:
+- High fever, cough, coryza, conjunctivitis ("3 Cs"), Koplik spots on buccal mucosa
+- Maculopapular rash starting behind ears/face, spreading down the body by day 3–4, then brownish desquamation
+investigations:
+- Clinical; measles IgM serology (outbreak confirmation — notify); nutritional assessment
+diagnosis: Fever + generalised maculopapular rash + cough, coryza or conjunctivitis.
+nonpharm:
+- Isolation, fluids, nutrition and continued breastfeeding, eye care (clean with boiled water), mouth care
+treatment:
+- ## Vitamin A (all children)
+- Day 1 and day 2 (repeat day 14 if eye signs): <6 months 50,000 IU; 6–11 months 100,000 IU; ≥12 months 200,000 IU
+- ## Symptomatic
+- Paracetamol for fever; ORS for diarrhoea; tetracycline eye ointment for purulent conjunctivitis
+- ## Complications
+- Pneumonia: amoxicillin (severe: ampicillin + gentamicin); mouth ulcers: gentian violet/nystatin for thrush
+- ## Prevention
+- Measles-rubella vaccine at 9 and 18 months; outbreak vaccination of contacts within 72 h
+special:
+- Malnourished children with measles need SAM management
+complications:
+- Pneumonia, diarrhoea, croup, otitis media, corneal ulceration/blindness, encephalitis, SSPE (years later)
+danger:
+- Inability to drink, convulsions, fast breathing, clouding of cornea, lethargy → refer
+advice:
+- Keep the child at home away from other children; continue feeding; complete vitamin A doses
+pearls:
+- Measles is notifiable — report every suspected case
+drugs: vitamin-a, paracetamol, amoxicillin, tetracycline-eye, ors, ampicillin, gentamicin, nystatin
+
+=== disease: vhf
+name: Viral Haemorrhagic Fevers (Ebola, Marburg, Dengue, Rift Valley)
+category: Infectious Diseases
+stg: Ch. 4 (§4.2.1)
+source: stg2021
+aka: VHF; Ebola; Marburg; dengue fever; Rift Valley fever; yellow fever; homa ya dengue
+summary: Severe viral illnesses causing fever and bleeding. Ebola and Marburg are highly infectious (body fluids) and notifiable — isolate, use full PPE and notify immediately. Dengue (Aedes mosquito) occurs in outbreaks in Dar es Salaam and coastal regions.
+causes:
+- Filoviruses (Ebola, Marburg), flaviviruses (dengue, yellow fever), Rift Valley fever virus (contact with livestock/mosquitoes)
+risk:
+- Contact with patients' body fluids or bodies (funerals), health workers without PPE, travel to outbreak areas, mosquito exposure (dengue)
+features:
+- Sudden fever, headache, myalgia, weakness, vomiting, diarrhoea; later bleeding (gums, nose, injection sites, GI), shock
+- Dengue: retro-orbital pain, severe body pain ("break-bone"), rash; warning signs — abdominal pain, persistent vomiting, mucosal bleeding, rising haematocrit with falling platelets
+investigations:
+- Isolate and notify before sampling; PCR at reference laboratory; dengue NS1/IgM rapid tests; FBC (platelets, haematocrit), malaria test (exclude/treat co-infection)
+diagnosis: Case definitions per outbreak guidance; laboratory confirmation by PCR.
+nonpharm:
+- Isolation, PPE, safe burial, contact tracing for 21 days; supportive care with careful IV fluids (dengue: avoid overload), blood products
+treatment:
+- ## Supportive
+- Paracetamol for fever and pain (NOT aspirin, ibuprofen, diclofenac or IM injections)
+- Oral/IV fluids guided by haematocrit and urine output; ORS
+- Treat malaria/bacterial co-infection (ALu/artesunate, ceftriaxone)
+- ## Specific (specialist/outbreak)
+- Ebola Zaire: monoclonal antibodies (Inmazeb, Ebanga) where available; vaccine (rVSV-ZEBOV) for contacts and health workers
+special:
+- Pregnant women have very high mortality in Ebola
+complications:
+- Shock, multi-organ failure, DIC, death
+danger:
+- Bleeding, shock, persistent vomiting, abdominal pain, drowsiness → isolate and refer
+advice:
+- Dengue: use repellent and nets in daytime (Aedes bites by day), remove standing water; avoid NSAIDs
+pearls:
+- In suspected dengue or VHF, NSAIDs and aspirin are contraindicated — paracetamol only
+drugs: paracetamol, ors, artemether-lumefantrine, ceftriaxone
+
+=== disease: covid19
+name: COVID-19
+category: Infectious Diseases
+stg: Ch. 4 (§4.2.5)
+source: stg2021
+aka: coronavirus; SARS-CoV-2; corona; COVID
+summary: Respiratory infection caused by SARS-CoV-2, notifiable in Tanzania. Most cases are mild; severe disease (hypoxia) occurs in the elderly and those with comorbidities. Oxygen and dexamethasone save lives in severe disease.
+causes:
+- SARS-CoV-2 (respiratory droplets, aerosols)
+risk:
+- Age >60, diabetes, hypertension, obesity, chronic lung/kidney disease, HIV with low CD4, pregnancy, unvaccinated
+features:
+- Fever, cough, sore throat, fatigue, loss of taste/smell, myalgia, headache, diarrhoea
+- Severe: breathlessness, SpO2 <94%, RR >30; critical: ARDS, shock
+investigations:
+- Rapid antigen test or PCR; SpO2; FBC, CRP, glucose, creatinine, D-dimer; CXR if severe
+diagnosis: Positive test + clinical severity classification (mild, moderate, severe, critical).
+nonpharm:
+- Home isolation for mild cases, masks, ventilation, hand hygiene; prone positioning; oxygen to SpO2 ≥94% (≥92% if COPD)
+treatment:
+- ## Mild
+- Paracetamol, fluids, rest; antibiotics NOT indicated; monitor SpO2 if available
+- ## Severe (hypoxic)
+- Oxygen; dexamethasone 6 mg once daily orally/IV for up to 10 days
+- Thromboprophylaxis: enoxaparin 40 mg SC daily (or heparin 5,000 IU 8–12-hourly)
+- Antibiotics only if bacterial infection suspected (ceftriaxone + azithromycin)
+- ## High-risk outpatients (where available)
+- Nirmatrelvir/ritonavir within 5 days (check interactions — ritonavir)
+- ## Prevention
+- COVID-19 vaccination per national schedule
+special:
+- Dexamethasone is NOT given to patients who do not need oxygen (harm)
+complications:
+- ARDS, thrombosis, secondary infections, myocarditis, long COVID
+danger:
+- Breathlessness, chest pain, confusion, SpO2 <94% → hospital
+advice:
+- Isolate, wear a mask, ventilate rooms; return if breathing becomes difficult
+pearls:
+- Ivermectin and hydroxychloroquine are not recommended for COVID-19
+drugs: paracetamol, dexamethasone, enoxaparin, heparin, ceftriaxone, azithromycin
+
+=== disease: zoonoses-plague-anthrax
+name: Plague, Anthrax & Brucellosis (Bacterial Zoonoses)
+category: Infectious Diseases
+stg: Ch. 4 (§4.1.2–4.1.3)
+source: stg2021
+aka: plague; tauni; anthrax; kimeta; brucellosis; homa ya mbuzi
+summary: Bacterial infections acquired from animals. Plague (Yersinia pestis, fleas from rodents — endemic in Lushoto/Mbulu highlands) and anthrax (Bacillus anthracis, from infected livestock/meat) are notifiable. Brucellosis comes from unpasteurised milk and livestock contact.
+causes:
+- Yersinia pestis (flea bites; pneumonic plague by droplets); Bacillus anthracis spores (skin contact, eating infected meat, inhalation); Brucella spp. (raw milk, animal contact)
+risk:
+- Rodent infestation, handling/eating meat of animals that died suddenly, drinking raw milk, herders and butchers
+features:
+- Bubonic plague: fever, very painful swollen lymph node (bubo); pneumonic: cough, bloody sputum — rapidly fatal
+- Cutaneous anthrax: painless ulcer with black eschar and surrounding oedema; GI anthrax after eating infected meat
+- Brucellosis: undulant fever, sweats, joint pains, hepatosplenomegaly, orchitis
+investigations:
+- Bubo aspirate/sputum Gram stain and culture (plague), rapid antigen test; eschar swab (anthrax); blood culture, Brucella serology
+diagnosis: Clinical + epidemiological link; notify immediately (plague, anthrax).
+nonpharm:
+- Isolate pneumonic plague (droplet precautions), rodent and flea control, safe disposal of carcasses (do not open), boil milk
+treatment:
+- ## Plague
+- Gentamicin 5 mg/kg IV/IM daily for 10 days, OR doxycycline 100 mg twice daily (oral) for 10 days, OR ciprofloxacin 500–750 mg twice daily
+- Contacts: doxycycline or ciprofloxacin prophylaxis for 7 days
+- ## Cutaneous anthrax
+- Ciprofloxacin 500 mg twice daily or doxycycline 100 mg twice daily for 7–10 days (60 days if inhalational exposure); benzylpenicillin/amoxicillin if sensitive
+- ## Brucellosis
+- Doxycycline 100 mg twice daily for 6 weeks + gentamicin for first 7 days (or rifampicin 600–900 mg daily for 6 weeks)
+special:
+- Children/pregnancy: gentamicin (plague), amoxicillin (anthrax), co-trimoxazole + rifampicin (brucellosis)
+complications:
+- Septicaemia, meningitis, death; chronic brucellosis (spondylitis, endocarditis)
+danger:
+- Pneumonic plague, shock, meningism → emergency and notify
+advice:
+- Do not eat meat from animals that died suddenly; boil milk; report rodent die-offs
+pearls:
+- Doxycycline and ciprofloxacin cover both plague and anthrax
+drugs: gentamicin, doxycycline, ciprofloxacin, benzylpenicillin, amoxicillin, rhze, cotrimoxazole
+
+=== disease: rheumatic-fever
+name: Acute Rheumatic Fever & Rheumatic Heart Disease
+category: Cardiovascular
+stg: Ch. 20 (§20.12–20.13)
+source: stg2021
+aka: ARF; rheumatic fever; RHD; rheumatic heart disease; infective endocarditis
+summary: An autoimmune reaction 2–4 weeks after Group A streptococcal pharyngitis that can damage heart valves (especially mitral). Rheumatic heart disease remains common in Tanzania; secondary prophylaxis with monthly benzathine penicillin prevents progression.
+causes:
+- Group A Streptococcus pharyngitis → molecular mimicry
+risk:
+- Children 5–15 years, crowding, poverty, untreated sore throats
+features:
+- Jones criteria — major: carditis, migratory polyarthritis, Sydenham chorea, erythema marginatum, subcutaneous nodules
+- Minor: fever, arthralgia, raised ESR/CRP, prolonged PR interval
+- RHD: breathlessness, murmurs, AF, heart failure, stroke
+investigations:
+- ASO titre/anti-DNase B, throat swab, ESR/CRP, ECG, echocardiography, blood cultures if endocarditis suspected
+diagnosis: Revised Jones criteria with evidence of preceding strep infection.
+nonpharm:
+- Bed rest during carditis, heart-failure care, dental hygiene, valve surgery for severe RHD
+treatment:
+- ## Eradicate streptococcus
+- Benzathine penicillin 1.2 MU IM single dose (600,000 IU if <30 kg) or phenoxymethylpenicillin for 10 days
+- ## Arthritis/fever
+- Aspirin 50–100 mg/kg/day in divided doses (or naproxen/ibuprofen) until symptoms settle
+- ## Carditis with heart failure
+- Prednisolone 1–2 mg/kg/day (specialist), furosemide, enalapril; digoxin for AF
+- ## Secondary prophylaxis
+- Benzathine penicillin 1.2 MU IM every 3–4 weeks: for 10 years or until age 21 (no carditis 5 years/age 18); RHD — until 40 or lifelong
+- ## Endocarditis prevention/treatment
+- Amoxicillin 2 g 1 h before dental procedures in high-risk valve disease; IE: benzylpenicillin + gentamicin (specialist)
+special:
+- Women with RHD and mechanical valves need warfarin — switch to LMWH in pregnancy (specialist)
+complications:
+- Mitral stenosis/regurgitation, AF, stroke, heart failure, infective endocarditis
+danger:
+- Breathlessness at rest, chest pain, fever with murmur → refer
+advice:
+- Never miss your monthly penicillin injection — it protects your heart valves
+- Treat every sore throat in children properly (10 days)
+pearls:
+- Primary prevention = treat strep throat; secondary prevention = monthly benzathine penicillin
+drugs: benzathine-penicillin, phenoxymethylpenicillin, aspirin, ibuprofen, prednisolone, furosemide, enalapril, digoxin, amoxicillin, warfarin
+
+=== disease: eczema
+name: Eczema / Dermatitis
+category: Dermatology
+stg: Ch. 13 (§13.5)
+source: stg2021
+aka: atopic eczema; contact dermatitis; seborrhoeic dermatitis; ukurutu; dermatitis
+summary: Inflammatory itchy skin conditions. Atopic eczema starts in childhood with dry skin and flares; contact dermatitis follows irritant or allergen exposure; seborrhoeic dermatitis affects scalp, face and skin folds (more severe in HIV).
+causes:
+- Atopic: skin barrier defect (filaggrin) + immune dysregulation
+- Contact: irritants (soap, detergents) or allergens (nickel, cosmetics, plants)
+- Seborrhoeic: Malassezia yeast
+risk:
+- Family history of atopy (asthma, hay fever), hot soaps, wool, HIV (seborrhoeic)
+features:
+- Itch, dry red patches, lichenification, excoriations; flexures in older children, face/extensors in infants
+- Weeping, crusting if infected (S. aureus) or eczema herpeticum (punched-out erosions — emergency)
+investigations:
+- Clinical; patch testing for contact allergy; swab if infected; HIV test for severe seborrhoeic dermatitis
+diagnosis: Clinical.
+nonpharm:
+- Emollients liberally and often (soap substitute), avoid irritants/allergens, short lukewarm baths, cotton clothing, cut nails
+treatment:
+- ## Mild
+- Emollient (e.g. aqueous cream, petroleum jelly) + hydrocortisone 1% cream once–twice daily for flares (face and children)
+- ## Moderate–severe (body)
+- Betamethasone 0.1% cream thinly once–twice daily for 1–2 weeks, then taper; not on face
+- ## Itch
+- Sedating antihistamine at night (chlorphenamine/promethazine)
+- ## Infected eczema
+- Cloxacillin/flucloxacillin orally; topical fusidic acid for small areas
+- ## Seborrhoeic dermatitis
+- Ketoconazole 2% shampoo/cream or clotrimazole + mild steroid
+special:
+- Children: use the weakest effective steroid, fingertip-unit dosing
+complications:
+- Secondary bacterial infection, eczema herpeticum, skin atrophy from potent steroids
+danger:
+- Widespread painful blisters/erosions with fever (eczema herpeticum) → urgent acyclovir and referral
+advice:
+- Use moisturiser every day, even when skin is clear; apply steroid creams thinly to red areas only
+- One fingertip unit (from the tip to the first crease) covers two adult palms
+pearls:
+- Emollients are the foundation; steroids treat flares
+drugs: hydrocortisone, chlorphenamine, promethazine, cloxacillin, topical-antibacterials, clotrimazole, acyclovir, cetirizine
+
+=== disease: acne-psoriasis
+name: Acne Vulgaris & Psoriasis
+category: Dermatology
+stg: Ch. 13 (§13.7)
+source: stg2021
+aka: acne; chunusi; pimples; psoriasis; papulosquamous disorders; lichen planus
+summary: Acne is inflammation of the pilosebaceous unit, common in adolescence. Psoriasis is a chronic immune-mediated disease with well-demarcated silvery scaly plaques, sometimes with arthritis.
+causes:
+- Acne: androgen-driven sebum, follicular plugging, Cutibacterium acnes, inflammation
+- Psoriasis: genetic predisposition + T-cell (IL-17/IL-23) driven keratinocyte hyperproliferation; triggered by stress, infection, drugs
+risk:
+- Acne: puberty, cosmetics, steroids, PCOS
+- Psoriasis: family history, streptococcal infection (guttate), HIV, drugs (lithium, β-blockers, chloroquine, NSAIDs), alcohol, smoking
+features:
+- Acne: comedones, papules, pustules, nodules/cysts on face, chest, back; scarring
+- Psoriasis: red plaques with silvery scale on elbows, knees, scalp, lower back; nail pitting; joint pain
+investigations:
+- Clinical; hormone tests if PCOS suspected; HIV test in severe/sudden psoriasis
+diagnosis: Clinical.
+nonpharm:
+- Acne: gentle cleansing, non-comedogenic products, do not squeeze
+- Psoriasis: emollients, sunlight in moderation, stop smoking, limit alcohol
+treatment:
+- ## Acne mild–moderate
+- Benzoyl peroxide 2.5–5% gel and/or topical retinoid (tretinoin) at night; add topical clindamycin (never alone)
+- ## Acne moderate–severe
+- Doxycycline 100 mg daily for 3 months with benzoyl peroxide; COC in women
+- ## Severe nodular acne
+- Isotretinoin (specialist) — strictly avoid pregnancy
+- ## Psoriasis
+- Emollients, coal tar, salicylic acid, potent topical steroid (betamethasone) for plaques; calcipotriol where available
+- Extensive: methotrexate 7.5–25 mg once weekly (specialist), phototherapy
+special:
+- Avoid systemic steroids in psoriasis (rebound pustular flare on stopping)
+complications:
+- Acne scarring and depression; psoriatic arthritis, erythroderma
+danger:
+- Generalised red skin with fever (erythrodermic/pustular psoriasis) → admit
+advice:
+- Acne treatments take 6–8 weeks to work; benzoyl peroxide may bleach clothes; use sunscreen with retinoids and doxycycline
+- Psoriasis: daily emollients; treatment controls but does not cure
+pearls:
+- Isotretinoin and tetracyclines are both contraindicated in pregnancy
+drugs: doxycycline, clindamycin, combined-oral-contraceptive, methotrexate, hydrocortisone
+
+=== disease: urticaria-sjs
+name: Urticaria, Angioedema & Severe Drug Reactions (SJS/TEN)
+category: Dermatology
+stg: Ch. 13 (§13.8, §13.14)
+source: stg2021
+aka: hives; urticaria; angioedema; drug rash; Stevens-Johnson syndrome; SJS; TEN; toxic epidermal necrolysis; fixed drug eruption
+summary: Urticaria is transient itchy wheals from mast-cell histamine release; angioedema is deeper swelling. Stevens–Johnson syndrome/TEN are life-threatening drug reactions with mucosal involvement and skin detachment — stopping the culprit drug is the key step and pharmacists play a central role in identifying it.
+causes:
+- Urticaria: foods, drugs (penicillins, NSAIDs), infections, insect stings, physical triggers; often idiopathic
+- ACE inhibitor angioedema (bradykinin, no urticaria)
+- SJS/TEN: drugs — co-trimoxazole/sulfonamides, nevirapine, carbamazepine, phenytoin, phenobarbital, lamotrigine, allopurinol, SP, NSAIDs (oxicams)
+risk:
+- HIV (much higher SJS risk with sulfonamides/nevirapine), HLA-B*1502 (carbamazepine), HLA-B*5801 (allopurinol)
+features:
+- Urticaria: raised itchy wheals lasting <24 h each
+- SJS/TEN: fever and malaise, then painful dusky target lesions, blisters, skin detachment (SJS <10% body surface, TEN >30%), mucosal erosions of mouth, eyes, genitals; onset 4–28 days after starting the drug
+investigations:
+- Clinical; detailed drug history (timeline of every new drug in the last 8 weeks); FBC, U&E, LFTs, glucose; HIV test
+diagnosis: Clinical; SCORTEN for TEN severity.
+nonpharm:
+- STOP all suspected drugs immediately; burns-type care: fluids, warmth, non-adherent dressings, eye care (ophthalmology), mouth care, nutrition, pain control; ICU/burns unit for TEN
+treatment:
+- ## Acute urticaria
+- Non-sedating antihistamine (cetirizine 10 mg daily, up to 4× dose in chronic urticaria); short prednisolone course if severe
+- ## Angioedema with airway compromise
+- Treat as anaphylaxis — adrenaline IM; ACE-inhibitor angioedema: stop ACEi, airway management (adrenaline less effective; tranexamic acid may help)
+- ## SJS/TEN
+- Supportive care is the treatment; analgesia (paracetamol, morphine), antiseptic mouthwash, topical antibiotics only for infected areas; systemic steroids/IVIG/ciclosporin are specialist and controversial
+- ## Fixed drug eruption
+- Stop culprit; topical steroid
+special:
+- Record the culprit drug in the patient's file and on an allergy card; never rechallenge
+complications:
+- Sepsis, dehydration, blindness, death (TEN mortality up to 30–50%)
+danger:
+- Mouth/eye ulcers, blistering, skin peeling, fever after a new drug → stop drug and refer immediately
+advice:
+- Stop the medicine and seek urgent care at the first sign of rash with mouth sores or fever
+- Carry an allergy card naming the drug; tell every prescriber and pharmacist
+- Report the reaction to TMDA (yellow form/Med Safety app)
+pearls:
+- Sulfonamides, anticonvulsants, nevirapine and allopurinol cause most SJS/TEN cases
+- Pharmacovigilance: every serious ADR should be reported to TMDA
+drugs: cetirizine, chlorphenamine, prednisolone, adrenaline, paracetamol, morphine, tranexamic-acid
+
+=== disease: leprosy
+name: Leprosy
+category: Infectious Diseases
+stg: Ch. 7 (§7.2)
+source: stg2021
+aka: Hansen's disease; ukoma; leprosy reaction; ENL
+summary: Chronic infection with Mycobacterium leprae affecting skin and peripheral nerves. It is curable with free WHO multidrug therapy (MDT); early treatment prevents disability. Tanzania still reports new cases each year.
+causes:
+- Mycobacterium leprae, spread by respiratory droplets after prolonged close contact
+risk:
+- Household contact with untreated multibacillary patients, poverty, crowding
+features:
+- Hypopigmented or reddish skin patches with definite loss of sensation
+- Thickened peripheral nerves (ulnar, common peroneal), numbness, weakness (claw hand, foot drop), painless injuries/ulcers
+- Reactions: type 1 (painful swollen patches, neuritis), type 2/ENL (painful red nodules, fever)
+investigations:
+- Clinical (cardinal signs); slit-skin smear where available
+diagnosis: One cardinal sign: anaesthetic skin patch, thickened nerve with sensory/motor loss, or positive smear. PB = 1–5 patches; MB = >5 patches or nerve involvement or positive smear.
+nonpharm:
+- Self-care for anaesthetic hands/feet (inspect daily, soak, oil, protective footwear), physiotherapy, splints, counselling against stigma, contact screening
+treatment:
+- ## WHO uniform MDT
+- Rifampicin 600 mg + clofazimine 300 mg once monthly (supervised) + dapsone 100 mg + clofazimine 50 mg daily — PB 6 months, MB 12 months
+- ## Reactions and neuritis
+- Prednisolone 40 mg daily tapered over 12–20 weeks (type 1/neuritis); ENL — prednisolone ± clofazimine high dose (specialist)
+- ## Contacts
+- Single-dose rifampicin post-exposure prophylaxis (where programme implements)
+special:
+- MDT is safe in pregnancy and HIV
+complications:
+- Permanent nerve damage, deformity, blindness (lagophthalmos), ulcers, stigma
+danger:
+- New nerve pain, weakness, numbness or eye problems during or after treatment → urgent prednisolone
+advice:
+- Leprosy is curable and medicines are free; complete all blister packs
+- Check hands and feet daily for injuries you cannot feel
+pearls:
+- Disability comes from nerve damage — reactions must be treated urgently with steroids
+drugs: leprosy-mdt, prednisolone, rhze
+
+=== disease: glaucoma
+name: Glaucoma & Cataract
+category: Eye
+stg: Ch. 14 (§14.1.1–14.1.2)
+source: stg2021
+aka: glaucoma; raised eye pressure; cataract; mtoto wa jicho; presha ya macho; acute angle-closure
+summary: Glaucoma is progressive optic nerve damage, usually with raised intraocular pressure, causing irreversible peripheral vision loss — a leading cause of blindness in Africa. Cataract (lens opacity) is the commonest cause of reversible blindness, treated surgically.
+causes:
+- Primary open-angle glaucoma (commonest; silent), angle-closure (acute painful), secondary (steroids, trauma, uveitis)
+- Cataract: ageing, diabetes, steroids, trauma, UV exposure, congenital (rubella)
+risk:
+- Age >40, African descent (open-angle glaucoma earlier and more severe), family history, diabetes, myopia, long-term steroid eye drops
+features:
+- Open-angle glaucoma: no symptoms until late tunnel vision; cupped optic disc
+- Acute angle-closure: sudden severe eye pain, red eye, halos, blurred vision, headache, vomiting, fixed mid-dilated pupil
+- Cataract: gradual painless blurring, glare, white pupil
+investigations:
+- Tonometry (IOP), fundoscopy (cup-disc ratio), visual fields, gonioscopy; visual acuity
+diagnosis: Optic disc changes ± raised IOP and field loss.
+nonpharm:
+- Laser/trabeculectomy (glaucoma); cataract surgery with lens implant; screening of relatives
+treatment:
+- ## Open-angle glaucoma (lifelong drops)
+- Timolol 0.5% one drop twice daily; latanoprost 0.005% once at night where available; add brimonidine/dorzolamide
+- ## Acute angle-closure (emergency)
+- Acetazolamide 500 mg IV/oral, pilocarpine 2% drops every 15 min once IOP falling, timolol drops, analgesia and antiemetic; urgent laser iridotomy
+- ## Cataract
+- Surgery only; post-operative steroid + antibiotic eye drops (e.g. dexamethasone-chloramphenicol)
+special:
+- Avoid anticholinergics (amitriptyline, hyoscine, chlorphenamine, ipratropium nebulised into eyes) in angle-closure risk
+complications:
+- Irreversible blindness (glaucoma); post-operative endophthalmitis (cataract)
+danger:
+- Painful red eye with blurred vision, halos and vomiting → acute glaucoma emergency
+advice:
+- Glaucoma drops must be used every day for life even without symptoms
+- Press on the inner corner of the eye for 1–2 minutes after drops; wait 5 minutes between different drops
+- Relatives over 40 should have their eyes checked
+pearls:
+- Long-term steroid eye drops can cause both glaucoma and cataract
+drugs: timolol, chloramphenicol, dexamethasone
+
+=== disease: dental
+name: Dental Caries, Dental Abscess & Oral Infections
+category: Dental & Oral
+stg: Ch. 16 (§16.1–16.7)
+source: stg2021
+aka: toothache; dental caries; tooth decay; dental abscess; gingivitis; periodontitis; dry socket; Ludwig's angina; maumivu ya jino
+summary: Dental caries (bacterial acid demineralisation of teeth) and periodontal disease are very common. Abscesses are primarily treated by drainage, extraction or root canal; antibiotics are adjuncts only when there is spreading infection or systemic features.
+causes:
+- Streptococcus mutans and sugar (caries); plaque bacteria (gingivitis/periodontitis); anaerobes (abscess, ANUG, dry socket)
+risk:
+- Frequent sugar intake, poor oral hygiene, no fluoride, smoking, diabetes, HIV, dry mouth (anticholinergic drugs)
+features:
+- Caries: sensitivity to sweet/cold, cavities, toothache
+- Abscess: throbbing pain, swelling, pus, tender tooth, fever
+- Ludwig's angina: bilateral floor-of-mouth swelling, raised tongue, drooling, trismus — airway emergency
+- Dry socket: severe pain 2–4 days after extraction, empty socket, bad taste
+investigations:
+- Clinical; dental X-ray; glucose and HIV test in severe/recurrent infection
+diagnosis: Clinical.
+nonpharm:
+- Drainage, extraction or root canal treatment; warm salt-water rinses; brushing twice daily with fluoride toothpaste; reduce sugary snacks; dental check every 6 months
+treatment:
+- ## Analgesia
+- Ibuprofen 400 mg 8-hourly ± paracetamol 1 g 6–8-hourly (combination is very effective for dental pain)
+- ## Spreading infection / systemic features
+- Amoxicillin 500 mg 8-hourly for 5 days ± metronidazole 400 mg 8-hourly; penicillin allergy: clindamycin or erythromycin
+- ## ANUG (necrotising gingivitis)
+- Metronidazole 400 mg 8-hourly for 3–5 days + chlorhexidine 0.2% mouthwash; screen for HIV
+- ## Ludwig's angina
+- Secure airway; IV benzylpenicillin/ceftriaxone + metronidazole; surgical drainage
+- ## Dry socket
+- Irrigation, alvogyl/zinc oxide-eugenol dressing, analgesia (antibiotics not needed)
+- ## Local anaesthesia for procedures
+- Lidocaine 2% with adrenaline 1:100,000 (dental cartridges)
+special:
+- Pregnancy: dental treatment is safe, preferably in the 2nd trimester; paracetamol and amoxicillin
+complications:
+- Spreading cellulitis, Ludwig's angina, osteomyelitis of jaw, sepsis, endocarditis (valve disease)
+danger:
+- Difficulty swallowing or breathing, swelling below the jaw, trismus, high fever → emergency
+advice:
+- Brush twice daily with fluoride toothpaste; limit sugary drinks and snacks between meals
+- Antibiotics alone do not cure a dental abscess — the tooth must be treated
+pearls:
+- High-risk valve disease (RHD, prosthetic valves): amoxicillin 2 g 1 hour before dental extraction
+drugs: ibuprofen, paracetamol, amoxicillin, metronidazole, clindamycin, erythromycin, benzylpenicillin, ceftriaxone, lidocaine
+
+=== disease: bone-joint-infection
+name: Osteomyelitis & Septic Arthritis
+category: Musculoskeletal
+stg: Ch. 17 (§17.1)
+source: stg2021
+aka: osteomyelitis; bone infection; septic arthritis; infected joint; pyomyositis; necrotising fasciitis
+summary: Bacterial infection of bone or joint, most often S. aureus; in sickle cell disease Salmonella is also common. Septic arthritis is an emergency — joint destruction occurs within days without drainage and antibiotics.
+causes:
+- S. aureus (most), streptococci, Salmonella (sickle cell), N. gonorrhoeae (young adults), Gram-negatives (elderly, IV drug use), TB (chronic/spinal)
+risk:
+- Sickle cell disease, diabetes, open fractures, surgery/implants, HIV, children (haematogenous)
+features:
+- Fever, severe localised bone pain/tenderness, refusal to bear weight or move a limb (pseudoparalysis in infants)
+- Septic arthritis: hot, swollen, very painful joint with restricted movement
+- Chronic osteomyelitis: discharging sinus, sequestrum
+investigations:
+- Joint aspiration (Gram stain, culture, cell count) before antibiotics if possible; blood cultures; FBC, ESR/CRP; X-ray (late changes), ultrasound (effusion)
+diagnosis: Clinical + aspirate/culture.
+nonpharm:
+- Joint washout/aspiration, surgical drainage/debridement of bone, splinting then physiotherapy
+treatment:
+- ## Empirical (adults and children)
+- Cloxacillin/flucloxacillin 50 mg/kg (max 2 g) IV 6-hourly; add ceftriaxone in sickle cell disease (Salmonella) or Gram-negative risk
+- Switch to oral (high-dose cloxacillin, amoxicillin-clavulanate) when improving; total 3–6 weeks (septic arthritis 2–4 weeks; osteomyelitis 4–6 weeks)
+- Penicillin allergy: clindamycin
+- ## Gonococcal arthritis
+- Ceftriaxone 1 g IV daily for 7 days + azithromycin 1 g
+- ## Necrotising fasciitis
+- Emergency surgical debridement + benzylpenicillin + clindamycin (toxin suppression) + metronidazole/gentamicin
+special:
+- Children: early IV-to-oral switch after 2–4 days if improving
+complications:
+- Joint destruction, growth plate damage, chronic osteomyelitis, sepsis
+danger:
+- Hot swollen joint with fever, pain out of proportion with skin changes → emergency
+advice:
+- Complete the full long course; attend follow-up blood tests; physiotherapy to regain movement
+pearls:
+- In sickle cell disease always cover Salmonella (ceftriaxone)
+drugs: cloxacillin, ceftriaxone, amoxicillin-clavulanate, clindamycin, benzylpenicillin, metronidazole, gentamicin, azithromycin, paracetamol, ibuprofen
+
+=== disease: vitamin-deficiency
+name: Vitamin & Micronutrient Deficiencies
+category: Nutrition
+stg: Ch. 24 (§24.1–24.3); Ch. 17 (§17.3.2)
+source: stg2021
+aka: vitamin A deficiency; xerophthalmia; iodine deficiency; goitre; thiamine deficiency; beriberi; pellagra; rickets; vitamin D deficiency; B12 deficiency
+summary: Micronutrient deficiencies remain common in Tanzania. Vitamin A deficiency causes night blindness and childhood deaths; iodine deficiency causes goitre and cretinism; thiamine deficiency causes beriberi and Wernicke's; niacin deficiency causes pellagra; vitamin D deficiency causes rickets.
+causes:
+- Poor diet (maize-based diets → pellagra; polished rice/alcohol → beriberi), malabsorption, infections, isoniazid (pyridoxine/niacin), lack of sunlight (vitamin D)
+risk:
+- Young children, pregnancy, alcohol dependence, HIV/TB, malnutrition, highland iodine-poor areas
+features:
+- Vitamin A: night blindness, Bitot's spots, corneal xerosis/keratomalacia
+- Iodine: goitre, hypothyroidism, cretinism in infants
+- Thiamine: wet beriberi (heart failure), dry beriberi (neuropathy), Wernicke's (confusion, ataxia, ophthalmoplegia)
+- Niacin (pellagra): dermatitis on sun-exposed skin (Casal's necklace), diarrhoea, dementia
+- Vitamin D: bowed legs, delayed walking, wrist widening, hypocalcaemic tetany
+investigations:
+- Clinical; TFTs (iodine), calcium/phosphate/ALP and X-ray (rickets), Hb and MCV
+diagnosis: Clinical + dietary history.
+nonpharm:
+- Dietary diversification (dark green leafy and orange vegetables, fruits, legumes, animal foods), iodised salt, sunlight exposure, fortified flour
+treatment:
+- ## Vitamin A
+- 200,000 IU (≥12 months) on days 1, 2 and 14 for xerophthalmia (half dose 6–11 months)
+- ## Thiamine
+- Wernicke's: 200–500 mg IV three times daily for 3–5 days; beriberi 50–100 mg daily
+- ## Niacin (pellagra)
+- Nicotinamide 100 mg three times daily for 3–4 weeks + B-complex
+- ## Pyridoxine
+- 25–50 mg daily (isoniazid neuropathy prevention/treatment)
+- ## Vitamin D (rickets)
+- Ergocalciferol/cholecalciferol per guideline + calcium
+- ## Iodine
+- Iodised oil capsules in deficient areas; iodised salt for all
+special:
+- Pregnancy: vitamin A doses must not exceed 10,000 IU daily (teratogenic)
+complications:
+- Blindness, childhood death, cretinism, heart failure, neurological damage
+danger:
+- Corneal ulceration in a child, confusion with ataxia in a drinker → urgent treatment
+advice:
+- Eat a variety of foods including vegetables and fruits; use iodised salt; let children play in morning sunlight
+pearls:
+- Isoniazid can cause both pyridoxine deficiency neuropathy and pellagra
+drugs: vitamin-a, thiamine, pyridoxine, folic-acid, hydroxocobalamin, ferrous-sulfate
+
+=== disease: burns
+name: Burns
+category: Emergency
+stg: Ch. 1 (§1.16) / surgical care
+source: stg2021
+aka: burn injury; scald; moto; kuungua; inhalation injury
+summary: Thermal, chemical or electrical injury to skin and deeper tissues. Children (scalds, open fires, kerosene lamps) are most affected. Early cooling, fluid resuscitation by the Parkland formula, pain control and infection prevention save lives.
+causes:
+- Hot liquids, open fires, kerosene/gas, electricity, chemicals (acids, alkalis)
+risk:
+- Young children, epilepsy, open cooking fires, alcohol
+features:
+- Superficial: red, painful, no blisters; partial thickness: blisters, very painful; full thickness: white/leathery/charred, painless
+- Inhalation injury: facial burns, singed nasal hair, hoarseness, soot in sputum
+investigations:
+- Estimate %TBSA (rule of nines adults; Lund–Browder in children); Hb, electrolytes, urine output, carboxyhaemoglobin if inhalation
+diagnosis: Depth and %TBSA.
+nonpharm:
+- Stop the burning; cool with cool running water for 20 minutes (within 3 h); no ice, butter or toothpaste; cover with clean cling film/sheet; keep warm; elevate limbs; early nutrition; refer >10% TBSA children / >15% adults, face, hands, genitals, circumferential, electrical, inhalation
+treatment:
+- ## Fluid resuscitation (Parkland)
+- Ringer's lactate 4 mL × weight (kg) × %TBSA over 24 h from the time of burn: half in the first 8 h, half in the next 16 h (children add maintenance dextrose-saline); target urine 0.5 mL/kg/h (1 mL/kg/h children)
+- ## Pain
+- Paracetamol + ibuprofen (small burns); morphine IV titrated for large burns; ketamine for dressing changes
+- ## Wound care
+- Clean with saline; silver sulfadiazine 1% cream daily for partial/full-thickness burns (not face); paraffin gauze dressings
+- ## Other
+- Tetanus toxoid; no prophylactic systemic antibiotics — treat infection if it occurs; omeprazole for stress-ulcer prophylaxis in major burns
+special:
+- Chemical burns: irrigate copiously with water for at least 30 minutes; do not neutralise
+complications:
+- Hypovolaemic shock, infection/sepsis, airway obstruction, contractures, scarring
+danger:
+- Hoarse voice, stridor, facial burns, large burns, electrical injury → emergency referral
+advice:
+- Cool burns with running water for 20 minutes; never apply ice, oil, eggs or toothpaste
+- Keep children away from fires, hot liquids and kerosene lamps; turn pot handles inward
+pearls:
+- Parkland: 4 mL/kg/%TBSA, half in the first 8 hours from the time of burn (not arrival)
+drugs: silver-sulfadiazine, paracetamol, ibuprofen, morphine, ketamine, omeprazole
+
+=== disease: bites-stings
+name: Snake Bites, Scorpion & Insect Stings
+category: Emergency
+stg: Ch. 25 (§25.6)
+source: stg2021
+aka: snakebite; kuumwa na nyoka; antivenom; scorpion sting; bee sting
+summary: Venomous snakebite (cobras, mambas, puff adders, vipers) causes local tissue damage, bleeding or paralysis. Most bites are dry or minor; antivenom is reserved for systemic or severe local envenoming. Bee stings can cause anaphylaxis.
+causes:
+- Cytotoxic (puff adder — swelling, necrosis), haemotoxic (boomslang/vipers — bleeding), neurotoxic (mambas, cobras — paralysis) venoms
+risk:
+- Farmers, herders, walking barefoot at night, children
+features:
+- Local: pain, swelling, blistering, necrosis
+- Haemotoxic: bleeding gums, haematuria, incoagulable blood
+- Neurotoxic: ptosis, diplopia, difficulty swallowing/breathing, paralysis
+investigations:
+- 20-minute whole blood clotting test (20WBCT), FBC (platelets), creatinine, urine; monitor swelling progression
+diagnosis: Clinical envenoming signs.
+nonpharm:
+- Reassure, immobilise the limb, remove rings, transport quickly; NO tourniquet, cutting, sucking, black stone or herbs; pressure bandage for neurotoxic snakes where trained; airway support/ventilation for paralysis
+treatment:
+- ## Antivenom (polyvalent, e.g. SAIMR/EchiTAb/Inoserp — per availability)
+- Indications: systemic envenoming (bleeding, abnormal 20WBCT, neurotoxicity, shock) or rapidly spreading swelling
+- Dose per product (same for children and adults); slow IV over 30–60 min; have adrenaline ready for reactions
+- ## Pre-medication / reactions
+- Adrenaline 0.5 mg IM for anaphylactic reaction to antivenom; chlorphenamine/hydrocortisone as adjuncts
+- ## Supportive
+- Paracetamol or morphine for pain (avoid NSAIDs and IM injections — bleeding); tetanus toxoid; antibiotics only for infected wounds (amoxicillin-clavulanate)
+- Neurotoxic: neostigmine with atropine trial; ventilation
+- ## Scorpion sting
+- Lidocaine local infiltration/analgesics; supportive
+- ## Bee stings
+- Scrape stingers off; antihistamine; adrenaline IM if anaphylaxis
+special:
+- Children receive the same antivenom dose as adults
+complications:
+- Respiratory paralysis, bleeding, AKI, compartment syndrome, tissue necrosis, death
+danger:
+- Bleeding, drooping eyelids, difficulty breathing/swallowing, rapidly spreading swelling → antivenom and referral
+advice:
+- Wear shoes and use a torch at night; keep surroundings clear; go straight to hospital after a bite
+pearls:
+- Tourniquets and incisions cause more harm than good
+drugs: adrenaline, chlorphenamine, hydrocortisone, paracetamol, morphine, amoxicillin-clavulanate, atropine, lidocaine
+
+=== disease: anaesthesia
+name: Anaesthesia & Peri-operative Care in Special Conditions
+category: Anaesthesia
+stg: Ch. 2 — Anaesthesia (§2.1–2.4)
+source: stg2021
+aka: general anaesthesia; local anaesthesia; spinal anaesthesia; sedation; surgery in diabetics; surgery in sickle cell; peri-operative medicines
+summary: Safe anaesthesia combines pre-operative assessment, appropriate agents (general, regional or local), monitoring and recovery. Pharmacists contribute through managing chronic medicines around surgery, calculating local anaesthetic doses and ensuring emergency drugs are stocked.
+causes:
+- Not applicable
+risk:
+- Difficult airway, full stomach, heart/lung disease, diabetes, hypertension, asthma, sickle cell disease, pregnancy
+features:
+- Pre-operative assessment: ASA grade, airway, fasting status, drug history and allergies
+investigations:
+- Hb, grouping and cross-match, glucose, creatinine/electrolytes, ECG (age/cardiac), pregnancy test, sickling test
+diagnosis: Not applicable.
+nonpharm:
+- Fasting (solids 6 h, clear fluids 2 h), WHO surgical safety checklist, monitoring (SpO2, BP, ECG), warming, recovery observations
+treatment:
+- ## Induction and maintenance
+- Ketamine 1–2 mg/kg IV (shock, asthma, resource-limited); propofol 1.5–2.5 mg/kg or thiopental 3–5 mg/kg; halothane/isoflurane/sevoflurane maintenance; suxamethonium for rapid sequence intubation
+- ## Local/regional
+- Lidocaine (max 3 mg/kg plain; 7 mg/kg with adrenaline); bupivacaine 0.5% heavy for spinal (max 2 mg/kg)
+- ## Premedication / reversal
+- Atropine for bradycardia/secretions; neostigmine + atropine to reverse non-depolarising blockers; naloxone, flumazenil for reversal of opioids/benzodiazepines
+- ## Diabetic patient
+- Morning surgery; omit oral agents on the day (metformin withheld 48 h if contrast/renal risk); type 1/insulin users: half-dose basal insulin + dextrose-insulin-potassium regimen; glucose 1–2-hourly
+- ## Hypertensive patient
+- Continue most antihypertensives including β-blockers; consider holding ACEi/ARB and diuretics on the morning of surgery; postpone if BP >180/110
+- ## Asthmatic patient
+- Continue inhalers; salbutamol pre-induction; ketamine or regional anaesthesia preferred; avoid NSAIDs if sensitive
+- ## Sickle cell patient
+- Keep warm, well hydrated and oxygenated; transfuse to Hb ~10 g/dL before major surgery; avoid tourniquets; good analgesia
+- ## Post-operative nausea and pain
+- Ondansetron/metoclopramide; multimodal analgesia (paracetamol + NSAID + opioid); VTE prophylaxis with enoxaparin/heparin
+special:
+- Malignant hyperthermia (halothane/suxamethonium): stop triggers, cool, dantrolene
+complications:
+- Aspiration, hypoxia, anaphylaxis, local anaesthetic toxicity, malignant hyperthermia, post-operative nausea, VTE
+danger:
+- Perioral tingling/tinnitus after local anaesthetic → stop injection (toxicity); give lipid emulsion if severe
+advice:
+- Follow fasting instructions; bring all your medicines; do not drive for 24 hours after sedation/GA
+pearls:
+- Never use adrenaline-containing local anaesthetic on fingers, toes, penis or nose tip
+- Lipid emulsion 20% is the antidote for local anaesthetic systemic toxicity
+drugs: ketamine, lidocaine, atropine, naloxone, flumazenil, midazolam, ondansetron, metoclopramide, paracetamol, morphine, enoxaparin, insulin-soluble, salbutamol

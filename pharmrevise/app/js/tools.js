@@ -186,12 +186,12 @@
         if (!found.length) html = "<div class='card'><b class='tick'>No interaction found in this app's data.</b><p class='small muted'>Absence here does not prove safety.</p></div>";
         found.forEach(function (f) {
           html += "<div class='ddi'><b>" + MD.esc(Quiz.shortName(f.from)) + " ↔ " + MD.esc(f.x.with) + "</b>" + MD.esc(f.x.effect) +
-            (f.x.action ? "<div class='act'>" + MD.esc(f.x.action) + "</div>" : "") + "</div>";
+            (f.x.action ? "<div class='act2'><b>What to do:</b> " + MD.esc(f.x.action) + "</div>" : "") + "</div>";
         });
         chosen.forEach(function (d) {
           var fd = (d.food || []).filter(function (x) { return x.with; });
           if (fd.length) html += "<h3 class='group-h'>Food — " + MD.esc(Quiz.shortName(d)) + "</h3>" + fd.map(function (x) {
-            return "<div class='ddi food'><b>" + MD.esc(x.with) + "</b>" + MD.esc(x.effect) + (x.action ? "<div class='act'>" + MD.esc(x.action) + "</div>" : "") + "</div>";
+            return "<div class='ddi food'><b>" + MD.esc(x.with) + "</b>" + MD.esc(x.effect) + (x.action ? "<div class='act2'><b>What to do:</b> " + MD.esc(x.action) + "</div>" : "") + "</div>";
           }).join("");
         });
       }

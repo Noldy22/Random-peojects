@@ -12,7 +12,9 @@
       cards: {},          // card id -> {box, due}
       days: {},           // "YYYY-MM-DD" -> true (study streak)
       recent: [],         // last opened keys
-      settings: { theme: "auto", fs: 16 }
+      settings: { theme: "auto", fs: 16 },
+      course: { next: 0, last: "", done: {} },
+      casesDone: {}
     };
   }
 
@@ -20,6 +22,7 @@
     try {
       var raw = localStorage.getItem(KEY);
       state = raw ? Object.assign(blank(), JSON.parse(raw)) : blank();
+      state.settings = Object.assign(blank().settings, state.settings);
     } catch (e) {
       state = blank();
     }

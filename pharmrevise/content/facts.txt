@@ -1,0 +1,241 @@
+# "Did you know?" facts — one is shown each day with the daily lesson. topic links to a disease/drug id.
+
+=== fact: f1
+topic: aspirin
+text: Aspirin comes from salicin in willow bark — healers chewed willow bark for pain and fever for over 3,000 years before Bayer marketed aspirin in 1899.
+
+=== fact: f2
+topic: artemether-lumefantrine
+text: Artemisinin was discovered by Chinese scientist Tu Youyou from sweet wormwood (Artemisia annua), inspired by a 1,600-year-old herbal text. She won the 2015 Nobel Prize in Medicine.
+
+=== fact: f3
+topic: quinine
+text: Quinine comes from the bark of the South American cinchona tree. Tonic water was originally drunk by colonial officers to take their daily quinine.
+
+=== fact: f4
+topic: amoxicillin
+text: Penicillin was discovered by accident in 1928 when Alexander Fleming noticed mould killing bacteria on a plate he had left out over a holiday.
+
+=== fact: f5
+topic: warfarin
+text: Warfarin was first used as a rat poison. Its name comes from WARF (Wisconsin Alumni Research Foundation) + "-arin" from coumarin.
+
+=== fact: f6
+topic: digoxin
+text: Digoxin comes from the foxglove plant (Digitalis). William Withering described its use for "dropsy" (heart-failure swelling) in 1785.
+
+=== fact: f7
+topic: metformin
+text: Metformin is derived from guanidine found in French lilac (Galega officinalis), a plant used in medieval Europe to treat frequent urination.
+
+=== fact: f8
+topic: morphine
+text: Morphine is named after Morpheus, the Greek god of dreams. It was the first alkaloid ever isolated from a plant (opium poppy, 1804).
+
+=== fact: f9
+topic: ors
+text: The Lancet called oral rehydration therapy "potentially the most important medical advance of the 20th century" — it has saved tens of millions of children from diarrhoea deaths.
+
+=== fact: f10
+topic: insulin-soluble
+text: Insulin was discovered in 1921 by Banting and Best. Before that, type 1 diabetes was a death sentence within months; the first patient, 14-year-old Leonard Thompson, lived another 13 years.
+
+=== fact: f11
+topic: simvastatin
+text: Grapefruit juice can raise blood levels of some drugs (simvastatin, nifedipine, amiodarone) for up to 72 hours, because it destroys intestinal CYP3A4 enzymes — not just while it is in the gut.
+
+=== fact: f12
+topic: tld
+text: With an undetectable viral load on ART, people living with HIV do not transmit HIV sexually — "U=U" (Undetectable = Untransmittable).
+
+=== fact: f13
+topic: sickle-cell
+text: The sickle cell gene persists in East Africa because carriers (sickle cell trait) are partly protected from severe falciparum malaria.
+
+=== fact: f14
+topic: rhze
+text: Rifampicin turns urine, sweat and tears orange-red — it can permanently stain soft contact lenses.
+
+=== fact: f15
+topic: adrenaline
+text: "1:1000" means 1 gram in 1000 mL — exactly 1 mg per mL. Confusing 1:1000 with 1:10,000 is one of the most dangerous dosing errors in emergencies.
+
+=== fact: f16
+topic: paracetamol
+text: Paracetamol overdose may cause almost no symptoms for the first day — patients can feel well while liver damage is already developing.
+
+=== fact: f17
+topic: hydroxyurea
+text: Hydroxyurea helps sickle cell disease by switching back on production of fetal haemoglobin (HbF), which is normally turned off after infancy.
+
+=== fact: f18
+topic: hypertension
+text: Hypertension is called the "silent killer" because most people feel completely well while it damages the heart, brain, kidneys and eyes.
+
+=== fact: f19
+topic: tuberculosis
+text: Robert Koch announced the discovery of Mycobacterium tuberculosis on 24 March 1882 — which is why 24 March is World TB Day.
+
+=== fact: f20
+topic: malaria-uncomplicated
+text: Only female Anopheles mosquitoes transmit malaria — they need blood proteins to develop their eggs, and they bite mostly at night.
+
+=== fact: f21
+topic: metronidazole
+text: Metronidazole causes a metallic taste in many patients, and with alcohol a "disulfiram-like" reaction: flushing, vomiting and palpitations.
+
+=== fact: f22
+topic: atropine
+text: Atropine comes from deadly nightshade (Atropa belladonna). "Belladonna" means "beautiful lady" — women once used it to dilate their pupils.
+
+=== fact: f23
+topic: levothyroxine
+text: Levothyroxine has a half-life of about a week, so it takes around 6 weeks for a dose change to fully show in the TSH result.
+
+=== fact: f24
+topic: magnesium-sulfate
+text: The 1995 Collaborative Eclampsia Trial showed magnesium sulfate was clearly better than diazepam and phenytoin for eclampsia — it is now on every essential medicines list.
+
+=== fact: f25
+topic: sildenafil
+text: Sildenafil was originally developed to treat angina. Its famous "side effect" in trials led to its use for erectile dysfunction.
+
+=== fact: f26
+topic: atorvastatin
+text: Statins come from fungi — the first statin (mevastatin) was isolated from Penicillium citrinum in Japan in the 1970s.
+
+=== fact: f27
+topic: ivermectin
+text: Ivermectin, from a soil bacterium found near a Japanese golf course, has been donated free for river blindness since 1987 — earning a 2015 Nobel Prize.
+
+=== fact: f28
+topic: chloramphenicol
+text: Newborns given chloramphenicol can develop "grey baby syndrome" because their livers cannot yet conjugate the drug.
+
+=== fact: f29
+topic: law
+text: In Tanzania only a registered pharmacist may use the title "pharmacist" — even "apothecary" or "druggist" in any language is protected (Pharmacy Act s.21).
+
+=== fact: f30
+topic: law
+text: A pharmacy premises certificate lasts 5 years, but the business permit must be renewed every year before 30 June.
+
+=== fact: f31
+topic: diabetes
+text: The word "diabetes mellitus" means "siphon of honey" — ancient physicians tasted urine and noticed it was sweet.
+
+=== fact: f32
+topic: pph
+text: Postpartum haemorrhage can kill a woman within 2 hours. Tranexamic acid given within 3 hours of birth reduces deaths from bleeding by about a third.
+
+=== fact: f33
+topic: cotrimoxazole
+text: Co-trimoxazole prophylaxis is one of the cheapest life-saving interventions for people with advanced HIV — it prevents PCP, toxoplasmosis and many bacterial infections.
+
+=== fact: f34
+topic: vitamin-a
+text: A single high dose of vitamin A can protect a child for 4–6 months, because the liver stores it.
+
+=== fact: f35
+topic: omeprazole
+text: Proton pump inhibitors work best when taken 30–60 minutes before breakfast, because the pumps they block are switched on by food.
+
+=== fact: f36
+topic: doxycycline
+text: Tetracyclines bind calcium in growing bones and teeth — given to young children they can permanently stain teeth yellow-brown.
+
+=== fact: f37
+topic: lithium
+text: Lithium is a simple element from the periodic table, yet it remains one of the most effective medicines for preventing bipolar relapse and suicide.
+
+=== fact: f38
+topic: allopurinol
+text: Allopurinol was developed by Gertrude Elion and George Hitchings, who also created drugs for leukaemia, herpes and transplant rejection — Nobel Prize 1988.
+
+=== fact: f39
+topic: rabies
+text: Washing a dog bite with soap and running water for 15 minutes removes much of the rabies virus — a simple step that saves lives.
+
+=== fact: f40
+topic: cholera
+text: In 1854 John Snow stopped a London cholera outbreak by removing the handle of the Broad Street water pump — the birth of modern epidemiology.
+
+=== fact: f41
+topic: glyceryl-trinitrate
+text: Glyceryl trinitrate is the same chemical as nitroglycerin in dynamite. Alfred Nobel was prescribed it for his own angina.
+
+=== fact: f42
+topic: benzathine-penicillin
+text: Benzathine penicillin is a thick suspension that must NEVER be injected intravenously — accidental IV injection can cause cardiac arrest.
+
+=== fact: f43
+topic: heart-failure
+text: Diuretics make heart-failure patients feel better, but it is ACE inhibitors, beta-blockers, MRAs and SGLT2 inhibitors that help them live longer.
+
+=== fact: f44
+topic: carbamazepine
+text: Carbamazepine speeds up its own breakdown ("autoinduction"), so the dose often has to be increased after 2–4 weeks.
+
+=== fact: f45
+topic: law
+text: Imported medicines must arrive in Tanzania with at least 60% of their shelf-life remaining — so near-expiry products cannot be dumped on the market.
+
+=== fact: f46
+topic: salbutamol
+text: Salbutamol also pushes potassium into cells — high-dose nebulised salbutamol is used as an emergency treatment for hyperkalaemia.
+
+=== fact: f47
+topic: albendazole
+text: Hookworms each drink up to 0.2 mL of blood a day — a heavy infection can cause severe iron-deficiency anaemia in children.
+
+=== fact: f48
+topic: anaphylaxis
+text: Adrenaline works better injected into the thigh muscle than under the skin, because the thigh has a rich blood supply for fast absorption.
+
+=== fact: f49
+topic: methotrexate
+text: Low-dose methotrexate for arthritis is taken once a WEEK. Taking it daily by mistake has caused deaths worldwide — clear labelling saves lives.
+
+=== fact: f50
+topic: clopidogrel
+text: Clopidogrel is a prodrug — about 1 in 3 people in some populations carry CYP2C19 variants that make it work poorly.
+
+=== fact: f51
+topic: neonatal-sepsis
+text: Chlorhexidine applied to the umbilical cord stump reduces newborn deaths in home-birth settings where infections are common.
+
+=== fact: f52
+topic: measles
+text: Measles is so contagious that one infected person can infect 12–18 unvaccinated people — the virus can hang in the air of a room for 2 hours.
+
+=== fact: f53
+topic: burns
+text: Cooling a burn under running water for 20 minutes is effective up to 3 hours after the injury — ice, butter and toothpaste make burns worse.
+
+=== fact: f54
+topic: leprosy
+text: Leprosy is one of the least contagious infectious diseases — about 95% of people are naturally immune — and it is completely curable with free MDT.
+
+=== fact: f55
+topic: fluoxetine
+text: Fluoxetine and its active metabolite last so long (up to 2 weeks) that missing a dose has little effect — and stopping causes few withdrawal symptoms.
+
+=== fact: f56
+topic: thiamine
+text: Giving glucose to a malnourished or alcohol-dependent patient before thiamine can trigger Wernicke's encephalopathy.
+
+=== fact: f57
+topic: law
+text: A controlled-drug prescription must contain only one drug, be fully handwritten by the prescriber, and state the quantity in both words and figures.
+
+=== fact: f58
+topic: iron-sucrose
+text: The body has no active way to excrete iron — once absorbed, it is lost only through bleeding and shedding of cells, so iron overload must be removed by chelation.
+
+=== fact: f59
+topic: oxytocin
+text: Oxytocin is heat-sensitive and must be kept at 2–8°C — misoprostol is used at many lower facilities because it survives tropical heat.
+
+=== fact: f60
+topic: nitrofurantoin
+text: Nitrofurantoin only reaches useful levels in urine — it treats bladder infections but is useless for kidney infection or any infection outside the urinary tract.

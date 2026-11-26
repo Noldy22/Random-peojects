@@ -101,7 +101,7 @@ pearls:
 - Digoxin toxicity is precipitated by hypokalaemia from diuretics
 danger:
 - Breathlessness at rest, pink frothy sputum, chest pain, fainting → acute pulmonary oedema emergency
-drugs: furosemide, enalapril, captopril, losartan, bisoprolol, carvedilol, spironolactone, digoxin, glyceryl-trinitrate, hydralazine
+drugs: furosemide, enalapril, captopril, losartan, bisoprolol, carvedilol, spironolactone, digoxin, glyceryl-trinitrate, hydralazine, dobutamine
 
 === disease: arrhythmias
 name: Cardiac Arrhythmias (incl. Atrial Fibrillation)
@@ -192,7 +192,7 @@ pearls:
 - Permissive BP in acute ischaemic stroke (treat only if >220/120, or >185/110 if thrombolysing)
 danger:
 - Any sudden weakness, speech or vision loss → emergency referral (time is brain)
-drugs: aspirin, clopidogrel, atorvastatin, alteplase, enalapril, hydrochlorothiazide, amlodipine, warfarin, heparin
+drugs: aspirin, clopidogrel, atorvastatin, alteplase, enalapril, hydrochlorothiazide, amlodipine, warfarin, heparin, nimodipine
 
 === disease: hypertensive-crisis
 name: Hypertensive Crises (Urgency & Emergency)
@@ -298,7 +298,7 @@ pearls:
 - Upper GI bleed: resuscitate, IV pantoprazole 80 mg then 8 mg/h, endoscopy
 danger:
 - Haematemesis, melaena, severe sudden abdominal pain (perforation) → emergency
-drugs: omeprazole, amoxicillin, metronidazole, antacid
+drugs: omeprazole, amoxicillin, metronidazole, antacid, pantoprazole
 
 === disease: gord
 name: Gastro-oesophageal Reflux Disease (GORD/GERD)
@@ -337,7 +337,7 @@ pearls:
 - Exclude amoebic colitis and intestinal TB before giving steroids in Tanzania
 danger:
 - >6 bloody stools/day, fever, tachycardia, abdominal distension → acute severe colitis
-drugs: prednisolone, hydrocortisone, metronidazole, methotrexate
+drugs: prednisolone, hydrocortisone, metronidazole, methotrexate, mesalazine
 
 === disease: constipation-diarrhoea
 name: Constipation and Diarrhoea
@@ -381,7 +381,7 @@ pearls:
 - Hepatic encephalopathy: lactulose ± rifaximin; treat precipitants (bleeding, infection, constipation, sedatives)
 danger:
 - Vomiting blood, black stools, confusion, fever with abdominal pain → emergency
-drugs: spironolactone, furosemide, lactulose, propranolol, ceftriaxone, ciprofloxacin, tld, vitamin-k
+drugs: spironolactone, furosemide, lactulose, propranolol, ceftriaxone, ciprofloxacin, tld, vitamin-k, octreotide, terlipressin, rifaximin
 
 === disease: pancreatitis
 name: Pancreatitis (Acute & Chronic)
@@ -487,7 +487,7 @@ pearls:
 - Methotrexate + co-trimoxazole = fatal marrow suppression
 danger:
 - Fever, sore throat or mouth ulcers on DMARDs → urgent FBC (neutropenia)
-drugs: methotrexate, prednisolone, ibuprofen, diclofenac, folic-acid, paracetamol
+drugs: methotrexate, prednisolone, ibuprofen, diclofenac, folic-acid, paracetamol, hydroxychloroquine
 
 === disease: osteoporosis
 name: Osteoporosis
@@ -506,7 +506,7 @@ pearls:
 - Bisphosphonate oesophagitis is prevented by correct administration
 danger:
 - New severe back pain after minor trauma → vertebral fracture
-drugs: prednisolone
+drugs: prednisolone, alendronate
 
 === disease: gout
 name: Gout and Hyperuricaemia
@@ -545,7 +545,7 @@ pearls:
 - Drug-induced lupus: hydralazine, isoniazid, procainamide, phenytoin
 danger:
 - Swelling, reduced urine, chest pain, seizures → organ-threatening flare
-drugs: prednisolone, methotrexate, ibuprofen
+drugs: prednisolone, methotrexate, ibuprofen, hydroxychloroquine
 
 === disease: pain-palliative
 name: Pain Management and Palliative Care
@@ -609,7 +609,7 @@ pearls:
 - Anaemia: iron first, then erythropoietin
 danger:
 - Breathlessness, confusion, very low urine output, K+ >6 → urgent care
-drugs: enalapril, losartan, furosemide, amlodipine, iron-sucrose, ferrous-sulfate, atorvastatin, calcium-gluconate
+drugs: enalapril, losartan, furosemide, amlodipine, iron-sucrose, ferrous-sulfate, atorvastatin, calcium-gluconate, erythropoietin
 
 === disease: rrt
 name: Renal Replacement Therapy (Dialysis)
@@ -786,7 +786,7 @@ pearls:
 - Weekly cisplatin is the radiosensitiser with chemoradiation; women living with HIV are at higher risk
 danger:
 - Heavy vaginal bleeding, reduced urine (obstructive uropathy) → urgent
-drugs: morphine, ondansetron, dexamethasone
+drugs: morphine, ondansetron, dexamethasone, cisplatin
 
 === disease: endometrial-cancer
 name: Endometrial (Uterine) Cancer
@@ -821,7 +821,7 @@ pearls:
 - Avoid fluoxetine/paroxetine with tamoxifen (CYP2D6)
 danger:
 - New breast lump, skin dimpling, bloody nipple discharge → refer
-drugs: tamoxifen, ondansetron, dexamethasone, morphine
+drugs: tamoxifen, ondansetron, dexamethasone, morphine, trastuzumab
 
 === disease: kaposi-sarcoma
 name: Kaposi Sarcoma
@@ -889,7 +889,7 @@ pearls:
 - In Tanzania, always exclude TB in a chronic cough with haemoptysis
 danger:
 - Facial/arm swelling (SVC obstruction), stridor → emergency
-drugs: morphine, dexamethasone, ondansetron
+drugs: morphine, dexamethasone, ondansetron, cisplatin
 
 === disease: prostate-cancer
 name: Carcinoma of the Prostate
@@ -907,7 +907,7 @@ pearls:
 - Finasteride halves PSA
 danger:
 - Back pain with leg weakness/urinary retention → spinal cord compression (dexamethasone + urgent referral)
-drugs: dexamethasone, morphine, tamsulosin
+drugs: dexamethasone, morphine, tamsulosin, goserelin, bicalutamide
 
 === disease: haem-malignancy
 name: Haematological Malignancies (Lymphoma, Leukaemia, Myeloma)
@@ -925,7 +925,7 @@ pearls:
 - Imatinib for CML; CHOP ± rituximab for NHL; ABVD for Hodgkin
 danger:
 - Fever with neutropenia, bleeding, reduced urine after chemo → emergency
-drugs: allopurinol, prednisolone, dexamethasone, methotrexate, ondansetron, hydroxyurea
+drugs: allopurinol, prednisolone, dexamethasone, methotrexate, ondansetron, hydroxyurea, imatinib, rasburicase
 
 === disease: onc-emergencies
 name: Oncological Emergencies (TLS, Febrile Neutropenia, SVCO, Cord Compression)
@@ -944,7 +944,7 @@ pearls:
 - TLS prophylaxis: hydration + allopurinol (or rasburicase)
 danger:
 - All are emergencies
-drugs: allopurinol, dexamethasone, ceftriaxone, gentamicin, calcium-gluconate, insulin-soluble
+drugs: allopurinol, dexamethasone, ceftriaxone, gentamicin, calcium-gluconate, insulin-soluble, piperacillin-tazobactam, ceftazidime, rasburicase
 
 === disease: substance-use
 name: Narcotics, Recreational Drugs & Substance Use Disorders
@@ -963,7 +963,7 @@ pearls:
 - Opioid withdrawal is unpleasant but rarely fatal (unlike alcohol/benzodiazepine withdrawal)
 danger:
 - Unrousable, slow breathing, blue lips → overdose (naloxone, ventilate)
-drugs: naloxone, diazepam, haloperidol
+drugs: naloxone, diazepam, haloperidol, methadone, flumazenil
 
 === disease: alcohol
 name: Alcohol Abuse, Dependence & Toxicity
@@ -982,7 +982,7 @@ pearls:
 - Disulfiram-like reactions: metronidazole, tinidazole, griseofulvin, some cephalosporins
 danger:
 - Seizures, confusion, hallucinations, tremor with fever (DTs) → emergency
-drugs: diazepam, haloperidol, dextrose-50, metronidazole
+drugs: diazepam, haloperidol, dextrose-50, metronidazole, thiamine, disulfiram
 
 === disease: poisoning
 name: Common Poisons & General Management of Poisoning
@@ -1002,4 +1002,4 @@ pearls:
 - Kerosene: no vomiting (aspiration pneumonitis)
 danger:
 - Reduced consciousness, seizures, breathing difficulty, arrhythmia → resuscitate and refer
-drugs: acetylcysteine, atropine, naloxone, activated-charcoal, deferoxamine, vitamin-k, calcium-gluconate, diazepam, adrenaline
+drugs: acetylcysteine, atropine, naloxone, activated-charcoal, deferoxamine, vitamin-k, calcium-gluconate, diazepam, adrenaline, pralidoxime, flumazenil

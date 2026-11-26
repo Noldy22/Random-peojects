@@ -3,6 +3,7 @@ package tz.pharmrevise.app;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -17,6 +18,7 @@ import android.webkit.WebViewClient;
  */
 public class MainActivity extends Activity {
 
+    private static final String START_URL = "file:///android_asset/www/index.html";
     private WebView webView;
 
     @Override
@@ -41,10 +43,24 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState != null) {
+        String route = getIntent() != null ? getIntent().getStringExtra(Reminders.EXTRA_ROUTE) : null;
+        if (route != null) {
+            webView.loadUrl(START_URL + "#" + route);
+        } else if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
-            webView.loadUrl("file:///android_asset/www/index.html");
+            webView.loadUrl(START_URL);
+        }
+    }
+
+    /** Opened from the reminder while the app is already running. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String route = intent.getStringExtra(Reminders.EXTRA_ROUTE);
+        if (route != null && webView != null) {
+            webView.evaluateJavascript("window.appOpenRoute && window.appOpenRoute('" + route.replace("'", "") + "')", null);
         }
     }
 
@@ -80,6 +96,12 @@ public class MainActivity extends Activity {
                 });
     }
 
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        Reminders.schedule(this);
+    }
+
     private class Bridge {
         @JavascriptInterface
         public void exitApp() {
@@ -97,6 +119,44 @@ public class MainActivity extends Activity {
             i.setType("text/plain");
             i.putExtra(Intent.EXTRA_TEXT, text);
             startActivity(Intent.createChooser(i, "Share"));
+        }
+
+        @JavascriptInterface
+        public String reminderStatus() {
+            return Reminders.statusJson(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void setReminder(int hour, int minute, String title, String body) {
+            Reminders.save(MainActivity.this, true, hour, minute, title, body);
+            Reminders.schedule(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void cancelReminder() {
+            Reminders.cancel(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void updateReminderText(String title, String body) {
+            Reminders.saveText(MainActivity.this, title, body);
+        }
+
+        @JavascriptInterface
+        public void testNotification(String title, String body) {
+            Reminders.show(MainActivity.this, title, body);
+        }
+
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            if (Build.VERSION.SDK_INT >= 33 && Reminders.needsPermission(MainActivity.this)) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        requestPermissions(new String[]{Reminders.permissionName()}, 7);
+                    }
+                });
+            }
         }
     }
 }

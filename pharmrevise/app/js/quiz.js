@@ -19,12 +19,28 @@
     return { topic: topic, q: text, opts: opts, a: answer, why: why || "" };
   }
 
-  function distinct(list, exclude, n) {
+  var STOP = { "with": 1, "from": 1, "that": 1, "this": 1, "which": 1, "their": 1, "other": 1, "after": 1, "before": 1,
+    "patients": 1, "patient": 1, "severe": 1, "acute": 1, "chronic": 1, "daily": 1, "dose": 1, "doses": 1, "treatment": 1, "risk": 1 };
+  function words(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 5 && !STOP[w]; });
+  }
+  // A distractor is unsafe if it could also be true for the subject: it repeats one of the
+  // subject's own facts (>=50% of its key words already appear in them).
+  function unsafe(x, own) {
+    if (!own || !own.length) return false;
+    var bag = {};
+    own.forEach(function (o) { words(o).forEach(function (w) { bag[w] = 1; }); });
+    var ws = words(x);
+    if (!ws.length) return false;
+    var hit = ws.filter(function (w) { return bag[w]; }).length;
+    return hit / ws.length >= 0.5;
+  }
+  function distinct(list, exclude, n, own) {
     var seen = {}, out = [];
     exclude.forEach(function (e) { seen[String(e).toLowerCase()] = 1; });
     shuffle(list).forEach(function (x) {
       var k = String(x).toLowerCase();
-      if (!seen[k] && out.length < n) { seen[k] = 1; out.push(x); }
+      if (!seen[k] && out.length < n && !unsafe(x, own)) { seen[k] = 1; out.push(x); }
     });
     return out;
   }
@@ -41,7 +57,7 @@
       var others = [];
       DRUGS.forEach(function (x) { if (x.group !== d.group && x.uses) others = others.concat(x.uses); });
       return q(d.id, "Which is an indication for " + shortName(d) + "?", short(right, 140),
-        distinct(others, [right], 3).map(function (s) { return short(s, 140); }), "");
+        distinct(others, [right], 3, d.uses).map(function (s) { return short(s, 140); }), "");
     },
     drugSide: function (d) {
       if (!d.se || !d.se.length) return null;
@@ -49,7 +65,7 @@
       var others = [];
       DRUGS.forEach(function (x) { if (x.group !== d.group && x.se) others = others.concat(x.se); });
       return q(d.id, "Which adverse effect is characteristic of " + shortName(d) + "?", short(right, 140),
-        distinct(others, [right], 3).map(function (s) { return short(s, 140); }), "");
+        distinct(others, [right], 3, d.se).map(function (s) { return short(s, 140); }), "");
     },
     drugFood: function (d) {
       var f = (d.food || []).filter(function (x) { return x.with && x.effect; });
@@ -62,7 +78,7 @@
         (x.food || []).forEach(function (y) { if (y.with && y.effect && y.with !== it.with) others.push(y.with + " — " + y.effect); });
       });
       return q(d.id, "Which food/drink interaction applies to " + shortName(d) + "?", short(right, 150),
-        distinct(others, [right], 3).map(function (s) { return short(s, 150); }), it.action ? "Advice: " + it.action : "");
+        distinct(others, [right], 3, (d.food || []).map(function (y) { return (y.with || "") + " " + (y.effect || ""); })).map(function (s) { return short(s, 150); }), it.action ? "Advice: " + it.action : "");
     },
     drugDdi: function (d) {
       var dd = (d.ddi || []).filter(function (x) { return x.with && x.effect; });
@@ -74,7 +90,7 @@
         (x.ddi || []).forEach(function (y) { if (y.effect) others.push(y.effect); });
       });
       return q(d.id, shortName(d) + " + " + it.with + ": what is the consequence?", short(it.effect, 150),
-        distinct(others, [it.effect], 3).map(function (s) { return short(s, 150); }), it.action ? "Management: " + it.action : "");
+        distinct(others, [it.effect], 3, (d.ddi || []).map(function (y) { return y.effect || ""; })).map(function (s) { return short(s, 150); }), it.action ? "Management: " + it.action : "");
     },
     drugLevel: function (d) {
       var m = /^([ABCDS])\b/.exec(d.nemlit || "");
@@ -96,7 +112,7 @@
       var others = [];
       DIS.forEach(function (x) { if (x.id !== z.id && x.category !== z.category && x.danger) others = others.concat(x.danger); });
       return q(z.id, "Which is a danger sign / referral criterion in " + z.name + "?", short(right, 150),
-        distinct(others, [right], 3).map(function (s) { return short(s, 150); }), "");
+        distinct(others, [right], 3, z.danger).map(function (s) { return short(s, 150); }), "");
     },
     diseaseAdvice: function (z) {
       if (!z.advice || !z.advice.length) return null;
@@ -104,7 +120,7 @@
       var others = [];
       DIS.forEach(function (x) { if (x.id !== z.id && x.category !== z.category && x.advice) others = others.concat(x.advice); });
       return q(z.id, "Which counselling point belongs to a patient with " + z.name + "?", short(right, 150),
-        distinct(others, [right], 3).map(function (s) { return short(s, 150); }), "");
+        distinct(others, [right], 3, z.advice).map(function (s) { return short(s, 150); }), "");
     }
   };
 
@@ -168,6 +184,9 @@
     if (scope && scope.type === "drug") { drugs = [drugById[scope.id]]; dis = []; }
     if (scope && scope.type === "drugs") dis = [];
     if (scope && scope.type === "diseases") drugs = [];
+    if (scope && scope.type === "law") {
+      return ((window.PR_EXTRAS || {}).law || []).map(function (c) { return { id: "law:" + c.id, topic: "law", front: c.front, back: c.back }; });
+    }
     drugs.forEach(function (d) {
       list.push({ id: "c:" + d.id + ":moa", topic: d.id, front: "Mechanism of action — " + shortName(d), back: [d.class, d.moa] });
       if (d.advice) list.push({ id: "c:" + d.id + ":adv", topic: d.id, front: "Patient counselling — " + shortName(d), back: d.advice });
@@ -202,5 +221,5 @@
     Store.save();
   }
 
-  window.Quiz = { build: build, cards: cards, due: due, grade: grade, shortName: shortName };
+  window.Quiz = { build: build, cards: cards, due: due, grade: grade, shortName: shortName, shuffle: shuffle, fromBank: fromBank, short: short };
 })();

@@ -28,11 +28,30 @@ def draw(size):
     return img.resize((size, size), Image.LANCZOS)
 
 
+def draw_stat(size):
+    """White-on-transparent capsule silhouette for the notification bar."""
+    s = size * 4
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx, cy, w, h = s * 0.5, s * 0.5, s * 0.84, s * 0.38
+    box = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]
+    d.rounded_rectangle(box, radius=int(h / 2), fill=(255, 255, 255, 255))
+    d.rectangle([cx - s * 0.02, box[1], cx + s * 0.02, box[3]], fill=(0, 0, 0, 0))
+    return img.rotate(35, resample=Image.BICUBIC).resize((size, size), Image.LANCZOS)
+
+
+STAT_SIZES = {"mdpi": 24, "hdpi": 36, "xhdpi": 48, "xxhdpi": 72, "xxxhdpi": 96}
+
+
 def main(res_dir):
     for density, size in SIZES.items():
         out = os.path.join(res_dir, "mipmap-" + density)
         os.makedirs(out, exist_ok=True)
         draw(size).save(os.path.join(out, "ic_launcher.png"))
+    for density, size in STAT_SIZES.items():
+        out = os.path.join(res_dir, "drawable-" + density)
+        os.makedirs(out, exist_ok=True)
+        draw_stat(size).save(os.path.join(out, "ic_stat.png"))
     draw(192).save(os.path.join(res_dir, "..", "..", "app", "icon-192.png"))
 
 

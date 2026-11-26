@@ -540,7 +540,7 @@ advice:
 pearls:
 - Do not delay antibiotics for LP or imaging in suspected bacterial meningitis
 - Delay ART in cryptococcal meningitis (COAT trial) to reduce mortality
-drugs: ceftriaxone, ampicillin, gentamicin, dexamethasone, chloramphenicol, amphotericin-b, fluconazole, ciprofloxacin, benzylpenicillin
+drugs: ceftriaxone, ampicillin, gentamicin, dexamethasone, chloramphenicol, amphotericin-b, fluconazole, ciprofloxacin, benzylpenicillin, cefotaxime, flucytosine
 
 === disease: sti-urethral-vaginal
 name: STIs — Urethral & Vaginal Discharge, PID (Syndromic Management)
@@ -686,7 +686,7 @@ advice:
 - Tinea: keep skin dry, do not share combs/caps; griseofulvin with fatty food, avoid pregnancy
 pearls:
 - Recurrent boils or extensive tinea → screen for diabetes and HIV
-drugs: cloxacillin, amoxicillin-clavulanate, phenoxymethylpenicillin, erythromycin, benzylpenicillin, ceftriaxone, clotrimazole, griseofulvin, permethrin, ivermectin, chlorphenamine
+drugs: cloxacillin, amoxicillin-clavulanate, phenoxymethylpenicillin, erythromycin, benzylpenicillin, ceftriaxone, clotrimazole, griseofulvin, permethrin, ivermectin, chlorphenamine, topical-antibacterials, whitfield
 
 === disease: fungal-candidiasis
 name: Candidiasis (Oral, Oesophageal, Vaginal)
@@ -771,7 +771,7 @@ advice:
 - Start acyclovir early and take five times a day
 pearls:
 - Zoster in a young person = offer HIV test (WHO stage 2)
-drugs: acyclovir, paracetamol, amitriptyline, carbamazepine, chlorphenamine
+drugs: acyclovir, paracetamol, amitriptyline, carbamazepine, chlorphenamine, calamine
 
 === disease: rabies
 name: Rabies & Animal Bite (Post-Exposure Prophylaxis)
@@ -862,7 +862,7 @@ pearls:
 - Always check glucose in a convulsing patient
 - Phenytoin IV: in saline only, ≤50 mg/min with ECG monitoring
 - Carbamazepine/phenytoin/phenobarbital: enzyme inducers — check ART, contraceptives, warfarin
-drugs: diazepam, phenobarbital, phenytoin, carbamazepine, sodium-valproate, levetiracetam, dextrose-50, magnesium-sulfate, folic-acid
+drugs: diazepam, phenobarbital, phenytoin, carbamazepine, sodium-valproate, levetiracetam, dextrose-50, magnesium-sulfate, folic-acid, lamotrigine, midazolam
 
 === disease: depression
 name: Major Depressive Disorder
@@ -905,7 +905,7 @@ advice:
 pearls:
 - Efavirenz can cause depression — consider switching to DTG
 - TCAs are dangerous in overdose — supply small amounts
-drugs: fluoxetine, amitriptyline
+drugs: fluoxetine, amitriptyline, sertraline, citalopram
 
 === disease: schizophrenia
 name: Schizophrenia & Acute Psychosis
@@ -950,7 +950,7 @@ advice:
 pearls:
 - NMS: stop antipsychotic, cool, IV fluids, refer (dantrolene/bromocriptine)
 - Metoclopramide + antipsychotic increases EPS
-drugs: haloperidol, chlorpromazine, risperidone, olanzapine, benzhexol, promethazine, diazepam
+drugs: haloperidol, chlorpromazine, risperidone, olanzapine, benzhexol, promethazine, diazepam, fluphenazine
 
 === disease: bipolar
 name: Bipolar Mood Disorder
@@ -988,7 +988,7 @@ advice:
 - Keep regular sleep; take mood stabiliser every day; attend blood tests
 pearls:
 - Carbamazepine induces enzymes — hormonal contraception and ART interactions
-drugs: sodium-valproate, carbamazepine, lithium, haloperidol, olanzapine, risperidone, diazepam
+drugs: sodium-valproate, carbamazepine, lithium, haloperidol, olanzapine, risperidone, diazepam, lamotrigine
 
 === disease: anxiety
 name: Generalized Anxiety & Panic Disorder
@@ -1027,7 +1027,7 @@ advice:
 - Benzodiazepines are for short-term use only
 pearls:
 - Always exclude hyperthyroidism and stimulant use
-drugs: fluoxetine, diazepam, propranolol, amitriptyline
+drugs: fluoxetine, diazepam, propranolol, amitriptyline, sertraline
 
 === disease: pph
 name: Postpartum Haemorrhage
@@ -1194,7 +1194,7 @@ advice:
 pearls:
 - Every hour of antibiotic delay increases mortality
 - Review antibiotics at 48–72 h (stewardship: de-escalate, IV-to-oral switch)
-drugs: ampicillin, cloxacillin, gentamicin, ceftriaxone, metronidazole, hydrocortisone, meropenem, vancomycin
+drugs: ampicillin, cloxacillin, gentamicin, ceftriaxone, metronidazole, hydrocortisone, meropenem, vancomycin, piperacillin-tazobactam, ceftriaxone-sulbactam, noradrenaline, dobutamine
 
 === disease: thyroid
 name: Thyroid Disorders (Hypo- and Hyperthyroidism)
@@ -1324,4 +1324,4 @@ advice:
 - Discard eye drops 28 days after opening
 pearls:
 - Red eye with pain and reduced vision is NOT simple conjunctivitis — think keratitis, uveitis, acute glaucoma
-drugs: chloramphenicol, ceftriaxone, erythromycin, cetirizine
+drugs: chloramphenicol, ceftriaxone, erythromycin, cetirizine, tetracycline-eye

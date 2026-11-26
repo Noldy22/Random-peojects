@@ -21,7 +21,7 @@ from notes_parser import clean_md, parse_quickref, parse_topics  # noqa: E402
 LIST_KEYS = {
     "uses", "dose", "ci", "cautions", "se", "ddi", "food", "monitor", "advice", "pearls",
     "causes", "risk", "features", "investigations", "nonpharm", "treatment", "special",
-    "complications", "danger",
+    "complications", "danger", "back", "steps",
 }
 TRIPLE_KEYS = {"ddi", "food"}
 warnings = []
@@ -168,7 +168,8 @@ def load_diseases(drug_ids, notes_text):
         d["symptomsMd"] = q.get("symptoms", "")
         diseases.append(d)
 
-    for d in parse_blocks(os.path.join(CONTENT, "diseases_stg.txt"), "disease"):
+    stg_files = sorted(f for f in os.listdir(CONTENT) if f.startswith("diseases_stg") and f.endswith(".txt"))
+    for d in [x for f in stg_files for x in parse_blocks(os.path.join(CONTENT, f), "disease")]:
         d.setdefault("source", "stg2021")
         diseases.append(d)
 
@@ -189,6 +190,29 @@ def load_mcqs(valid_topics):
         if q["topic"] not in valid_topics:
             warnings.append(f"mcq {q['id']}: unknown topic {q['topic']}")
     return qs
+
+
+def load_extras(valid_topics):
+    """Law flashcards, clinical cases and daily facts."""
+    law = parse_blocks(os.path.join(CONTENT, "law.txt"), "card")
+    cases = parse_blocks(os.path.join(CONTENT, "cases.txt"), "case")
+    for c in cases:
+        steps = []
+        for raw in c.get("steps", []):
+            parts = [p.strip() for p in raw.split("||")]
+            if len(parts) < 4:
+                warnings.append(f"case {c['id']}: step needs question, answer, distractors, explanation: {raw[:50]}")
+                continue
+            wrong = [w.strip() for p in parts[2:-1] for w in p.split("|") if w.strip()]
+            steps.append({"q": parts[0], "a": parts[1], "w": wrong, "why": parts[-1]})
+        c["steps"] = steps
+        if c.get("topic") not in valid_topics:
+            warnings.append(f"case {c['id']}: unknown topic {c.get('topic')}")
+    facts = parse_blocks(os.path.join(CONTENT, "facts.txt"), "fact")
+    for f in facts:
+        if f.get("topic") and f["topic"] not in valid_topics:
+            warnings.append(f"fact {f['id']}: unknown topic {f['topic']}")
+    return law, cases, facts
 
 
 def write_js(name, var, data):
@@ -220,11 +244,14 @@ def main():
         stg_raw = open(stg_path, encoding="utf-8").read()
     nemlit = nemlit_parser.parse(stg_raw) if stg_raw else []
 
-    mcqs = load_mcqs(drug_ids | {d["id"] for d in diseases} | {"law"})
+    topics = drug_ids | {d["id"] for d in diseases} | {"law"}
+    mcqs = load_mcqs(topics)
+    law, cases, facts = load_extras(topics)
     meta = {
         "built": datetime.date.today().isoformat(),
         "counts": {"drugs": len(drugs), "diseases": len(diseases), "nemlit": len(nemlit),
-                   "notes": len(library), "mcqs": len(mcqs)},
+                   "notes": len(library), "mcqs": len(mcqs),
+                   "law": len(law), "cases": len(cases), "facts": len(facts)},
     }
     sizes = {
         "drugs.js": write_js("drugs.js", "PR_DRUGS", drugs),
@@ -232,6 +259,7 @@ def main():
         "nemlit.js": write_js("nemlit.js", "PR_NEMLIT", nemlit),
         "notes.js": write_js("notes.js", "PR_NOTES", library),
         "mcqs.js": write_js("mcqs.js", "PR_MCQS", mcqs),
+        "extras.js": write_js("extras.js", "PR_EXTRAS", {"law": law, "cases": cases, "facts": facts}),
         "meta.js": write_js("meta.js", "PR_META", meta),
     }
     for w in warnings:

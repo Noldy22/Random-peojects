@@ -1,0 +1,281 @@
+# Pharmacy law flashcards, condensed from your Forensic Pharmacy (PP 420) notes.
+
+=== card: l1
+front: Pharmacy Act (Cap. 311) vs TMDA Act (Cap. 219) — who regulates what?
+back:
+- Pharmacy Council (Cap. 311): the PROFESSION and PRACTICE — pharmacists, technicians, assistants, ADDO dispensers, premises permits, ethics, training
+- TMDA (Cap. 219): the PRODUCTS — registration (marketing authorisation), GMP, import/export, clinical trials, pharmacovigilance, recalls
+
+=== card: l2
+front: Register, Roll, List — which cadre goes where?
+back:
+- Pharmacist → REGISTERED in the Register (ss. 14–22)
+- Pharmaceutical technician → ENROLLED in the Roll (ss. 23–26)
+- Pharmaceutical assistant → ENLISTED in the List (ss. 27–30)
+
+=== card: l3
+front: Types of pharmacist registration
+back:
+- Full (s.16): degree + 12-month internship + licensing exam
+- Provisional (s.18): graduates during internship only
+- Temporary (s.19): non-resident foreign pharmacists for a specific assignment (max 12 months)
+
+=== card: l4
+front: Premises certificate vs pharmacy permit — validity
+back:
+- Premises Registration Certificate: 5 years; renew ≥3 months before expiry
+- Pharmacy (business) permit: 1 year, expires 30 June; renew ≥3 months before
+
+=== card: l5
+front: Distance criteria for a new community pharmacy (Reg. 4, 2020)
+back:
+- ≥150 m from an existing community pharmacy
+- ≥500 m tertiary hospital; ≥400 m regional referral; ≥300 m district hospital; ≥200 m health centre/dispensary
+- Not near fuel stations, bars, flood zones or labs
+
+=== card: l6
+front: Exceptions to the distance criteria (Reg. 4(3))
+back:
+- Pharmacy inside/near a private health facility
+- Renewal at the same premises
+- Separated by a highway/double tarmac road
+- Different floors of a shopping centre
+- Relocation due to force majeure
+
+=== card: l7
+front: Minimum premises standards
+back:
+- Community pharmacy ≥30 m² (display, dispensing room, pharmacist's office)
+- Wholesale ≥60 m² (display, store, receiving, dispatch, office)
+- Internal height ≥2.5 m; temperature below 25°C with a wall thermometer
+
+=== card: l8
+front: Temporary closure rules (Reg. 17)
+back:
+- Notify the Council BEFORE closing
+- Maximum 90 days, maintaining Good Storage Practice
+- Over 90 days: explain in writing why the permit should not be suspended
+- Closing without notice is an offence
+
+=== card: l9
+front: Steps to suspend/cancel a pharmacy permit (Reg. 15)
+back:
+- Registrar notifies owner in writing with grounds
+- Owner makes written representation
+- Registrar recommends to Council if not rectified
+- Council directs cancellation/suspension; certificate surrendered, medicines disposed per TMDA Act
+
+=== card: l10
+front: Grounds for a Council inquiry (Inquiry Regulations 2020)
+back:
+- Breach of Code of Ethics; fraud/exam cheating; criminal conviction; incompetence; failing CPD
+- Mental disability; certificate lending; drug diversion; supplying addicts; non-compliance with the Act
+
+=== card: l11
+front: Disciplinary inquiry timelines
+back:
+- Registrar registers complaint and notifies respondent within 7 working days
+- Respondent replies within 14 working days (no reply = contempt)
+- Charge sheet served ≥14 days before inquiry; pre-hearing ≥3 days before
+- Decision served within 7 days; review notice within 7 days, application within 14 days
+
+=== card: l12
+front: Sanctions the Council can impose
+back:
+- Removal from Register/Roll/List (deregistration)
+- Suspension
+- Caution, censure or reprimand
+- Costs of the inquiry
+- Probation with conditions
+
+=== card: l13
+front: Prescription validity (Prescription Handling & Control Regs 2020)
+back:
+- Standard prescription: 7 days
+- Refill prescription for stable patients: 180 days
+- No refills for controlled drugs
+
+=== card: l14
+front: Prescription colours by facility level
+back:
+- White — tertiary
+- Yellow — secondary
+- Blue — primary
+
+=== card: l15
+front: Particulars required on a prescription (any 8)
+back:
+- Serial number; facility name, level, registration number, address
+- Date; patient name, age, sex, weight, address
+- Disease code; generic name, form, strength, dose
+- Prescriber name, designation, registration no., phone, signature and stamp; supply period/refills
+
+=== card: l16
+front: Extra requirements for controlled-drug prescriptions
+back:
+- One drug only
+- Entirely in prescriber's handwriting
+- Quantity in words and figures
+- Countersigned by patient/representative at dispensing; record in the register
+
+=== card: l17
+front: When may a pharmacist adjust a prescription? (Reg. 7)
+back:
+- Only after consulting the prescriber
+- To improve adherence, manage an interaction, correct dose for clinical parameters, or prevent serious harm
+- Record on the Second Schedule form
+
+=== card: l18
+front: Penalty for dispensing a prescription medicine without a valid prescription
+back:
+- Fine TZS 500,000–5,000,000 and/or imprisonment up to 12 months (Reg. 3(2))
+
+=== card: l19
+front: Mandatory label information on dispensed medicines
+back:
+- Patient's full name; date
+- Generic name and strength
+- Clear dosage instructions
+- Cautionary labels
+- Name and address of the pharmacy
+
+=== card: l20
+front: Superintendent pharmacist — temporary absence
+back:
+- "Temporary absence" = more than 7 days
+- Another pharmacist must supervise
+- If none, services restricted to the scope of staff present
+- Breach = professional misconduct
+
+=== card: l21
+front: Who supervises institutional pharmacies at primary level? (Reg. 11)
+back:
+- Health centre pharmacy → pharmaceutical technician
+- Dispensary pharmacy → pharmaceutical assistant
+- All other institutional pharmacies → a pharmacist
+
+=== card: l22
+front: Online pharmacy obligations (Reg. 16)
+back:
+- Only registered pharmacies; inform Council; valid domain
+- Homepage shows registration no., superintendent, hours, address
+- No prescription medicines on the homepage; verify prescriptions
+
+=== card: l23
+front: Pharmaceutical inspectors (Inspection Regs 2019)
+back:
+- Appointed by the Registrar; no conviction >6 months in past 3 years
+- Enter premises at reasonable times without warrant; take samples, photos, videos
+- Order temporary closure; supervise disposal
+- Report quarterly and annually to the Registrar
+
+=== card: l24
+front: ADDO (DLDM) — governance tiers
+back:
+- Ward Health Committee: routine inspection, quarterly reports
+- District CFDC: accreditation applications, inspection at least quarterly
+- Regional RHMT: supervisory audits
+- Pharmacy Council: issues/cancels accreditation and permits
+
+=== card: l25
+front: Medicines NOT allowed in an ADDO
+back:
+- All injectables and IV fluids
+- Narcotics, psychotropics, precursors
+- Broad-spectrum/WATCH antibiotics (ceftriaxone, cefixime, ciprofloxacin)
+- Cytotoxics; unregistered/expired/unlabelled medicines
+
+=== card: l26
+front: ADDO inspection and complaint rules
+back:
+- Inspection team of at least 2 inspectors
+- Complaints resolved within 2 weeks (14 days), then escalate Ward → District → Region → Council
+
+=== card: l27
+front: TMDA — key numbers
+back:
+- Product registration valid 5 years; re-register ≥6 months before expiry
+- GMP certificate valid 3 years
+- Imported medicines need ≥60% remaining shelf-life (50% if ≤24-month shelf-life, with approval)
+- Stability zone IVb (30°C/75% RH)
+
+=== card: l28
+front: CTD dossier modules
+back:
+- Module 1: administrative/product information
+- Module 2: summaries
+- Module 3: quality (CMC)
+- Module 4: non-clinical
+- Module 5: clinical incl. bioequivalence
+
+=== card: l29
+front: Clinical trial SAE reporting to TMDA
+back:
+- Fatal/life-threatening: within 7 calendar days
+- Other serious adverse events: within 15 calendar days
+- Requires NatHREC/IRB ethics approval before TMDA certificate
+
+=== card: l30
+front: Product recall classes
+back:
+- Class I: life-threatening → start within 24–48 h, to patient level
+- Class II: temporary/reversible harm → within 72 h, to retail level
+- Class III: unlikely to harm → days–weeks, to wholesale level
+
+=== card: l31
+front: Section 57 TMDA exemption — unregistered products may be imported for
+back:
+- Emergencies/outbreaks
+- Approved clinical trials
+- Named-patient compassionate use
+- Approved donations to public health programmes
+
+=== card: l32
+front: Internship and licensing exam
+back:
+- Internship 12 months (extendable to 2 years)
+- Exam eligibility after ≥9 months of internship
+- Exams 3 times a year (Feb, June, Oct); notice 60 days before; apply ≥30 days before
+- Papers: 1 Compounding/calculations/QA; 2 Hospital & community practice; 3 Law & ethics
+
+=== card: l33
+front: NEMLIT 2021 — prescribing levels by cadre
+back:
+- Assistant Clinical Officer: A
+- Clinical Officer: A, B
+- Assistant Medical Officer: A, B, C
+- Medical Officer: A–D
+- Specialist: A–D and S
+
+=== card: l34
+front: NEMLIT 2021 — stocking levels by facility
+back:
+- Dispensary: A
+- Health centre: A, B
+- District hospital: A, B, C
+- Regional referral: A–D
+- Tertiary/specialised: A–D and S
+
+=== card: l35
+front: Pharmacy Act — advertising restrictions (s.46)
+back:
+- No false/misleading advertising of medicines, devices or herbal medicines
+- No promotion without Council written approval
+- No sales tied to bonuses/discounts
+- Fine TZS 2–10 million or 6 months–3 years (individual)
+
+=== card: l36
+front: Appeals under the Pharmacy Act
+back:
+- General (s.51): to the Minister within 30 days, then High Court
+- Against certificate cancellation/suspension (s.48(2)): to the Minister within 7 days
+- s.49(5): suspension cannot exceed 12 months
+
+=== card: l37
+front: The 5-step dispensing cycle
+back:
+- 1 Prescription evaluation (legality, completeness, therapy)
+- 2 Assembly/compounding (read label 3 times, counting tray)
+- 3 Packaging and labelling
+- 4 Final check and recording (registers)
+- 5 Counselling and handover (teach-back)

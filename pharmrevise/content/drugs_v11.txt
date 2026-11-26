@@ -1,0 +1,1279 @@
+# Drug monographs added in v1.1 (drugs referenced by disease topics that had no monograph).
+
+=== drug: sertraline
+name: Sertraline
+class: Selective serotonin reuptake inhibitor (SSRI)
+group: Psychiatric
+nemlit: Not listed in NEMLIT 2021 (fluoxetine S, citalopram D are the listed SSRIs)
+forms: Tablet 50 mg, 100 mg
+moa: Inhibits presynaptic serotonin reuptake; shorter half-life than fluoxetine, low milk transfer.
+uses:
+- Major depression, generalised anxiety, panic disorder, OCD, PTSD
+- Preferred SSRI in pregnancy, breastfeeding and cardiac disease
+dose:
+- Depression/anxiety: 50 mg once daily; increase by 50 mg every 1–2 weeks (max 200 mg); panic/PTSD start 25 mg
+ci:
+- MAOI within 14 days; mania; concurrent pimozide
+se:
+- Nausea, diarrhoea, insomnia, sexual dysfunction, early anxiety/agitation, hyponatraemia (elderly), bleeding risk
+ddi:
+- Tramadol / MAOIs / linezolid :: Serotonin syndrome :: Avoid
+- NSAIDs / aspirin / warfarin :: GI bleeding :: Add PPI; monitor INR
+food:
+- Alcohol :: Worsens depression and sedation :: Avoid
+preg: Preferred SSRI if medication needed (neonatal adaptation syndrome possible).
+lact: Preferred SSRI in breastfeeding.
+hepatic: Reduce dose.
+monitor:
+- Mood and suicidal thoughts in the first 4 weeks; sodium in elderly
+advice:
+- Benefit appears after 2–4 weeks; continue 6–12 months after recovery; do not stop suddenly
+- Take with food if it upsets your stomach
+storage: Below 25°C.
+pearls:
+- Least drug interactions and safest SSRI after MI (SADHART)
+
+=== drug: citalopram
+name: Citalopram
+class: Selective serotonin reuptake inhibitor (SSRI)
+group: Psychiatric
+nemlit: D (tablet 20 mg)
+forms: Tablet 10 mg, 20 mg
+moa: Selective serotonin reuptake inhibitor.
+uses:
+- Depression, panic disorder, anxiety
+dose:
+- 20 mg once daily (max 40 mg; 20 mg if >65 years or hepatic impairment)
+ci:
+- QT prolongation or with QT-prolonging drugs; MAOI within 14 days
+se:
+- Dose-dependent QT prolongation; nausea, insomnia, sexual dysfunction, hyponatraemia
+ddi:
+- Haloperidol / amiodarone / erythromycin / quinine :: Torsades de pointes :: Avoid
+- Omeprazole :: Raised citalopram (CYP2C19) :: Max 20 mg
+- Tramadol / MAOIs :: Serotonin syndrome :: Avoid
+food:
+- Alcohol :: Sedation :: Avoid
+preg: Use if needed.
+lact: Prefer sertraline.
+monitor:
+- ECG if cardiac risk; mood
+advice:
+- Same as other SSRIs: effect after 2–4 weeks; do not stop suddenly
+storage: Below 25°C.
+pearls:
+- Max 20 mg in elderly because of QT risk
+
+=== drug: lamotrigine
+name: Lamotrigine
+class: Anticonvulsant (sodium channel blocker); mood stabiliser
+group: CNS
+nemlit: S (tablet 100 mg, 200 mg)
+forms: Tablet 25 mg, 50 mg, 100 mg, 200 mg; dispersible 5 mg, 25 mg
+moa: Blocks voltage-gated sodium channels → reduces glutamate release.
+uses:
+- Focal and generalised epilepsy (preferred in women of childbearing age)
+- Bipolar depression prophylaxis
+dose:
+- Monotherapy: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50–100 mg every 1–2 weeks to 100–200 mg/day
+- With valproate: halve all doses (25 mg on alternate days to start)
+ci:
+- Previous lamotrigine rash/SJS
+se:
+- Rash (SJS/TEN risk — highest with fast titration or with valproate), dizziness, diplopia, headache, insomnia
+ddi:
+- Sodium valproate :: Doubles lamotrigine levels → SJS :: Halve lamotrigine dose, titrate slowly
+- Combined oral contraceptives :: Lower lamotrigine levels (seizures); levels rise in pill-free week :: Monitor, adjust dose
+- Carbamazepine / phenytoin / rifampicin :: Reduce lamotrigine levels :: Higher doses needed
+food:
+- None significant
+preg: One of the safest antiepileptics in pregnancy; levels fall — monitor and adjust; folic acid 5 mg.
+lact: Compatible (monitor infant for rash).
+monitor:
+- Rash during titration; seizure control
+advice:
+- Increase the dose exactly as scheduled — never faster
+- Stop and seek help immediately for any rash, mouth ulcers, fever or swollen glands
+storage: Below 25°C.
+pearls:
+- Slow titration is the key to avoiding Stevens–Johnson syndrome
+
+=== drug: fluphenazine
+name: Fluphenazine decanoate (depot)
+class: Typical antipsychotic — long-acting injectable
+group: Psychiatric
+nemlit: C (injection 25 mg/mL decanoate)
+forms: Oily depot injection 25 mg/mL
+moa: Potent D2 antagonist released slowly from oily depot over 2–4 weeks.
+uses:
+- Maintenance treatment of schizophrenia when adherence to oral medicines is poor
+dose:
+- Test dose 12.5 mg deep IM, then 12.5–50 mg every 2–4 weeks (adjust to response)
+ci:
+- Severe depression, Parkinson's disease, coma, blood dyscrasias
+se:
+- Extrapyramidal effects (common), tardive dyskinesia, NMS, sedation, hyperprolactinaemia, injection-site reactions
+ddi:
+- Other antipsychotics / metoclopramide :: Additive EPS :: Avoid
+- Alcohol / sedatives :: Sedation :: Avoid
+food:
+- Alcohol :: Sedation :: Avoid
+preg: Use if needed; EPS in neonate.
+lact: Monitor infant.
+monitor:
+- EPS at every visit; next injection date
+advice:
+- Come back on your injection date — the depot keeps you well; report stiffness or restlessness
+storage: Protect from light.
+pearls:
+- Always give an oral trial or test dose first to check tolerance
+
+=== drug: midazolam
+name: Midazolam
+class: Short-acting benzodiazepine
+group: CNS
+nemlit: D (injection 1 mg/mL, 5 mg/mL)
+forms: Injection 1 mg/mL, 5 mg/mL; buccal solution
+moa: GABA-A positive allosteric modulator; water-soluble, rapid onset, short duration.
+uses:
+- Status epilepticus (IV/IM/buccal), procedural sedation, premedication, ICU sedation
+dose:
+- Status epilepticus: 0.1 mg/kg IV (STG), repeat every 5 min up to 3 doses; IM 10 mg (>40 kg); buccal 10 mg adults
+- Refractory status: 0.2 mg/kg load then 0.1–0.2 mg/kg/hour infusion (ICU)
+ci:
+- Severe respiratory depression; acute narrow-angle glaucoma; myasthenia gravis
+se:
+- Respiratory depression, hypotension, apnoea (rapid IV), amnesia, paradoxical agitation
+ddi:
+- Opioids / alcohol :: Respiratory depression :: Monitor; reduce doses
+- Ritonavir / clarithromycin / fluconazole :: Greatly raised levels :: Avoid or reduce
+- Rifampicin :: Reduced effect :: Monitor
+food:
+- Grapefruit (oral form) :: Raised levels :: Avoid
+preg: Use when needed.
+lact: Short courses compatible.
+monitor:
+- Respiratory rate, SpO2, BP; resuscitation equipment ready
+advice:
+- Hospital use; no driving for 24 h after sedation
+storage: Controlled (psychotropic).
+pearls:
+- IM/buccal midazolam is as effective as IV diazepam for seizures when IV access is difficult
+
+=== drug: nimodipine
+name: Nimodipine
+class: Calcium channel blocker (cerebroselective dihydropyridine)
+group: Cardiovascular
+nemlit: S (capsule 30 mg)
+forms: Tablet/capsule 30 mg; IV infusion
+moa: Preferentially dilates cerebral arteries; prevents vasospasm after subarachnoid haemorrhage.
+uses:
+- Prevention of delayed ischaemic deficit after aneurysmal subarachnoid haemorrhage
+dose:
+- 60 mg orally every 4 hours for 21 days, started within 4 days of the bleed
+ci:
+- Unstable angina, within 1 month of MI
+se:
+- Hypotension, headache, flushing, nausea
+ddi:
+- Rifampicin / carbamazepine / phenytoin :: Greatly reduced effect :: Avoid
+- Antihypertensives :: Hypotension :: Monitor BP
+food:
+- Grapefruit juice :: Raised levels :: Avoid
+preg: Specialist use.
+lact: Avoid.
+monitor:
+- BP; neurological status
+advice:
+- Hospital use; take exactly every 4 hours
+storage: Protect from light.
+pearls:
+- STG 7th Ed. lists nimodipine specifically for SAH — weak BP-lowering effect
+
+=== drug: ceftazidime
+name: Ceftazidime
+class: Third-generation cephalosporin (antipseudomonal) — AWaRe WATCH
+group: Anti-infective
+nemlit: D (powder for injection 250 mg)
+forms: Powder for injection 500 mg, 1 g, 2 g
+moa: β-lactam cell-wall inhibitor with activity against Pseudomonas aeruginosa; weak Gram-positive cover.
+uses:
+- Febrile neutropenia, Pseudomonas infections, hospital-acquired pneumonia, melioidosis
+dose:
+- Adults: 1–2 g IV every 8 hours; children 30–50 mg/kg every 8 hours
+ci:
+- Cephalosporin allergy
+se:
+- Diarrhoea, C. difficile, rash, raised LFTs, phlebitis, encephalopathy in renal failure
+ddi:
+- Aminoglycosides :: Increased nephrotoxicity :: Monitor
+food:
+- Not applicable
+preg: Safe.
+lact: Compatible.
+renal: Reduce dose if eGFR <50.
+monitor:
+- Culture results, renal function
+advice:
+- Hospital use
+storage: Below 25°C.
+pearls:
+- Poor against Gram-positives — not for community pneumonia alone
+
+=== drug: piperacillin-tazobactam
+name: Piperacillin + tazobactam
+class: Antipseudomonal penicillin + β-lactamase inhibitor — AWaRe WATCH
+group: Anti-infective
+nemlit: S (powder 2.25 g, 4.5 g)
+forms: Powder for injection 4 g/0.5 g (4.5 g)
+moa: Broad-spectrum β-lactam (Gram-positive, Gram-negative incl. Pseudomonas, anaerobes) protected by tazobactam.
+uses:
+- Severe hospital-acquired sepsis, febrile neutropenia, intra-abdominal infection, severe diabetic foot infection
+dose:
+- 4.5 g IV every 8 hours (every 6 h for Pseudomonas/neutropenia); children 100/12.5 mg/kg every 8 hours
+ci:
+- Penicillin allergy
+se:
+- Diarrhoea, C. difficile, rash, hypokalaemia, thrombocytopenia, AKI with vancomycin
+ddi:
+- Vancomycin :: Increased AKI :: Monitor creatinine
+- Methotrexate :: Toxicity :: Avoid
+food:
+- Not applicable
+preg: Safe.
+lact: Compatible.
+renal: Reduce dose if eGFR <40.
+monitor:
+- Renal function, electrolytes, cultures (de-escalate)
+advice:
+- Hospital use
+storage: Below 25°C.
+pearls:
+- Reserve-level stewardship antibiotic — de-escalate when cultures return
+
+=== drug: cefotaxime
+name: Cefotaxime
+class: Third-generation cephalosporin — AWaRe WATCH
+group: Anti-infective
+nemlit: Check facility list (ceftriaxone B is the main listed agent)
+forms: Powder for injection 500 mg, 1 g
+moa: Cell-wall synthesis inhibitor; can be given with calcium-containing fluids.
+uses:
+- Neonatal sepsis and meningitis (preferred over ceftriaxone in neonates with jaundice or calcium infusions)
+- Meningitis, SBP, severe pneumonia
+dose:
+- Neonates: 50 mg/kg every 6–12 hours (by age); children 50 mg/kg every 6–8 hours; adults 1–2 g every 8 hours
+ci:
+- Cephalosporin allergy
+se:
+- Diarrhoea, rash, phlebitis
+ddi:
+- Aminoglycosides :: Nephrotoxicity :: Monitor
+food:
+- Not applicable
+preg: Safe.
+lact: Compatible.
+renal: Halve dose if eGFR <20.
+monitor:
+- Response, cultures
+advice:
+- Hospital use
+storage: Below 25°C.
+pearls:
+- Cefotaxime does not displace bilirubin — safer than ceftriaxone in jaundiced neonates
+
+=== drug: ceftriaxone-sulbactam
+name: Ceftriaxone + sulbactam
+class: Cephalosporin + β-lactamase inhibitor — AWaRe WATCH
+group: Anti-infective
+nemlit: D (injection 1.5 g vial)
+forms: Powder for injection 1.5 g (1 g + 0.5 g)
+moa: Sulbactam protects ceftriaxone from some β-lactamases.
+uses:
+- Sepsis not responding to first-line ampicillin/cloxacillin/gentamicin or ceftriaxone (STG 2021 escalation)
+dose:
+- Adults 1.5–3 g IV once daily; children 75–120 mg/kg once daily (STG) for 4–14 days with gentamicin
+ci:
+- Cephalosporin/penicillin anaphylaxis; neonates with calcium infusions
+se:
+- As ceftriaxone: diarrhoea, rash, biliary sludge
+ddi:
+- Calcium-containing IV fluids :: Precipitation :: Never co-infuse
+food:
+- Not applicable
+preg: Use if needed.
+lact: Compatible.
+monitor:
+- Response at 48–72 h; cultures
+advice:
+- Hospital use
+storage: Below 25°C.
+pearls:
+- Escalation step in STG sepsis algorithm before piperacillin-tazobactam/meropenem
+
+=== drug: flucytosine
+name: Flucytosine (5-FC)
+class: Pyrimidine antifungal
+group: Anti-infective
+nemlit: Listed in antifungals (isotonic infusion; oral where available)
+forms: Tablet 500 mg; infusion 10 mg/mL
+moa: Converted inside fungi to 5-fluorouracil → inhibits DNA/RNA synthesis; synergistic with amphotericin/fluconazole.
+uses:
+- Cryptococcal meningitis induction (with amphotericin B or fluconazole)
+dose:
+- 100 mg/kg/day in 4 divided doses for 7–14 days
+ci:
+- Severe renal impairment without dose adjustment; pregnancy (relative)
+se:
+- Bone marrow suppression, hepatotoxicity, GI upset
+ddi:
+- Zidovudine / myelosuppressives :: Additive marrow toxicity :: Monitor FBC
+food:
+- None significant
+preg: Avoid unless life-threatening (teratogenic in animals).
+lact: Avoid.
+renal: Reduce dose by eGFR.
+monitor:
+- FBC and LFTs twice weekly; creatinine
+advice:
+- Hospital/specialist use
+storage: Below 25°C.
+pearls:
+- Never used alone (rapid resistance)
+
+=== drug: tetracycline-eye
+name: Tetracycline 1% eye ointment
+class: Topical ophthalmic antibiotic (tetracycline)
+group: Anti-infective
+nemlit: A (oxytetracycline/tetracycline eye ointment)
+forms: Eye ointment 1% (oxytetracycline 3% in some lists)
+moa: Inhibits bacterial protein synthesis (30S).
+uses:
+- Prophylaxis of ophthalmia neonatorum (both eyes within 1 hour of birth)
+- Bacterial conjunctivitis, trachoma (with azithromycin)
+dose:
+- Newborn: single application to each eye after birth
+- Conjunctivitis: apply 3–4 times daily for 5–7 days; trachoma twice daily for 6 weeks
+ci:
+- Hypersensitivity
+se:
+- Transient blurring, local irritation
+ddi:
+- None significant
+food:
+- Not applicable
+preg: Topical use safe.
+lact: Safe.
+monitor:
+- Response
+advice:
+- Pull the lower lid down and apply a thin line; do not touch the eye with the tube tip; vision blurs briefly
+storage: Below 25°C; discard 28 days after opening.
+pearls:
+- Routine newborn eye prophylaxis is a level-A essential intervention
+
+=== drug: pantoprazole
+name: Pantoprazole
+class: Proton pump inhibitor
+group: Gastrointestinal
+nemlit: C (tablet 40 mg; injection 40 mg)
+forms: Tablet 20 mg, 40 mg; powder for injection 40 mg
+moa: Irreversible H+/K+-ATPase inhibitor; less CYP2C19 inhibition than omeprazole.
+uses:
+- Upper GI bleeding (IV), PUD, GORD, NSAID prophylaxis; PPI of choice with clopidogrel
+dose:
+- UGI bleed (STG): 80 mg IV stat, then 8 mg/hour infusion for 72 hours (children 1 mg/kg then 1 mg/kg/h)
+- Oral: 40 mg once daily before breakfast
+ci:
+- Hypersensitivity
+se:
+- Headache, diarrhoea; long-term hypomagnesaemia, B12 deficiency, C. difficile
+ddi:
+- Atazanavir / rilpivirine :: Reduced absorption :: Avoid
+- Clopidogrel :: Minimal interaction :: Preferred PPI
+food:
+- Food :: Best before breakfast :: Take 30–60 min before food
+preg: Use if needed.
+lact: Compatible.
+monitor:
+- Bleeding signs; review need after 8 weeks
+advice:
+- Swallow whole before breakfast
+storage: Below 25°C.
+pearls:
+- Choose pantoprazole for patients on clopidogrel
+
+=== drug: octreotide
+name: Octreotide
+class: Somatostatin analogue
+group: Gastrointestinal
+nemlit: S (injection)
+forms: Injection 50 mcg/mL, 100 mcg/mL
+moa: Inhibits splanchnic vasodilator hormones → reduces portal blood flow and pressure; inhibits GI hormones.
+uses:
+- Acute variceal bleeding (with endoscopy and antibiotics); carcinoid/VIPoma symptoms; sulfonylurea overdose
+dose:
+- Variceal bleed: 50 mcg IV bolus, then 50 mcg/hour infusion for 2–5 days (STG: 5 days)
+ci:
+- Hypersensitivity
+se:
+- Abdominal cramps, nausea, hyper/hypoglycaemia, bradycardia, gallstones (long-term)
+ddi:
+- Insulin / sulfonylureas :: Altered glucose control :: Monitor glucose
+- Ciclosporin :: Reduced absorption :: Monitor levels
+food:
+- Not applicable
+preg: Use if needed.
+lact: Unknown.
+monitor:
+- Glucose, HR
+advice:
+- Hospital use
+storage: 2–8°C.
+pearls:
+- STG 2021 lists the bolus as "50 mg" — the correct dose is 50 MICROgrams
+
+=== drug: terlipressin
+name: Terlipressin
+class: Vasopressin analogue
+group: Gastrointestinal
+nemlit: S (0.12 mg/mL injection)
+forms: Injection 1 mg vial
+moa: Prodrug of lysine-vasopressin; splanchnic vasoconstriction lowers portal pressure; improves renal perfusion in hepatorenal syndrome.
+uses:
+- Acute variceal bleeding; hepatorenal syndrome (with albumin)
+dose:
+- Variceal bleed: 2 mg IV every 4 hours until controlled (then 1 mg 4-hourly), up to 5 days
+ci:
+- Ischaemic heart disease, peripheral vascular disease, pregnancy
+se:
+- Ischaemia (abdominal pain, chest pain, digital ischaemia), hypertension, hyponatraemia, bradycardia
+ddi:
+- Beta-blockers :: Bradycardia :: Monitor
+food:
+- Not applicable
+preg: Contraindicated (uterine contraction).
+lact: Avoid.
+monitor:
+- BP, ECG, sodium
+advice:
+- Hospital use
+storage: 2–8°C.
+pearls:
+- Only vasoactive drug shown to reduce mortality in variceal bleeding
+
+=== drug: rifaximin
+name: Rifaximin
+class: Non-absorbable rifamycin antibiotic
+group: Gastrointestinal
+nemlit: Not found in NEMLIT 2021 extract
+forms: Tablet 550 mg
+moa: Inhibits bacterial RNA synthesis in the gut; reduces ammonia-producing bacteria; <1% absorbed.
+uses:
+- Prevention of recurrent hepatic encephalopathy (with lactulose); traveller's diarrhoea
+dose:
+- 550 mg twice daily
+ci:
+- Intestinal obstruction
+se:
+- Nausea, bloating, peripheral oedema, C. difficile (rare)
+ddi:
+- Few (minimal absorption) :: — :: —
+food:
+- None significant
+preg: Avoid.
+lact: Avoid.
+monitor:
+- Mental state, bowel habit
+advice:
+- Continue lactulose as well; report confusion or drowsiness
+storage: Below 25°C.
+pearls:
+- Add-on to lactulose, not a replacement
+
+=== drug: mesalazine
+name: Mesalazine (5-aminosalicylic acid)
+class: Aminosalicylate
+group: Gastrointestinal
+nemlit: S (tablet 400, 500, 800 mg); sulfasalazine D
+forms: Gastro-resistant tablets 400 mg, 800 mg; suppositories; enemas
+moa: Local anti-inflammatory effect in colonic mucosa (inhibits prostaglandin/leukotriene synthesis, NF-κB).
+uses:
+- Induction and maintenance of remission in mild–moderate ulcerative colitis
+dose:
+- Active UC: 2.4–4.8 g/day in divided doses; maintenance 1.2–2.4 g/day; distal disease rectal forms
+ci:
+- Salicylate allergy; severe renal impairment
+se:
+- Headache, GI upset, rash; interstitial nephritis, pancreatitis, blood dyscrasias (rare)
+ddi:
+- Lactulose / antacids :: May affect release of delayed-release forms :: Separate
+- Azathioprine :: Increased myelosuppression :: Monitor FBC
+food:
+- None significant
+preg: Safe (low-dose).
+lact: Compatible.
+renal: Monitor creatinine.
+monitor:
+- Creatinine before, at 3 months, then yearly; FBC if fever/sore throat
+advice:
+- Swallow whole; continue even when well to prevent flares; report sore throat, bruising
+storage: Below 25°C.
+pearls:
+- Brands are not interchangeable — prescribe by brand
+
+=== drug: noradrenaline
+name: Noradrenaline (norepinephrine)
+class: Vasopressor (α1 > β1 agonist)
+group: Emergency
+nemlit: S (injection 2 mg/mL)
+forms: Concentrate 1 mg/mL or 2 mg/mL (as base) for dilution
+moa: α1 vasoconstriction raises systemic vascular resistance and MAP; modest β1 inotropy.
+uses:
+- Septic shock (first-line vasopressor) after fluid resuscitation; vasodilatory shock
+dose:
+- STG: 5–20 mcg/min IV infusion via central line (or large peripheral vein short term), titrate to MAP ≥65 mmHg
+ci:
+- Uncorrected hypovolaemia
+se:
+- Tissue necrosis with extravasation, arrhythmias, peripheral/mesenteric ischaemia, hypertension
+ddi:
+- MAOIs / TCAs :: Severe hypertension :: Avoid/reduce dose
+- Linezolid :: Hypertension :: Caution
+food:
+- Not applicable
+preg: Use when life-threatening.
+lact: Not applicable.
+monitor:
+- Continuous BP (arterial line ideally), HR, urine output, lactate, infusion site
+advice:
+- ICU/HDU use
+storage: Protect from light; diluted in 5% dextrose.
+pearls:
+- Extravasation antidote: phentolamine infiltration
+
+=== drug: dobutamine
+name: Dobutamine
+class: Inotrope (β1 agonist)
+group: Emergency
+nemlit: S
+forms: Injection 12.5 mg/mL (20 mL)
+moa: β1 stimulation increases contractility and cardiac output; mild β2 vasodilatation.
+uses:
+- Cardiogenic shock, septic shock with poor cardiac output, low-output heart failure
+dose:
+- 2–20 mcg/kg/min IV infusion (STG), titrated to response
+ci:
+- Hypertrophic obstructive cardiomyopathy
+se:
+- Tachycardia, arrhythmias, hypotension (vasodilatation), angina
+ddi:
+- Beta-blockers :: Reduced effect :: Higher doses needed
+food:
+- Not applicable
+preg: Use if needed.
+lact: Not applicable.
+monitor:
+- ECG, BP, urine output
+advice:
+- ICU use
+storage: Below 25°C.
+pearls:
+- Inotrope, not a vasopressor — may lower BP
+
+=== drug: thiamine
+name: Thiamine (vitamin B1)
+class: Vitamin
+group: Emergency
+nemlit: Listed under vitamins (tablet/injection)
+forms: Tablet 50 mg, 100 mg; injection 100 mg/mL
+moa: Cofactor (thiamine pyrophosphate) for pyruvate dehydrogenase and transketolase — glucose metabolism in brain and heart.
+uses:
+- Wernicke's encephalopathy (treatment and prevention) in alcohol dependence and malnutrition
+- Beriberi; refeeding syndrome prevention; give before glucose in at-risk patients
+dose:
+- Suspected Wernicke's: 200–500 mg IV three times daily for 3–5 days, then 100 mg orally daily
+- Prophylaxis in alcohol withdrawal: 100 mg orally three times daily
+ci:
+- Hypersensitivity (anaphylaxis rare with IV)
+se:
+- Rare anaphylaxis (IV); injection pain
+ddi:
+- None significant
+food:
+- Alcohol :: Reduces thiamine absorption :: Avoid
+preg: Safe (also for hyperemesis gravidarum).
+lact: Safe.
+monitor:
+- Confusion, ataxia, eye movements
+advice:
+- Take daily; a balanced diet and stopping alcohol prevent deficiency
+storage: Protect from light.
+pearls:
+- Give thiamine BEFORE glucose in alcoholic/malnourished patients
+
+=== drug: pralidoxime
+name: Pralidoxime
+class: Cholinesterase reactivator (oxime)
+group: Antidote
+nemlit: S (injection 600 mg)
+forms: Powder for injection 1 g; auto-injector 600 mg
+moa: Reactivates acetylcholinesterase phosphorylated by organophosphates (before "ageing"); reverses nicotinic effects (muscle weakness).
+uses:
+- Organophosphate poisoning (with atropine) — most useful if given early
+dose:
+- 30 mg/kg IV over 20 min, then 8–10 mg/kg/hour infusion (WHO)
+ci:
+- Carbamate poisoning (relative — of little benefit)
+se:
+- Dizziness, blurred vision, tachycardia, muscle rigidity with rapid injection
+ddi:
+- Atropine :: Complementary :: Always give with atropine
+food:
+- Not applicable
+preg: Use in poisoning.
+lact: Not applicable.
+monitor:
+- Muscle power, respiratory function
+advice:
+- Hospital use
+storage: Below 25°C.
+pearls:
+- Atropine treats muscarinic, pralidoxime the nicotinic (weakness) effects
+
+=== drug: flumazenil
+name: Flumazenil
+class: Benzodiazepine receptor antagonist
+group: Antidote
+nemlit: A/D (injection 0.2 mg; 100 mcg/mL)
+forms: Injection 100 mcg/mL (5 mL)
+moa: Competitive antagonist at the benzodiazepine site of GABA-A receptor.
+uses:
+- Reversal of benzodiazepine sedation after procedures; selected pure benzodiazepine overdose
+dose:
+- 200 mcg IV over 15 s, then 100 mcg every 60 s (max 1 mg)
+ci:
+- Mixed overdose (especially TCAs), benzodiazepine dependence, epilepsy controlled with benzodiazepines
+se:
+- Seizures, agitation, arrhythmias, withdrawal; re-sedation (short half-life)
+ddi:
+- TCAs :: Unmasks TCA seizures/arrhythmias :: Avoid
+food:
+- Not applicable
+preg: Use if needed.
+lact: Not applicable.
+monitor:
+- Re-sedation for 2 hours
+advice:
+- Hospital use
+storage: Below 25°C.
+pearls:
+- Routine use in unknown overdose is dangerous — supportive care is usually enough
+
+=== drug: hydroxychloroquine
+name: Hydroxychloroquine
+class: Antimalarial used as DMARD
+group: Musculoskeletal
+nemlit: Check facility list
+forms: Tablet 200 mg
+moa: Raises lysosomal pH in immune cells, reducing antigen presentation and Toll-like receptor signalling.
+uses:
+- SLE (all patients unless contraindicated), rheumatoid arthritis (combination DMARD), discoid lupus
+dose:
+- 200–400 mg daily (≤5 mg/kg/day actual body weight)
+ci:
+- Pre-existing maculopathy
+se:
+- Retinopathy (bull's-eye maculopathy, long-term), GI upset, rash, skin pigmentation, QT prolongation, hypoglycaemia
+ddi:
+- QT-prolonging drugs :: Arrhythmia :: Caution
+- Antacids :: Reduced absorption :: Separate by 4 h
+- Insulin / sulfonylureas :: Hypoglycaemia :: Monitor
+food:
+- Food :: Reduces GI upset :: Take with food
+preg: Continue in SLE (reduces flares).
+lact: Compatible.
+monitor:
+- Baseline eye exam, annual screening after 5 years
+advice:
+- Have regular eye checks; report visual changes; takes 2–3 months to work
+storage: Below 25°C; keep from children (toxic in overdose).
+pearls:
+- Recommended for virtually every SLE patient
+
+=== drug: alendronate
+name: Alendronic acid (alendronate)
+class: Bisphosphonate
+group: Musculoskeletal
+nemlit: Check facility list
+forms: Tablet 70 mg (weekly), 10 mg (daily)
+moa: Binds bone hydroxyapatite and inhibits osteoclast-mediated bone resorption.
+uses:
+- Osteoporosis (postmenopausal, male, glucocorticoid-induced)
+dose:
+- 70 mg once weekly (or 10 mg daily) with calcium and vitamin D
+ci:
+- Oesophageal stricture/achalasia, inability to stay upright 30 min, hypocalcaemia, eGFR <35
+se:
+- Oesophagitis/ulcers, dyspepsia, musculoskeletal pain; rarely osteonecrosis of the jaw, atypical femoral fractures
+ddi:
+- Calcium / iron / antacids :: Block absorption :: Take alendronate alone, 30 min before anything else
+- NSAIDs :: GI irritation :: Caution
+food:
+- Food, milk, coffee, juice :: Abolish absorption :: Empty stomach, plain water only
+preg: Avoid.
+lact: Avoid.
+renal: Avoid if eGFR <35.
+monitor:
+- Calcium, vitamin D, dental health; review after 5 years
+advice:
+- First thing in the morning with a full glass of plain water; stay upright and take nothing else for 30 minutes
+- Good dental hygiene; tell your dentist you take it
+storage: Below 25°C.
+pearls:
+- Classic counselling question: water + upright + 30 minutes
+
+=== drug: erythropoietin
+name: Erythropoietin (epoetin)
+class: Erythropoiesis-stimulating agent (ESA)
+group: Haematology
+nemlit: Listed for CKD/dialysis (specialist)
+forms: Pre-filled syringes 2,000–10,000 IU
+moa: Stimulates erythroid progenitor proliferation and differentiation.
+uses:
+- Anaemia of CKD (after correcting iron deficiency); chemotherapy-induced anaemia (selected)
+dose:
+- 50–100 IU/kg SC three times weekly, adjust to Hb 10–12 g/dL (do not exceed 12)
+ci:
+- Uncontrolled hypertension; pure red cell aplasia
+se:
+- Hypertension, thrombosis (fistula), seizures (rapid Hb rise), headache
+ddi:
+- ACE inhibitors :: May reduce response :: Monitor Hb
+food:
+- Not applicable
+preg: Use if needed.
+lact: Compatible.
+monitor:
+- Hb every 2–4 weeks, BP, iron studies (ferritin, TSAT)
+advice:
+- Store in fridge; inject as taught; control BP
+storage: 2–8°C, do not freeze or shake.
+pearls:
+- Iron deficiency is the commonest cause of ESA non-response — give iron first
+
+=== drug: methadone
+name: Methadone
+class: Long-acting opioid agonist (opioid agonist therapy)
+group: CNS
+nemlit: Listed (oral solution) — MAT clinics; controlled drug
+forms: Oral solution 1 mg/mL, 10 mg/mL
+moa: Full μ-opioid agonist with long half-life (24–36 h); prevents withdrawal and craving; NMDA antagonism.
+uses:
+- Medication-assisted treatment (MAT) of opioid use disorder; severe chronic/cancer pain (specialist)
+dose:
+- MAT: start 10–30 mg once daily observed, increase by 5–10 mg every 3–5 days; usual 60–120 mg/day
+ci:
+- Respiratory depression, acute asthma, paralytic ileus
+se:
+- Sedation, constipation, sweating, QT prolongation, respiratory depression (accumulation in first 2 weeks)
+ddi:
+- Benzodiazepines / alcohol :: Fatal respiratory depression :: Avoid
+- Rifampicin / efavirenz / nevirapine / carbamazepine :: Reduced levels → withdrawal :: Increase dose
+- Fluconazole / ciprofloxacin :: Raised levels :: Monitor sedation
+- QT drugs :: Torsades :: ECG
+food:
+- Alcohol :: Overdose :: Avoid
+preg: Continue (safer than illicit opioids); neonatal abstinence syndrome — paediatric monitoring.
+lact: Compatible.
+monitor:
+- Sedation in induction, ECG at high doses, urine toxicology
+advice:
+- Take your dose daily at the clinic; never add alcohol, sleeping pills or other drugs
+- Keep take-home doses locked away — a small dose can kill a child
+storage: Controlled drug register; locked.
+pearls:
+- Deaths cluster in the first 2 weeks of induction — "start low, go slow"
+
+=== drug: disulfiram
+name: Disulfiram
+class: Aldehyde dehydrogenase inhibitor (alcohol deterrent)
+group: CNS
+nemlit: Check facility list
+forms: Tablet 200 mg
+moa: Blocks aldehyde dehydrogenase → acetaldehyde accumulates when alcohol is taken → flushing, vomiting, palpitations.
+uses:
+- Maintenance of abstinence in motivated alcohol-dependent patients (supervised)
+dose:
+- 200 mg once daily (start ≥24 h after last drink)
+ci:
+- Cardiac disease, psychosis, severe liver disease, pregnancy
+se:
+- Drowsiness, metallic taste, halitosis, hepatitis, neuropathy
+ddi:
+- Metronidazole :: Psychosis/confusion :: Avoid
+- Warfarin / phenytoin :: Raised levels :: Monitor
+food:
+- Any alcohol (including mouthwash, sauces, medicines with alcohol) :: Severe reaction :: Avoid completely, during and 14 days after
+preg: Avoid.
+lact: Avoid.
+monitor:
+- LFTs
+advice:
+- Never take alcohol in any form while on disulfiram and for 2 weeks after stopping
+storage: Below 25°C.
+pearls:
+- Works through fear of the reaction — needs a motivated, supervised patient
+
+=== drug: imatinib
+name: Imatinib
+class: Tyrosine kinase inhibitor (BCR-ABL)
+group: Oncology
+nemlit: S (tablet 400 mg)
+forms: Tablet 100 mg, 400 mg
+moa: Inhibits BCR-ABL tyrosine kinase (Philadelphia chromosome), c-KIT and PDGFR.
+uses:
+- Chronic myeloid leukaemia; Ph+ ALL; GIST
+dose:
+- CML chronic phase: 400 mg once daily with food and a large glass of water
+ci:
+- Pregnancy
+se:
+- Fluid retention/periorbital oedema, muscle cramps, nausea, rash, myelosuppression, hepatotoxicity
+ddi:
+- Rifampicin / carbamazepine :: Reduced imatinib levels :: Avoid
+- Ketoconazole / clarithromycin :: Raised levels :: Caution
+- Paracetamol (high dose) :: Hepatotoxicity :: Limit
+food:
+- Grapefruit :: Raised levels :: Avoid
+- Food :: Reduces GI upset :: Take with a meal
+preg: Contraindicated.
+lact: Avoid.
+monitor:
+- FBC weekly first month; LFTs; BCR-ABL PCR every 3 months
+advice:
+- Take daily with food; report swelling, breathlessness, bleeding
+storage: Below 25°C; cytotoxic handling.
+pearls:
+- Model of targeted therapy — CML survival now near normal
+
+=== drug: cisplatin
+name: Cisplatin
+class: Platinum alkylating-like cytotoxic
+group: Oncology
+nemlit: S
+forms: Injection 1 mg/mL
+moa: Forms DNA cross-links → apoptosis.
+uses:
+- Cervical cancer (weekly radiosensitiser with radiotherapy), lung, head and neck, bladder, testicular, ovarian cancer
+dose:
+- Cervical chemoradiation: 40 mg/m² IV weekly for 5–6 weeks (specialist protocol) with hydration
+ci:
+- Renal impairment, hearing loss, severe myelosuppression
+se:
+- Nephrotoxicity, severe nausea/vomiting, ototoxicity, peripheral neuropathy, hypomagnesaemia
+ddi:
+- Aminoglycosides / furosemide :: Additive nephro-/ototoxicity :: Avoid
+food:
+- Not applicable
+preg: Contraindicated.
+lact: Contraindicated.
+renal: Avoid/reduce if CrCl <60.
+monitor:
+- Creatinine, Mg2+, K+, audiometry, FBC before each dose
+advice:
+- Drink plenty of fluids; take antiemetics as prescribed
+storage: Do not refrigerate (precipitates); protect from light; cytotoxic handling.
+pearls:
+- Pre- and post-hydration with saline (+ Mg, K) prevents nephrotoxicity; highly emetogenic
+
+=== drug: trastuzumab
+name: Trastuzumab
+class: Anti-HER2 monoclonal antibody
+group: Oncology
+nemlit: S
+forms: Powder for infusion 150 mg, 440 mg; SC 600 mg
+moa: Binds HER2 receptor → blocks signalling, antibody-dependent cytotoxicity.
+uses:
+- HER2-positive breast cancer (adjuvant 1 year, metastatic); HER2+ gastric cancer
+dose:
+- 8 mg/kg IV loading, then 6 mg/kg every 3 weeks (or 600 mg SC every 3 weeks)
+ci:
+- Severe dyspnoea at rest; symptomatic heart failure
+se:
+- Cardiotoxicity (reduced LVEF), infusion reactions, diarrhoea
+ddi:
+- Anthracyclines (doxorubicin) :: Additive cardiotoxicity :: Avoid concurrent use; monitor echo
+food:
+- Not applicable
+preg: Contraindicated (oligohydramnios) — contraception for 7 months after.
+lact: Avoid.
+monitor:
+- Echocardiogram (LVEF) at baseline and every 3 months
+advice:
+- Report breathlessness, swelling, palpitations
+storage: 2–8°C.
+pearls:
+- Only for HER2-positive tumours — receptor testing is essential
+
+=== drug: goserelin
+name: Goserelin
+class: GnRH (LHRH) agonist — androgen deprivation therapy
+group: Oncology
+nemlit: S (implant)
+forms: Implant 3.6 mg (monthly), 10.8 mg (3-monthly)
+moa: Continuous GnRH stimulation downregulates pituitary receptors → castrate testosterone (men) or suppresses oestrogen.
+uses:
+- Advanced/metastatic prostate cancer; premenopausal breast cancer; endometriosis
+dose:
+- 3.6 mg SC into anterior abdominal wall every 28 days, or 10.8 mg every 12 weeks
+ci:
+- Pregnancy
+se:
+- Tumour flare (first weeks), hot flushes, loss of libido, erectile dysfunction, osteoporosis, gynaecomastia, metabolic syndrome
+ddi:
+- QT-prolonging drugs :: QT prolongation :: Caution
+food:
+- Not applicable
+preg: Contraindicated.
+lact: Avoid.
+monitor:
+- PSA, testosterone, bone health, glucose/lipids
+advice:
+- Expect hot flushes; weight-bearing exercise for bones; attend every implant date
+storage: Below 25°C.
+pearls:
+- Start bicalutamide 1–2 weeks before to prevent tumour flare (bone pain, cord compression)
+
+=== drug: bicalutamide
+name: Bicalutamide
+class: Non-steroidal anti-androgen
+group: Oncology
+nemlit: Listed in antineoplastics (specialist)
+forms: Tablet 50 mg, 150 mg
+moa: Competitively blocks androgen receptors.
+uses:
+- Prostate cancer: flare prevention with GnRH agonist; combined androgen blockade
+dose:
+- 50 mg once daily (start 1–2 weeks before goserelin)
+ci:
+- Women and children
+se:
+- Gynaecomastia, breast pain, hot flushes, hepatotoxicity
+ddi:
+- Warfarin :: Raised INR :: Monitor
+food:
+- None significant
+preg: Not applicable.
+lact: Not applicable.
+monitor:
+- LFTs periodically
+advice:
+- Report jaundice or breast pain
+storage: Below 25°C.
+pearls:
+- Flare cover: anti-androgen before and during the first weeks of GnRH agonist
+
+=== drug: rasburicase
+name: Rasburicase
+class: Recombinant urate oxidase
+group: Oncology
+nemlit: Not found in NEMLIT 2021 extract
+forms: Powder for infusion 1.5 mg
+moa: Converts uric acid to soluble allantoin — rapidly lowers urate.
+uses:
+- Prevention and treatment of tumour lysis syndrome in high-risk patients (Burkitt lymphoma, high-WBC leukaemia)
+dose:
+- 0.2 mg/kg IV once daily for up to 7 days
+ci:
+- G6PD deficiency (haemolysis, methaemoglobinaemia)
+se:
+- Haemolysis, methaemoglobinaemia, hypersensitivity, fever
+ddi:
+- Allopurinol :: Not needed together initially :: Use one or the other
+food:
+- Not applicable
+preg: Avoid.
+lact: Avoid.
+monitor:
+- Uric acid (collect on ice — ex vivo degradation), K+, phosphate, creatinine
+advice:
+- Hospital use
+storage: 2–8°C.
+pearls:
+- Test for G6PD before giving rasburicase
+
+=== drug: topical-antibacterials
+name: Mupirocin / fusidic acid (topical)
+class: Topical antibacterials
+group: Dermatology
+nemlit: C (mupirocin 2% ointment; fusidic acid 2% cream)
+forms: Mupirocin 2% ointment; fusidic acid 2% cream/ointment
+moa: Mupirocin inhibits isoleucyl-tRNA synthetase; fusidic acid inhibits elongation factor G — both active against S. aureus and streptococci.
+uses:
+- Localised impetigo, infected small wounds; mupirocin for nasal MRSA decolonisation
+dose:
+- Apply thinly three times daily for 5–7 days (max 10 days)
+ci:
+- Hypersensitivity
+se:
+- Local burning, itching
+ddi:
+- None significant
+food:
+- Not applicable
+preg: Safe.
+lact: Safe.
+monitor:
+- Response; stop after 10 days (resistance)
+advice:
+- Wash crusts off gently first; wash hands after applying; short courses only
+storage: Below 25°C.
+pearls:
+- Short courses only — prolonged use breeds resistance
+
+=== drug: calamine
+name: Calamine lotion
+class: Topical antipruritic/astringent
+group: Dermatology
+nemlit: Listed under anti-pruritics
+forms: Lotion (zinc oxide + ferric oxide)
+moa: Mild astringent and cooling as water evaporates; soothes itching.
+uses:
+- Itching from chickenpox, insect bites, mild sunburn, urticaria
+dose:
+- Shake and apply to affected skin 3–4 times daily
+ci:
+- Broken/weeping skin
+se:
+- Skin drying
+ddi:
+- None
+food:
+- Not applicable
+preg: Safe.
+lact: Safe.
+monitor:
+- None
+advice:
+- Shake well; dab on with cotton wool; let it dry
+storage: Below 25°C.
+pearls:
+- Safe symptomatic option for children with chickenpox
+
+=== drug: whitfield
+name: Whitfield's ointment (benzoic acid 6% + salicylic acid 3%)
+class: Topical keratolytic antifungal
+group: Dermatology
+nemlit: C (benzoic acid compound ointment)
+forms: Ointment
+moa: Benzoic acid is fungistatic; salicylic acid is keratolytic, removing infected keratin.
+uses:
+- Tinea pedis, tinea corporis, tinea cruris (cheap alternative to azoles)
+dose:
+- Apply twice daily for 2–4 weeks, continue 2 weeks after clearing
+ci:
+- Broken skin, mucous membranes, face/groin in young children (irritation)
+se:
+- Irritation, peeling
+ddi:
+- None
+food:
+- Not applicable
+preg: Safe topically.
+lact: Safe.
+monitor:
+- Response
+advice:
+- Keep feet/skin dry; continue after the skin looks clear
+storage: Below 25°C.
+pearls:
+- Slower than azoles but very affordable
+
+=== drug: leprosy-mdt
+name: Leprosy multidrug therapy (rifampicin + dapsone + clofazimine)
+class: Antileprosy combination (WHO MDT blister packs)
+group: Anti-TB
+nemlit: A (dapsone 50, 100 mg; clofazimine; MDT packs supplied by programme)
+forms: Monthly blister packs (adult and child; multibacillary and paucibacillary)
+moa: Rifampicin is rapidly bactericidal against M. leprae; dapsone inhibits folate synthesis; clofazimine binds mycobacterial DNA and is anti-inflammatory (helps ENL).
+uses:
+- Leprosy: WHO uniform MDT (rifampicin + dapsone + clofazimine) — 6 months for paucibacillary, 12 months for multibacillary
+dose:
+- Adults: rifampicin 600 mg + clofazimine 300 mg once monthly (supervised); dapsone 100 mg + clofazimine 50 mg daily
+- Children 10–14 years: rifampicin 450 mg + clofazimine 150 mg monthly; dapsone 50 mg + clofazimine 50 mg on alternate days
+ci:
+- Dapsone allergy (sulfa-type); severe G6PD deficiency (dapsone haemolysis)
+se:
+- Clofazimine: reddish-brown skin and body-fluid discolouration (reversible), dry skin, GI upset
+- Dapsone: haemolysis (G6PD), methaemoglobinaemia, DRESS ("dapsone syndrome"), agranulocytosis
+- Rifampicin: orange urine, hepatotoxicity, flu-like syndrome
+ddi:
+- Hormonal contraceptives :: Rifampicin reduces efficacy :: Use DMPA/IUD/condoms
+- Dolutegravir / PIs :: Monthly rifampicin modestly affects ARVs :: Consult HIV guidance
+food:
+- Food :: Clofazimine is better absorbed with food :: Take with meals
+preg: MDT is safe in pregnancy.
+lact: Compatible (infant skin may discolour).
+monitor:
+- Monthly supervised dose; reactions (type 1, ENL), neuritis, Hb
+advice:
+- Take the monthly dose in front of the health worker and the daily doses at home — complete all packs
+- Skin darkening from clofazimine fades after treatment
+- Report painful nerves, weakness, numbness, eye problems — reactions need urgent treatment (prednisolone)
+storage: Below 30°C.
+pearls:
+- Leprosy is curable and MDT is free; nerve damage, not the bacteria, causes disability
+
+=== drug: timolol
+name: Timolol eye drops
+class: Topical non-selective beta-blocker (antiglaucoma)
+group: Eye
+nemlit: Listed under ophthalmological (miotics/antiglaucoma)
+forms: Eye drops 0.25%, 0.5%
+moa: Reduces aqueous humour production by the ciliary body → lowers intraocular pressure.
+uses:
+- Primary open-angle glaucoma, ocular hypertension; adjunct in acute angle closure
+dose:
+- 1 drop 0.25–0.5% into affected eye(s) twice daily
+ci:
+- Asthma/COPD (systemic absorption), bradycardia, heart block, uncompensated heart failure
+se:
+- Stinging; systemic: bronchospasm, bradycardia, fatigue, masking hypoglycaemia
+ddi:
+- Oral beta-blockers / verapamil :: Additive bradycardia :: Monitor
+food:
+- Not applicable
+preg: Use if needed (neonatal bradycardia).
+lact: Caution.
+monitor:
+- IOP, visual fields, pulse
+advice:
+- After instilling, close the eye and press on the inner corner for 1–2 minutes (reduces systemic absorption)
+- Wait 5 minutes between different eye drops; lifelong treatment — glaucoma damage is silent
+storage: Below 25°C; discard 28 days after opening.
+pearls:
+- Eye drops are systemic drugs too — ask about asthma before dispensing timolol
+
+=== drug: silver-sulfadiazine
+name: Silver sulfadiazine 1% cream
+class: Topical antibacterial for burns
+group: Dermatology
+nemlit: A (cream 1%)
+forms: Cream 1%
+moa: Silver ions and sulfonamide damage bacterial cell membranes/walls; broad activity incl. Pseudomonas.
+uses:
+- Prevention and treatment of infection in partial- and full-thickness burns; leg ulcers
+dose:
+- Apply 3–5 mm layer once or twice daily with sterile gloves after cleaning; cover with dressing
+ci:
+- Sulfonamide allergy; pregnancy at term, neonates <2 months (kernicterus); G6PD deficiency (large areas)
+se:
+- Transient leucopenia, local burning, skin discolouration, rarely sulfa reactions
+ddi:
+- Enzymatic debriding agents :: Inactivated :: Avoid together
+food:
+- Not applicable
+preg: Avoid near term.
+lact: Avoid on large areas.
+monitor:
+- FBC with large burns; wound healing
+advice:
+- Clean wound before each application; keep covered; return if fever or foul smell
+storage: Below 25°C, protect from light (darkens).
+pearls:
+- Not for superficial (first-degree) burns or the face routinely
+
+=== drug: vitamin-a
+name: Retinol (vitamin A)
+class: Fat-soluble vitamin
+group: Haematology
+nemlit: A (capsule 50,000, 100,000, 200,000 IU)
+forms: Capsules 100,000 IU (blue), 200,000 IU (red)
+moa: Essential for vision (rhodopsin), epithelial integrity and immunity.
+uses:
+- Measles (reduces deaths and blindness); xerophthalmia; severe acute malnutrition; routine supplementation 6–59 months
+dose:
+- Measles/xerophthalmia: day 1, day 2 (and day 14 if eye signs) — <6 months 50,000 IU; 6–11 months 100,000 IU; ≥12 months 200,000 IU
+- Routine: 100,000 IU at 6–11 months, then 200,000 IU every 6 months to 5 years
+ci:
+- High doses in pregnancy (teratogenic) — max 10,000 IU daily or 25,000 IU weekly
+se:
+- Transient headache, vomiting, bulging fontanelle (high doses)
+ddi:
+- None significant
+food:
+- Dietary sources (orange vegetables, dark leafy greens, liver, palm oil) :: Support status :: Encourage
+preg: Avoid high doses (teratogenic).
+lact: Compatible.
+monitor:
+- Eye signs (Bitot's spots, night blindness)
+advice:
+- Cut the capsule tip and squeeze drops into the child's mouth
+storage: Protect from light and heat.
+pearls:
+- Every child with measles gets vitamin A — 2 doses
+
+=== drug: lidocaine
+name: Lidocaine (lignocaine)
+class: Amide local anaesthetic; class Ib antiarrhythmic
+group: Anaesthesia
+nemlit: A (injection 1%, 2%); B (gel, spray); A with adrenaline (dental)
+forms: Injection 1%, 2%; with adrenaline 1:100,000/1:200,000; gel 2%; spray 10%
+moa: Blocks voltage-gated sodium channels in nerve membranes → reversible conduction block.
+uses:
+- Local infiltration, nerve blocks, spinal (hyperbaric), dental anaesthesia; catheterisation gel; reconstitution of IM ceftriaxone (not IV)
+- Ventricular arrhythmias (IV, specialist)
+dose:
+- Max infiltration dose: 3 mg/kg plain (max 200 mg); 7 mg/kg with adrenaline (max 500 mg)
+- 1% = 10 mg/mL; 2% = 20 mg/mL
+ci:
+- Adrenaline-containing solutions in end-arteries (fingers, toes, penis, ear lobes, nose tip); IV use of preparations with adrenaline
+- Heart block (IV)
+se:
+- Local anaesthetic systemic toxicity: perioral tingling, tinnitus, confusion, seizures, arrhythmias, cardiac arrest
+- Allergy (rare)
+ddi:
+- Beta-blockers / cimetidine :: Raised lidocaine levels :: Lower doses
+- Amiodarone :: Additive cardiac effects :: Caution
+food:
+- Not applicable
+preg: Safe at usual doses.
+lact: Compatible.
+monitor:
+- Total dose (mg/kg); aspirate before injecting; signs of toxicity
+advice:
+- Numbness lasts 1–3 hours — avoid biting the lip/chewing until it wears off
+storage: Below 25°C.
+pearls:
+- Toxicity antidote: 20% lipid emulsion IV; always calculate the maximum dose in mg
+
+=== drug: ketamine
+name: Ketamine
+class: Dissociative anaesthetic (NMDA receptor antagonist)
+group: Anaesthesia
+nemlit: B (injection 10 mg/mL, 50 mg/mL)
+forms: Injection 10 mg/mL, 50 mg/mL
+moa: Non-competitive NMDA antagonist → dissociative anaesthesia and analgesia; maintains airway reflexes and BP (sympathomimetic).
+uses:
+- Induction/maintenance of anaesthesia, especially in shock, asthma and resource-limited settings; procedural sedation; analgesia (low dose)
+dose:
+- IV induction 1–2 mg/kg; IM 5–10 mg/kg; analgesia 0.1–0.3 mg/kg IV
+ci:
+- Severe hypertension, pre-eclampsia/eclampsia, raised intraocular pressure, psychosis
+se:
+- Emergence reactions (hallucinations, vivid dreams), hypertension, tachycardia, hypersalivation, raised ICP/IOP
+ddi:
+- Benzodiazepines :: Reduce emergence reactions :: Often co-given (midazolam)
+- Thyroxine / sympathomimetics :: Hypertension :: Caution
+food:
+- Fasting before anaesthesia :: Aspiration risk :: Nil by mouth as advised
+preg: Avoid in pre-eclampsia; acceptable in caesarean with haemodynamic instability.
+lact: Not applicable (single doses).
+monitor:
+- BP, HR, airway, SpO2, recovery in a quiet area
+advice:
+- Do not drive for 24 hours; vivid dreams may occur
+storage: Controlled; below 25°C.
+pearls:
+- Bronchodilator and BP-supporting — anaesthetic of choice in shocked or asthmatic patients

@@ -1,0 +1,136 @@
+# Clinical case scenarios. Each step: "question || correct answer || wrong 1 | wrong 2 | wrong 3 || explanation"
+
+=== case: c1
+title: Fever in a pregnant woman
+topic: malaria-uncomplicated
+scenario: Mama Neema, 26 years, 18 weeks pregnant, presents with fever, headache and body aches for 2 days. She is alert, drinking well and not vomiting. mRDT is positive. She is HIV-negative and has received one dose of SP at ANC.
+steps:
+- What is the most appropriate treatment? || Artemether-lumefantrine 4 tablets per dose, 6 doses over 3 days || IM artesunate || Sulfadoxine-pyrimethamine 3 tablets now || Ciprofloxacin 500 mg BD || She has uncomplicated malaria in the second trimester — ALu is first line.
+- Which counselling point most improves the effectiveness of her treatment? || Take each dose with milk or fatty food || Take on an empty stomach || Take with an antacid to prevent stomach upset || Take all 24 tablets at once || Lumefantrine absorption depends on dietary fat.
+- When should her next SP (IPTp) dose be given? || At her next scheduled ANC visit at least one month after the last dose || Today with the ALu || Never again this pregnancy || Only after delivery || IPTp continues monthly from 13 weeks; it is not a treatment for this episode.
+
+=== case: c2
+title: Newly diagnosed hypertension
+topic: hypertension
+scenario: Mzee Juma, 52 years, has BP readings of 156/98, 160/100 and 154/96 mmHg on three visits. He has no diabetes, kidney disease or heart disease. He drinks 3–4 beers daily and adds salt at the table.
+steps:
+- According to the STG 7th Edition, which drug class is the default first-line choice? || A thiazide diuretic || A beta-blocker || Methyldopa || An ACE inhibitor plus an ARB || Thiazide is default first-line without a compelling indication.
+- He later develops knee pain and buys diclofenac. What is the main concern? || NSAIDs raise BP and, with a diuretic (± ACEi), risk kidney injury || Diclofenac lowers BP too much || Diclofenac causes hypoglycaemia || No concern at all || NSAIDs blunt antihypertensives; "triple whammy" if an ACEi is added.
+- Which lifestyle advice is most relevant? || Reduce salt and alcohol, exercise regularly || Stop all fruit and vegetables || Drink more beer to relax || Avoid all physical activity || Salt <5 g/day and alcohol limits lower BP.
+
+=== case: c3
+title: Diabetic on dolutegravir
+topic: diabetes
+scenario: Bi Asha, 45 years, has type 2 diabetes controlled on metformin 1 g twice daily. She is newly diagnosed with HIV and is starting TLD. Her eGFR is 75.
+steps:
+- What adjustment is needed to her metformin? || Reduce to a maximum of 1 g per day and monitor glucose || Double the metformin dose || Stop TLD || No adjustment is needed || Dolutegravir roughly doubles metformin levels.
+- She also takes a calcium supplement. How should it be taken with TLD? || With food at the same time as TLD, or TLD 2 h before / 6 h after || Always in the same glass on an empty stomach || Stop TLD on calcium days || It does not matter || Polyvalent cations chelate dolutegravir.
+- She asks about the "sick day rules". When should she pause metformin? || When vomiting, with diarrhoea or dehydrated || Every Sunday || Whenever her sugar is high || Never || Prevents lactic acidosis during acute illness.
+
+=== case: c4
+title: TB patient wanting contraception
+topic: tuberculosis
+scenario: Rehema, 24 years, has bacteriologically confirmed pulmonary TB and starts 2RHZE. She uses a levonorgestrel implant and does not want pregnancy. She is HIV-negative.
+steps:
+- What happens to her implant during TB treatment? || Rifampicin induces its metabolism — it becomes unreliable || It works better || Nothing; no interaction || The implant inactivates rifampicin || Rifampicin is a strong enzyme inducer.
+- Which contraceptive option is most appropriate? || DMPA injection (or copper IUD) plus condoms || Combined oral pill || Progestogen-only pill || Emergency contraception every month || DMPA and IUDs remain effective with rifampicin.
+- She notices orange urine. What do you advise? || Reassure — it is a harmless effect of rifampicin || Stop all TB drugs || It is a sign of liver failure || Drink less water || Orange-red body fluids are expected.
+
+=== case: c5
+title: Child with fast breathing
+topic: pneumonia
+scenario: Baraka, 18 months, 10 kg, has cough and fever for 3 days. Respiratory rate is 52/min with chest indrawing. He is alert, drinking and has no danger signs. SpO2 is 95%.
+steps:
+- What is the IMCI classification and treatment? || Pneumonia — oral amoxicillin DT 40 mg/kg twice daily for 5 days || Severe pneumonia — IV ceftriaxone || Cough or cold — no antibiotic || Pneumonia — ciprofloxacin syrup || Chest indrawing without danger signs = pneumonia (oral amoxicillin).
+- What is his amoxicillin dose? || 400 mg twice daily || 50 mg twice daily || 2 g twice daily || 1 g once || 40 mg/kg × 10 kg = 400 mg per dose.
+- Which sign means the mother should return immediately? || Not able to drink or breathing becomes faster/harder || He sleeps at night || He eats more || His cough sounds the same || Danger signs need urgent review.
+
+=== case: c6
+title: Warfarin and a new antibiotic
+topic: warfarin
+scenario: Mr Paulo, 66 years, takes warfarin 5 mg daily for atrial fibrillation (INR stable at 2.5). He is prescribed metronidazole 400 mg TDS for 7 days for an amoebic infection.
+steps:
+- What is the likely effect on his INR? || INR will rise — increased bleeding risk || INR will fall || No effect || INR becomes unmeasurable || Metronidazole inhibits warfarin metabolism.
+- What is the best action? || Contact prescriber: consider reducing warfarin and check INR within 3–5 days || Stop warfarin permanently || Double the warfarin || Give vitamin K now || Monitor closely and adjust.
+- Which painkiller is safest for his headache? || Paracetamol at standard doses || Ibuprofen || Aspirin 600 mg || Diclofenac || NSAIDs/aspirin increase bleeding on warfarin.
+
+=== case: c7
+title: Severe pre-eclampsia
+topic: pregnancy-hypertension
+scenario: A 19-year-old primigravida at 34 weeks presents with BP 168/112 mmHg, proteinuria 3+, severe headache and blurred vision. She has not convulsed.
+steps:
+- Which drug prevents eclamptic seizures? || Magnesium sulfate (4 g IV + 10 g IM loading) || Diazepam 10 mg IV || Phenytoin orally || Carbamazepine || MgSO4 is superior to diazepam and phenytoin.
+- Before the next maintenance dose, her respiratory rate is 10/min and knee reflexes are absent. What do you do? || Withhold MgSO4 and give calcium gluconate 1 g IV slowly || Give the next dose anyway || Double the dose || Give naloxone || These are signs of magnesium toxicity.
+- Which antihypertensive is contraindicated? || Enalapril || Labetalol || Nifedipine || Hydralazine || ACE inhibitors are fetotoxic.
+
+=== case: c8
+title: Paracetamol overdose
+topic: poisoning
+scenario: A 20-year-old student swallowed about 30 tablets of paracetamol 500 mg (15 g) 3 hours ago after an argument. She weighs 55 kg and feels nauseated but otherwise well.
+steps:
+- Is this a potentially toxic dose? || Yes — about 270 mg/kg, well above the toxic threshold (~150 mg/kg) || No, paracetamol is always safe || Only if she vomits || Only toxic in children || Early symptoms are minimal even in severe overdose.
+- What is the antidote and the best timing? || N-acetylcysteine, ideally within 8 hours of ingestion || Naloxone immediately || Flumazenil || Atropine || NAC replenishes glutathione.
+- What else must be done before discharge? || Mental health/suicide risk assessment || Nothing else || Give her more paracetamol for pain || Advise her to fast for a week || Every intentional overdose needs psychosocial assessment.
+
+=== case: c9
+title: Convulsing child
+topic: epilepsy
+scenario: Neema, 4 years (16 kg), has been convulsing for 10 minutes at the clinic. She had fever this morning. There is no IV access yet.
+steps:
+- What should you check immediately? || Blood glucose (and malaria test) || Serum lipids || Thyroid function || Urine culture only || Hypoglycaemia and cerebral malaria are common treatable causes.
+- What is the first anticonvulsant without IV access? || Rectal diazepam 0.5 mg/kg (about 8 mg) || Oral phenytoin || IM phenobarbital 200 mg || Oral carbamazepine || Rectal diazepam (or IM/buccal midazolam).
+- She continues seizing after 2 doses. What is next per STG? || Phenobarbitone 20 mg/kg IV/IM slowly (or phenytoin) || A third and fourth dose of diazepam || Wait and observe || Haloperidol || Established status: phenobarbitone or phenytoin 20 mg/kg.
+
+=== case: c10
+title: Sickle cell crisis
+topic: sickle-cell
+scenario: Daudi, 12 years, with sickle cell disease presents with severe bone pain in his legs and back for 1 day. Temperature 37.8°C, SpO2 97%, Hb 7.5 g/dL (baseline 8).
+steps:
+- What is the priority? || Rapid, adequate analgesia (e.g. paracetamol + ibuprofen, morphine if severe) and hydration || Wait for pain to settle without drugs || Pethidine every 2 hours || Antibiotics only || Painful crises must be treated quickly and adequately.
+- Which long-term medicine reduces the frequency of crises? || Hydroxyurea || Aspirin || Iron tablets || Prednisolone || Hydroxyurea increases HbF.
+- Which daily medicines should he continue at home? || Folic acid (and penicillin V prophylaxis as advised) || Ferrous sulfate || Ciprofloxacin || Diazepam || Iron is not given without proven deficiency.
+
+=== case: c11
+title: Child with diarrhoea
+topic: childhood-diarrhoea
+scenario: Amani, 2 years, 12 kg, has had watery diarrhoea 6 times today. He is restless, has sunken eyes, drinks eagerly and his skin pinch goes back slowly. No blood in the stool.
+steps:
+- What is his dehydration classification? || Some dehydration (Plan B) || No dehydration (Plan A) || Severe dehydration (Plan C) || Dysentery || Two or more signs: restless, sunken eyes, drinks eagerly, slow skin pinch.
+- How much ORS over the first 4 hours? || About 900 mL (75 mL/kg) || 100 mL || 3 litres || 50 mL || 75 mL/kg × 12 kg = 900 mL.
+- Which other medicine should he receive? || Zinc 20 mg daily for 10 days || Loperamide || Ciprofloxacin || Metronidazole || Zinc for all children with diarrhoea; no antidiarrhoeals.
+
+=== case: c12
+title: Urethral discharge
+topic: sti-urethral-vaginal
+scenario: A 23-year-old man presents with urethral discharge and painful urination for 3 days. He has two sexual partners. He is not allergic to any medicine.
+steps:
+- What is the syndromic treatment? || Ceftriaxone IM (or cefixime) + azithromycin 1 g single dose || Amoxicillin for 5 days || Metronidazole 2 g only || Fluconazole 150 mg || Covers gonorrhoea and chlamydia.
+- What else is part of management (4 Cs)? || Counselling, condoms, compliance and contact (partner) treatment || Nothing else || Only a follow-up in 6 months || Advise douching || Partner notification prevents reinfection.
+- Which test should be offered today? || HIV and syphilis tests || Thyroid function || Lipid profile || Bone scan || STIs share risk factors with HIV.
+
+=== case: c13
+title: Rash after a new medicine
+topic: urticaria-sjs
+scenario: A 30-year-old woman living with HIV started co-trimoxazole prophylaxis 2 weeks ago. She now has fever, painful mouth ulcers, red eyes and blistering skin on her trunk.
+steps:
+- What is the most likely diagnosis? || Stevens–Johnson syndrome from co-trimoxazole || Chickenpox || Scabies || Acne || Mucosal involvement + blisters after a sulfonamide.
+- What is the first action? || Stop co-trimoxazole immediately and refer urgently || Continue and add an antihistamine || Double the dose || Switch to SP (Fansidar) || Never rechallenge; supportive care in hospital.
+- What should the pharmacist do afterwards? || Record the allergy, give an allergy card and report the ADR to TMDA || Nothing || Tell her to buy it elsewhere || Recommend sulfa-containing alternatives || Pharmacovigilance reporting is a professional duty.
+
+=== case: c14
+title: Asthma not controlled
+topic: asthma
+scenario: Faraji, 17 years, uses his salbutamol inhaler 5–6 times a week and wakes at night with wheeze twice a week. He has no preventer. You notice he presses the canister and breathes in after a delay.
+steps:
+- What does his reliever use indicate? || Poorly controlled asthma needing an inhaled corticosteroid || Good control || He should stop all inhalers || He needs antibiotics || Reliever >2 times/week = poor control.
+- Which inhaler technique advice is most important? || Coordinate pressing with a slow deep breath (use a spacer) and hold for 10 seconds || Breathe out into the inhaler || Spray into the air then sniff || Swallow the spray || Poor technique is a common cause of failure.
+- After starting beclometasone, what should he do after each dose? || Rinse mouth with water and spit || Eat sugar || Lie down || Take an antibiotic || Prevents oral thrush.
+
+=== case: c15
+title: Postpartum haemorrhage
+topic: pph
+scenario: Immediately after a normal delivery at a health centre, a para-5 woman bleeds heavily. The uterus is soft and boggy. BP 90/60, pulse 120. Oxytocin 10 IU IM was given at delivery.
+steps:
+- What is the most likely cause? || Uterine atony (tone) || Retained placenta only || Coagulopathy || Urinary infection || A soft uterus = atony, the commonest cause.
+- Which drugs are given next? || Oxytocin infusion + tranexamic acid 1 g IV (within 3 h) || Ergometrine IV if hypertensive || Magnesium sulfate || Metronidazole || Plus uterine massage and IV fluids.
+- If bleeding continues, which additional uterotonic can be given sublingually? || Misoprostol 800 mcg || Diazepam || Paracetamol || Ferrous sulfate || Misoprostol is heat-stable and useful at lower facilities.

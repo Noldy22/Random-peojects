@@ -490,3 +490,322 @@ q: Under NEMLIT 2021, a Clinical Officer may prescribe medicines of level:
 a: A and B
 w: A only | A, B and C | A, B, C, D and S
 why: ACO — A; CO — A & B; AMO — A, B, C; MO — A–D; Specialist — A–D and S.
+
+# ---- v1.1: new topics ----
+
+=== mcq: m71
+topic: neonatal-sepsis
+q: First-line antibiotic treatment for possible serious bacterial infection in a 5-day-old is:
+a: Ampicillin + gentamicin
+w: Oral amoxicillin alone | Ceftriaxone + calcium gluconate | Ciprofloxacin syrup
+why: Ampicillin (or benzylpenicillin) plus gentamicin covers GBS, E. coli and Listeria.
+
+=== mcq: m72
+topic: neonatal-jaundice
+q: Which antibiotic should be avoided in a jaundiced neonate because it displaces bilirubin from albumin?
+a: Ceftriaxone
+w: Ampicillin | Cefotaxime | Gentamicin
+why: Use cefotaxime instead; ceftriaxone also precipitates with calcium.
+
+=== mcq: m73
+topic: sam
+q: In the stabilisation phase of severe acute malnutrition, which supplement is withheld?
+a: Iron
+w: Vitamin A | Zinc | Folic acid
+why: Iron is started only in the rehabilitation phase.
+
+=== mcq: m74
+topic: sam
+q: A child with SAM and some dehydration should be rehydrated with:
+a: ReSoMal orally/NG, slowly
+w: Rapid IV Ringer's lactate 100 mL/kg | Standard ORS freely | 5% dextrose IV
+why: Rapid fluids or standard ORS can cause heart failure or hypernatraemia in SAM.
+
+=== mcq: m75
+topic: early-pregnancy-bleeding
+q: Medical management of incomplete abortion under 13 weeks uses:
+a: Misoprostol 600 mcg orally (or 400 mcg sublingually)
+w: Oxytocin 10 IU IM alone | Methyldopa 250 mg | Ergometrine IV in all women
+why: MVA or misoprostol single dose.
+
+=== mcq: m76
+topic: prom-preterm
+q: Which antibiotic is preferred in preterm prelabour rupture of membranes?
+a: Erythromycin
+w: Amoxicillin-clavulanate | Ciprofloxacin | Doxycycline
+why: Co-amoxiclav increases necrotising enterocolitis in neonates.
+
+=== mcq: m77
+topic: prom-preterm
+q: Dexamethasone for fetal lung maturity is given as:
+a: 6 mg IM every 12 hours for 4 doses
+w: 12 mg orally once | 0.5 mg daily for a week | 20 mg IV stat
+why: Indicated 24–34 weeks when preterm birth is expected.
+
+=== mcq: m78
+topic: hyperemesis
+q: Before giving dextrose to a woman with prolonged vomiting in pregnancy you should give:
+a: Thiamine
+w: Folic acid | Iron | Vitamin K
+why: Prevents Wernicke's encephalopathy.
+
+=== mcq: m79
+topic: measles
+q: A 2-year-old with measles should receive vitamin A:
+a: 200,000 IU on day 1 and day 2
+w: 50,000 IU once | 100,000 IU weekly for a month | Vitamin A is contraindicated
+why: Repeat on day 14 if there are eye signs.
+
+=== mcq: m80
+topic: vhf
+q: Which analgesic is appropriate in suspected dengue fever?
+a: Paracetamol
+w: Ibuprofen | Aspirin | Diclofenac IM
+why: NSAIDs and IM injections increase bleeding risk.
+
+=== mcq: m81
+topic: covid19
+q: Dexamethasone in COVID-19 is indicated for patients who:
+a: Need oxygen (severe disease)
+w: Have mild symptoms only | Test positive without symptoms | Have loss of smell
+why: It reduces mortality in hypoxic patients and may harm those not needing oxygen.
+
+=== mcq: m82
+topic: rheumatic-fever
+q: Secondary prophylaxis of rheumatic fever is:
+a: Benzathine penicillin 1.2 MU IM every 3–4 weeks
+w: Amoxicillin 500 mg daily for 5 days | Aspirin daily for life | Ciprofloxacin monthly
+why: Duration depends on carditis: at least 10 years or to age 21; RHD longer.
+
+=== mcq: m83
+topic: urticaria-sjs
+q: The single most important step in Stevens–Johnson syndrome is:
+a: Stop the culprit drug immediately
+w: Start systemic antibiotics | Give a second dose to confirm | Apply potent steroid cream everywhere
+why: Then supportive burns-type care and reporting the ADR to TMDA.
+
+=== mcq: m84
+topic: urticaria-sjs
+q: Which drug is most commonly linked to SJS in people living with HIV?
+a: Co-trimoxazole
+w: Paracetamol | Amoxicillin | Metformin
+why: Sulfonamides and nevirapine have very high SJS risk in HIV.
+
+=== mcq: m85
+topic: leprosy
+q: Duration of WHO MDT for multibacillary leprosy is:
+a: 12 months
+w: 6 months | 2 months | Lifelong
+why: Paucibacillary: 6 months; multibacillary: 12 months.
+
+=== mcq: m86
+topic: glaucoma
+q: Timolol eye drops should be used with caution in a patient with:
+a: Asthma
+w: Hypertension | Diabetes insipidus | Gout
+why: Systemic absorption of a non-selective β-blocker can cause bronchospasm.
+
+=== mcq: m87
+topic: burns
+q: A 60 kg adult has 30% TBSA burns. Parkland fluid requirement in the first 8 hours from the burn is:
+a: 3,600 mL
+w: 7,200 mL | 1,800 mL | 900 mL
+why: 4 × 60 × 30 = 7,200 mL in 24 h; half (3,600 mL) in the first 8 hours.
+
+=== mcq: m88
+topic: bites-stings
+q: Which first aid measure is recommended after a snake bite?
+a: Immobilise the limb and transport quickly to hospital
+w: Apply a tight tourniquet | Cut and suck the wound | Apply a black stone
+why: Tourniquets and incisions cause more harm.
+
+=== mcq: m89
+topic: anaesthesia
+q: The maximum dose of plain lidocaine for infiltration is:
+a: 3 mg/kg (max 200 mg)
+w: 30 mg/kg | 0.3 mg/kg | 10 mg/kg
+why: 7 mg/kg with adrenaline.
+
+=== mcq: m90
+topic: dental
+q: The definitive treatment of a dental abscess is:
+a: Drainage, extraction or root canal treatment
+w: A 14-day course of antibiotics alone | Ibuprofen alone | Topical antiseptic only
+why: Antibiotics are adjuncts for spreading infection.
+
+=== mcq: m91
+topic: bone-joint-infection
+q: In a child with sickle cell disease and osteomyelitis, empirical therapy must cover:
+a: Salmonella (add ceftriaxone)
+w: Candida | Pneumocystis | Plasmodium only
+why: Salmonella osteomyelitis is common in sickle cell disease.
+
+=== mcq: m92
+topic: lamotrigine
+q: When lamotrigine is added to sodium valproate, the lamotrigine dose should be:
+a: Halved, with slower titration
+w: Doubled | Unchanged | Given IV only
+why: Valproate doubles lamotrigine levels and raises SJS risk.
+
+=== mcq: m93
+topic: alendronate
+q: Which counselling point is correct for alendronate?
+a: Take with plain water on an empty stomach and stay upright for 30 minutes
+w: Take with milk at bedtime | Take with calcium tablets | Lie down after taking
+why: Prevents oesophagitis and ensures absorption.
+
+=== mcq: m94
+topic: rasburicase
+q: Before giving rasburicase you must test for:
+a: G6PD deficiency
+w: HLA-B*5701 | Pregnancy only | Hepatitis C
+why: Rasburicase causes haemolysis and methaemoglobinaemia in G6PD deficiency.
+
+=== mcq: m95
+topic: thiamine
+q: Thiamine deficiency with confusion, ataxia and eye-movement abnormalities is called:
+a: Wernicke's encephalopathy
+w: Pellagra | Scurvy | Kernicterus
+why: Give IV thiamine before glucose.
+
+# ---- v1.1: pharmacy law (from your Forensic Pharmacy notes) ----
+
+=== mcq: m96
+topic: law
+q: The current principal Act governing pharmacy practice in Tanzania is:
+a: The Pharmacy Act, 2011 (Cap. 311)
+w: The Pharmaceuticals and Poisons Act, 1978 | The TFDA Act, 2003 | The Pharmacy Act, 2002
+why: Cap. 311 repealed the 2002 Act and established the modern Pharmacy Council.
+
+=== mcq: m97
+topic: law
+q: Who appoints the Registrar of the Pharmacy Council?
+a: The Minister responsible for Health
+w: The President | The Pharmacy Council Chairman | TMDA Director General
+why: Section 12: the Minister appoints a registered Senior Pharmacist in the public service.
+
+=== mcq: m98
+topic: law
+q: A Certificate of Premises Registration is valid for:
+a: 5 years
+w: 1 year | 3 years | 10 years
+why: Renewal at least 3 months before expiry.
+
+=== mcq: m99
+topic: law
+q: The minimum distance between a new community pharmacy and a district hospital is:
+a: 300 metres
+w: 150 metres | 500 metres | 200 metres
+why: Tertiary 500 m; regional referral 400 m; district 300 m; primary facility 200 m.
+
+=== mcq: m100
+topic: law
+q: The minimum floor area of a community pharmacy is:
+a: 30 m²
+w: 15 m² | 60 m² | 100 m²
+why: Wholesale pharmacy: 60 m²; internal height ≥2.5 m.
+
+=== mcq: m101
+topic: law
+q: Maximum storage temperature required in a registered pharmacy is:
+a: Below 25°C
+w: Below 30°C | Below 8°C | Below 40°C
+why: With AC/fans and a wall thermometer; cold chain 2–8°C.
+
+=== mcq: m102
+topic: law
+q: Temporary closure of a pharmacy is allowed for a maximum of:
+a: 90 days
+w: 30 days | 6 months | 1 year
+why: The Council must be notified before closing; closing without notice is an offence.
+
+=== mcq: m103
+topic: law
+q: After receiving a complaint, the Registrar issues a notice of preliminary inquiry within:
+a: 7 working days
+w: 30 days | 24 hours | 3 months
+why: The respondent then has 14 working days to reply.
+
+=== mcq: m104
+topic: law
+q: When a pharmacy owner refuses to sign an inspection form, the refusal must be endorsed by:
+a: The Village Executive Officer (or local government leader)
+w: The police | The Registrar personally | A magistrate
+why: Pharmacy (Inspection) Regulations 2019, Regulation 8.
+
+=== mcq: m105
+topic: law
+q: Which regulator issues marketing authorisation (product registration) for medicines?
+a: TMDA
+w: Pharmacy Council | Medical Stores Department | Ministry of Finance
+why: TMDA regulates products; the Pharmacy Council regulates professionals and practice.
+
+=== mcq: m106
+topic: law
+q: A TMDA product registration certificate is valid for:
+a: 5 years
+w: 1 year | 3 years | Indefinitely
+why: Re-registration application at least 6 months before expiry; GMP certificates last 3 years.
+
+=== mcq: m107
+topic: law
+q: A fatal or life-threatening serious adverse event in a clinical trial must be reported to TMDA within:
+a: 7 calendar days
+w: 15 calendar days | 30 days | 24 hours
+why: Other serious adverse events within 15 calendar days.
+
+=== mcq: m108
+topic: law
+q: A Class I product recall should be initiated within:
+a: 24–48 hours
+w: 72 hours | A few weeks | 6 months
+why: Class I = life-threatening defects, recall to patient level.
+
+=== mcq: m109
+topic: law
+q: The standard pharmacist internship lasts:
+a: 12 months
+w: 6 months | 24 months | 3 months
+why: Can be extended up to 2 years for deficiencies; exam eligibility after 9 months.
+
+=== mcq: m110
+topic: law
+q: An intern pharmacist holds which type of registration?
+a: Provisional registration (Section 18)
+w: Full registration | Temporary registration | Enlisting
+why: Temporary registration is for non-resident foreign pharmacists.
+
+=== mcq: m111
+topic: law
+q: Pharmacy Council licensing examinations are held:
+a: Three times a year (February, June, October)
+w: Once a year | Every month | Twice a year
+why: Dates announced 60 days in advance; apply at least 30 days before.
+
+=== mcq: m112
+topic: law
+q: A controlled-drug prescription must:
+a: Contain only one drug, in the prescriber's handwriting, with quantity in words and figures
+w: Allow up to 3 refills | Be valid for 180 days | Be accepted by phone
+why: Refills are never allowed for controlled drugs.
+
+=== mcq: m113
+topic: law
+q: The penalty for a non-pharmacist using the title "pharmacist" is:
+a: A fine of at least TZS 1,000,000 or up to 2 years' imprisonment, or both
+w: A warning only | TZS 10,000 fine | Life imprisonment
+why: Section 21 of the Pharmacy Act.
+
+=== mcq: m114
+topic: law
+q: An ADDO inspection must be carried out by at least:
+a: Two authorised inspectors
+w: One inspector | Five inspectors | The Registrar personally
+why: ADDO Regulations 2019, Regulation 52.
+
+=== mcq: m115
+topic: law
+q: Appeals against a Pharmacy Council decision go first to:
+a: The Minister, within 30 days
+w: The High Court directly | The President | TMDA
+why: Section 51; further appeal to the High Court.
