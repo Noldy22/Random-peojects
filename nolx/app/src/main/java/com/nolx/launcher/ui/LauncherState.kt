@@ -43,6 +43,9 @@ class LauncherState(private val context: Context, val scope: CoroutineScope) {
     /** Positions of home blocks, so a long-press knows which block it hit. */
     val blockBounds = HashMap<String, CRect>()
 
+    /** Where app icons are on the home screen, so long-pressing one never opens the home menu. */
+    val iconBounds = HashMap<Any, CRect>()
+
     /** Set when an icon handled a long-press, so the home screen doesn't also open its menu. */
     var childLongPressAt = 0L
 

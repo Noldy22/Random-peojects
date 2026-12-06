@@ -162,7 +162,8 @@ class IconRepository(private val context: Context) {
         return withContext(io) {
             cache.get(k) ?: try {
                 render(app, s)?.asImageBitmap()?.also { cache.put(k, it) }
-            } catch (_: Throwable) {
+            } catch (e: Throwable) {
+                android.util.Log.w("NolxIcons", "Icon failed for ${app.key}", e)
                 null
             }
         }
@@ -178,7 +179,11 @@ class IconRepository(private val context: Context) {
 
     // ---------------------------------------------------------------- rendering
 
+    /** Lets automated tests supply icons (there are no real installed apps there). */
+    var testIconProvider: ((AppEntry) -> Drawable?)? = null
+
     private fun rawIcon(app: AppEntry, s: IconSpec): Pair<Drawable?, Boolean> {
+        testIconProvider?.let { p -> p(app)?.let { return it to false } }
         s.pack?.let { pack ->
             packs.iconFor(pack, app.packageName, app.className)?.let { return it to true }
         }
@@ -190,6 +195,10 @@ class IconRepository(private val context: Context) {
             null
         } ?: try {
             context.packageManager.getApplicationIcon(app.packageName)
+        } catch (_: Exception) {
+            null
+        } ?: try {
+            context.packageManager.defaultActivityIcon
         } catch (_: Exception) {
             null
         }

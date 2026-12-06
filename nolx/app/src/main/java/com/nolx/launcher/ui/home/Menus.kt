@@ -72,6 +72,8 @@ import com.nolx.launcher.ui.components.LocalLabels
 import com.nolx.launcher.ui.components.NPanel
 import com.nolx.launcher.ui.components.rememberAppIcon
 import com.nolx.launcher.ui.theme.LocalNolxTheme
+import com.nolx.launcher.ui.theme.opaqueSurface
+import com.nolx.launcher.ui.components.panelShape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -99,8 +101,10 @@ private fun MenuRow(icon: ImageVector, text: String, tint: Color? = null, onClic
 
 @Composable
 private fun SheetPanel(content: @Composable () -> Unit) {
+    val t = LocalNolxTheme.current
     NPanel(
         Modifier.fillMaxWidth().padding(12.dp).windowInsetsPadding(WindowInsets.navigationBars)
+            .background(t.opaqueSurface(), t.panelShape())
             .clickable(remember { MutableInteractionSource() }, null) { },
         padding = PaddingValues(12.dp),
     ) {

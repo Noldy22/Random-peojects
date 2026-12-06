@@ -79,6 +79,7 @@ import com.nolx.launcher.ui.components.panelShape
 import com.nolx.launcher.ui.components.rememberAppIcon
 import com.nolx.launcher.ui.theme.Fonts
 import com.nolx.launcher.ui.theme.LocalNolxTheme
+import com.nolx.launcher.ui.theme.opaqueSurface
 import com.nolx.launcher.ui.theme.PanelStyle
 
 private val noRipple @Composable get() = remember { MutableInteractionSource() }
@@ -355,12 +356,12 @@ private fun RoundBtn(icon: ImageVector, size: Dp, tint: Color, bg: Color, onClic
 // ------------------------------------------------------------------ favourites & dock
 
 @Composable
-fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp) {
+fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp, skip: Set<String> = emptySet()) {
     val t = LocalNolxTheme.current
     val state = LocalLauncher.current
     val labels = LocalLabels.current
     val cols = block.columns.coerceIn(1, 7)
-    val list = resolveApps(block, apps, if (block.style == "list") 6 else cols * 2)
+    val list = resolveApps(block, apps, if (block.style == "list") 6 else cols * 2, skip)
     when (block.style) {
         "list" -> Column(Modifier.fillMaxWidth(), horizontalAlignment = block.align.horizontal(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             for (a in list) {
@@ -456,7 +457,7 @@ fun QuickActionsBlock(block: HomeBlock) {
                     val active = a == "flashlight" && torch
                     Row(
                         Modifier.clip(RoundedCornerShape(50))
-                            .background(if (active) t.accent else t.surface.copy(alpha = 0.7f))
+                            .background(if (active) t.accent else t.opaqueSurface().copy(alpha = 0.7f))
                             .border(1.dp, t.accent.copy(alpha = 0.4f), RoundedCornerShape(50))
                             .clickable { state.runAction(a) }
                             .padding(horizontal = 14.dp, vertical = 9.dp),
@@ -484,7 +485,7 @@ fun QuickActionsBlock(block: HomeBlock) {
                 val active = a == "flashlight" && torch
                 Box(
                     Modifier.size(sz).clip(CircleShape)
-                        .background(if (active) t.accent else t.surface.copy(alpha = if (t.panel == PanelStyle.GLASS) 0.35f else 0.75f))
+                        .background(if (active) t.accent else t.opaqueSurface().copy(alpha = if (t.panel == PanelStyle.GLASS) 0.35f else 0.75f))
                         .border(1.dp, t.accent.copy(alpha = if (active) 1f else 0.45f), CircleShape)
                         .clickable { state.runAction(a) },
                     contentAlignment = Alignment.Center,

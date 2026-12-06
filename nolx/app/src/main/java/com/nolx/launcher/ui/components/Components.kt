@@ -64,6 +64,7 @@ import com.nolx.launcher.ui.LocalLauncher
 import com.nolx.launcher.ui.theme.LocalNolxTheme
 import com.nolx.launcher.ui.theme.NolxTheme
 import com.nolx.launcher.ui.theme.PanelStyle
+import com.nolx.launcher.ui.theme.opaqueSurface
 
 val LocalIcons = compositionLocalOf<IconRepository?> { null }
 val LocalIconGeneration = compositionLocalOf { 0 }
@@ -184,9 +185,17 @@ fun AppIcon(
     val label = LocalLabels.current(app)
     val bmp = rememberAppIcon(app)
     val bounds = remember { arrayOfNulls<Rect>(1) }
+    val token = remember { Any() }
+    androidx.compose.runtime.DisposableEffect(token) {
+        onDispose { state.iconBounds.remove(token) }
+    }
     Column(
         modifier
-            .onGloballyPositioned { bounds[0] = it.boundsInWindow() }
+            .onGloballyPositioned {
+                val r = it.boundsInWindow()
+                bounds[0] = r
+                state.iconBounds[token] = r
+            }
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -207,7 +216,7 @@ fun AppIcon(
             if (bmp != null) {
                 Image(bmp, contentDescription = label, modifier = Modifier.size(size))
             } else {
-                Box(Modifier.size(size).padding(size * 0.08f).background(t.surface.copy(alpha = 0.5f), CircleShape))
+                Box(Modifier.size(size).padding(size * 0.08f).background(t.opaqueSurface().copy(alpha = 0.5f), CircleShape))
             }
             if (badge > 0) {
                 Box(

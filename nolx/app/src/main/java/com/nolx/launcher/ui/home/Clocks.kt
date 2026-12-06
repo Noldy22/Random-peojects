@@ -39,6 +39,7 @@ import com.nolx.launcher.ui.components.NLabel
 import com.nolx.launcher.ui.components.glowShadow
 import com.nolx.launcher.ui.theme.Fonts
 import com.nolx.launcher.ui.theme.LocalNolxTheme
+import com.nolx.launcher.ui.theme.opaqueSurface
 import kotlinx.coroutines.delay
 import java.util.Calendar
 import kotlin.math.cos
@@ -181,7 +182,7 @@ private fun AnalogClock(h: Int, m: Int, s: Int, sizeDp: Float) {
     Canvas(Modifier.size(sizeDp.dp)) {
         val r = size.minDimension / 2f
         val c = Offset(size.width / 2, size.height / 2)
-        drawCircle(t.surface.copy(alpha = 0.55f), r, c)
+        drawCircle(t.opaqueSurface().copy(alpha = 0.55f), r, c)
         drawCircle(t.accent.copy(alpha = 0.6f), r, c, style = Stroke(1.5.dp.toPx()))
         for (i in 0 until 60) {
             val a = Math.toRadians(i * 6.0 - 90)

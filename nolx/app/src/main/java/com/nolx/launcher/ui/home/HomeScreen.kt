@@ -88,7 +88,7 @@ private fun Modifier.homeGestures(
         tracker.addPosition(down.uptimeMillis, down.position)
         var last: PointerInputChange = down
 
-        val phase: Phase? = withTimeoutOrNull(longPressMs + 120) {
+        val phase: Phase? = withTimeoutOrNull(longPressMs) {
             while (true) {
                 val ev = awaitPointerEvent()
                 if (ev.changes.size > 1) return@withTimeoutOrNull Phase.Cancel
@@ -104,7 +104,8 @@ private fun Modifier.homeGestures(
         when (phase) {
             null -> {
                 // Long press, unless an icon already handled it.
-                if (state.childLongPressAt < down.uptimeMillis) onLongPress(start)
+                val onIcon = state.iconBounds.values.any { it.contains(start) }
+                if (!onIcon && state.childLongPressAt < down.uptimeMillis) onLongPress(start)
                 do {
                     val ev = awaitPointerEvent()
                     ev.changes.forEach { it.consume() }
@@ -236,7 +237,11 @@ fun HomeScreen(
                             Modifier.fillMaxWidth()
                                 .onGloballyPositioned { state.blockBounds[b.id] = it.boundsInRoot() }
                                 .then(if (b.type == BlockType.SPACER) Modifier.height(b.heightDp.dp) else Modifier),
-                            contentAlignment = Alignment.Center,
+                            contentAlignment = when (b.align) {
+                                com.nolx.launcher.data.Align.START -> Alignment.TopStart
+                                com.nolx.launcher.data.Align.CENTER -> Alignment.TopCenter
+                                com.nolx.launcher.data.Align.END -> Alignment.TopEnd
+                            },
                         ) {
                             BlockContent(b, apps, settings)
                         }
@@ -275,7 +280,14 @@ private fun BlockContent(b: HomeBlock, apps: List<AppEntry>, settings: LauncherS
         BlockType.SEARCH -> SearchBlock(b)
         BlockType.STATS -> StatsBlock(b)
         BlockType.MUSIC -> MusicBlock(b)
-        BlockType.FAVORITES -> FavoritesBlock(b, apps, iconSize)
+        BlockType.FAVORITES -> {
+            val dockKeys = remember(settings.homeBlocks, apps) {
+                settings.homeBlocks.filter { it.type == BlockType.DOCK && it.enabled }.flatMap { d ->
+                    if (d.apps.isEmpty()) defaultApps(apps, d.columns).map { it.key } else d.apps
+                }.toSet()
+            }
+            FavoritesBlock(b, apps, iconSize, dockKeys)
+        }
         BlockType.QUICK_ACTIONS -> QuickActionsBlock(b)
         BlockType.NOTE -> NoteBlock(b)
         BlockType.WIDGET -> WidgetBlock(b)

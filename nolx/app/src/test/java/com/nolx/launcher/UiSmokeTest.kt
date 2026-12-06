@@ -1,0 +1,268 @@
+package com.nolx.launcher
+
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RadialGradient
+import android.graphics.Shader
+import android.os.Process
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import com.nolx.launcher.data.AppEntry
+import com.nolx.launcher.data.Categories
+import com.nolx.launcher.data.LauncherSettings
+import com.nolx.launcher.data.Presets
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "w411dp-h914dp-xhdpi", application = NolxApp::class)
+class UiSmokeTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
+    private val app get() = ApplicationProvider.getApplicationContext<NolxApp>()
+    private val outDir = File(System.getProperty("user.dir") ?: ".", "build/screens").apply { mkdirs() }
+
+    private val fakeApps = listOf(
+        "com.google.android.dialer" to "Phone", "com.google.android.apps.messaging" to "Messages", "com.whatsapp" to "WhatsApp",
+        "com.android.chrome" to "Chrome", "com.google.android.GoogleCamera" to "Camera", "com.spotify.music" to "Spotify",
+        "com.google.android.youtube" to "YouTube", "com.instagram.android" to "Instagram", "com.google.android.gm" to "Gmail",
+        "com.google.android.apps.photos" to "Photos", "com.google.android.apps.maps" to "Maps", "com.android.vending" to "Play Store",
+        "org.telegram.messenger" to "Telegram", "com.snapchat.android" to "Snapchat", "com.zhiliaoapp.musically" to "TikTok",
+        "com.google.android.calendar" to "Calendar", "com.netflix.mediaclient" to "Netflix", "com.discord" to "Discord",
+        "com.reddit.frontpage" to "Reddit", "com.twitter.android" to "X", "com.google.android.deskclock" to "Clock",
+        "com.google.android.calculator" to "Calculator", "com.android.settings" to "Settings", "com.google.android.apps.docs" to "Drive",
+        "com.dts.freefireth" to "Free Fire", "com.supercell.clashofclans" to "Clash of Clans", "com.ubercab" to "Uber",
+        "com.binance.dev" to "Binance", "com.amazon.mShop.android.shopping" to "Amazon", "com.strava" to "Strava",
+        "com.google.android.keep" to "Keep Notes", "com.anthropic.claude" to "Claude", "com.duolingo" to "Duolingo",
+        "com.linkedin.android" to "LinkedIn", "com.pinterest" to "Pinterest", "com.google.android.apps.fitness" to "Fit",
+        "com.shazam.android" to "Shazam", "com.google.android.apps.nbu.files" to "Files", "com.waze" to "Waze",
+        "com.google.android.apps.translate" to "Translate", "tv.twitch.android.app" to "Twitch", "com.paypal.android.p2pmobile" to "PayPal",
+    )
+
+    private fun installFakeApps() {
+        FakeIcons.install(app)
+        val pm = shadowOf(app.packageManager)
+        val entries = fakeApps.mapIndexed { i, (pkg, label) ->
+            val ai = ApplicationInfo().apply { packageName = pkg; name = label; nonLocalizedLabel = label; icon = android.R.drawable.sym_def_app_icon }
+            pm.installPackage(PackageInfo().apply { packageName = pkg; applicationInfo = ai })
+            AppEntry(
+                key = "$pkg/.Main", packageName = pkg, className = "$pkg.Main", user = Process.myUserHandle(),
+                label = label, category = Categories.guess(pkg, label, null), installTime = i * 1000L, isWork = false,
+            )
+        }.sortedBy { it.label.lowercase() }
+        app.apps.injectForTest(entries)
+        // a little usage history so "Suggested" shows up
+        listOf("com.whatsapp/.Main", "com.spotify.music/.Main", "com.android.chrome/.Main", "com.instagram.android/.Main")
+            .forEachIndexed { i, k -> repeat(8 - i) { app.settings.recordLaunch(k) } }
+    }
+
+    private fun configure(s: LauncherSettings) {
+        app.settings.importJson(com.nolx.launcher.data.SettingsRepository.json.encodeToString(LauncherSettings.serializer(), s.copy(onboarded = true)))
+    }
+
+    private fun wallpaper(w: Int, h: Int): Bitmap {
+        val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        c.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), 0xFF1B0F3A.toInt(), 0xFF0A2A3A.toInt(), Shader.TileMode.CLAMP) })
+        c.drawPaint(Paint().apply { shader = RadialGradient(w * 0.8f, h * 0.2f, w * 0.9f, 0x99FF2BD6.toInt(), 0x00000000, Shader.TileMode.CLAMP) })
+        c.drawPaint(Paint().apply { shader = RadialGradient(w * 0.1f, h * 0.85f, w.toFloat(), 0x8800C8FF.toInt(), 0x00000000, Shader.TileMode.CLAMP) })
+        return b
+    }
+
+    private fun shot(name: String) {
+        compose.waitForIdle()
+        val img = compose.onRoot().captureToImage().asAndroidBitmap()
+        val out = wallpaper(img.width, img.height)
+        Canvas(out).drawBitmap(img, 0f, 0f, null)
+        File(outDir, "$name.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun launchHome(): ActivityScenario<MainActivity> {
+        val i = Intent(app, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val sc = ActivityScenario.launch<MainActivity>(i)
+        compose.waitForIdle()
+        Thread.sleep(300)
+        compose.waitForIdle()
+        return sc
+    }
+
+    @Test
+    fun everyThemeAndPresetRenders() {
+        installFakeApps()
+        val combos = listOf(
+            "neon" to "hud", "tactical" to "hud", "glass" to "classic", "synth" to "music",
+            "crimson" to "focus", "mono" to "minimal", "you" to "classic", "paper" to "minimal",
+        )
+        for ((theme, preset) in combos) {
+            configure(LauncherSettings(themeId = theme, homeBlocks = Presets.byId(preset), bgEffect = "theme"))
+            val sc = launchHome()
+            shot("home_${theme}_$preset")
+            sc.close()
+        }
+    }
+
+    @Test
+    fun everyDrawerLayoutOpens() {
+        installFakeApps()
+        for (layout in listOf("pages", "folders", "tabs", "alphabet", "grid", "list")) {
+            val base = LauncherSettings()
+            configure(base.copy(themeId = if (layout == "tabs" || layout == "list") "glass" else "neon", drawer = base.drawer.copy(layout = layout)))
+            val sc = launchHome()
+            compose.onRoot().performTouchInput { swipeUp(startY = bottom * 0.75f, endY = top + 50f, durationMillis = 250) }
+            compose.waitForIdle()
+            Thread.sleep(500)
+            compose.mainClock.advanceTimeBy(1500)
+            shot("drawer_$layout")
+            if (layout == "folders") {
+                compose.onAllNodesWithText("SOCIAL & CHAT").onFirst().performClick()
+                compose.mainClock.advanceTimeBy(800)
+                shot("drawer_folders_open")
+            }
+            sc.close()
+        }
+    }
+
+    @Test
+    fun menusOpen() {
+        installFakeApps()
+        configure(LauncherSettings(themeId = "neon"))
+        val sc = launchHome()
+        // long-press on an empty area -> home menu (or block menu)
+        compose.onRoot().performTouchInput { longClick(center.copy(y = height * 0.62f)) }
+        compose.mainClock.advanceTimeBy(1000)
+        shot("menu_home_longpress")
+        sc.close()
+
+        val sc2 = launchHome()
+        compose.onAllNodesWithText("WHATSAPP").onFirst().performTouchInput { longClick() }
+        compose.mainClock.advanceTimeBy(1000)
+        shot("menu_app")
+        sc2.close()
+    }
+
+    @Test
+    fun settingsScreensRender() {
+        installFakeApps()
+        configure(LauncherSettings(themeId = "neon"))
+        val routes = listOf("main", "look", "home", "add_block", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
+        for (r in routes) {
+            val i = Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r)
+            val sc = ActivityScenario.launch<SettingsActivity>(i)
+            compose.waitForIdle()
+            if (r in setOf("main", "look", "home", "drawer", "icons")) shot("settings_$r")
+            sc.close()
+        }
+        // every block editor
+        val blocks = app.settings.current.homeBlocks
+        for (b in blocks.distinctBy { it.type }) {
+            val i = Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, "block:${b.id}")
+            val sc = ActivityScenario.launch<SettingsActivity>(i)
+            compose.waitForIdle()
+            sc.close()
+        }
+        for (r in listOf("pick_apps:" + blocks.first { it.type == com.nolx.launcher.data.BlockType.DOCK }.id, "widget:new", "pick_gesture_app:swipeLeft")) {
+            val sc = ActivityScenario.launch<SettingsActivity>(Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r))
+            compose.waitForIdle()
+            sc.close()
+        }
+    }
+
+    @Test
+    fun iconStylesRender() {
+        installFakeApps()
+        for (style in listOf("original", "themed", "neon", "mono")) {
+            configure(LauncherSettings(themeId = "synth", iconStyle = style, iconShape = if (style == "neon") "hexagon" else "squircle", homeBlocks = Presets.classic()))
+            val sc = launchHome()
+            Thread.sleep(400)
+            compose.waitForIdle()
+            shot("icons_$style")
+            sc.close()
+        }
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], application = NolxApp::class)
+class IconRenderTest {
+    @Test
+    fun rendersEveryStyleAndShape() {
+        org.robolectric.shadows.ShadowLog.stream = System.out
+        val app = ApplicationProvider.getApplicationContext<NolxApp>()
+        val pm = shadowOf(app.packageManager)
+        val ai = ApplicationInfo().apply { packageName = "com.test.app"; icon = android.R.drawable.sym_def_app_icon }
+        pm.installPackage(PackageInfo().apply { packageName = "com.test.app"; applicationInfo = ai })
+        FakeIcons.install(app)
+        val entry = AppEntry("com.test.app/.Main", "com.test.app", "com.test.app.Main", Process.myUserHandle(), "Test", "other", 0, false)
+        for (style in listOf("original", "themed", "neon", "mono")) for (shape in com.nolx.launcher.data.IconShapes.all.map { it.first }) {
+            app.icons.setSpec(com.nolx.launcher.data.IconSpec(style = style, shape = shape, sizePx = 144))
+            val bmp = kotlinx.coroutines.runBlocking { app.icons.get(entry) }
+            org.junit.Assert.assertNotNull("icon $style/$shape", bmp)
+        }
+    }
+}
+
+/** Colourful fake adaptive icons (with a monochrome layer) so screenshots look like a real phone. */
+object FakeIcons {
+    private val colors = intArrayOf(0xFF25D366.toInt(), 0xFF1DB954.toInt(), 0xFFFF0033.toInt(), 0xFF4285F4.toInt(), 0xFFE1306C.toInt(),
+        0xFFFFC107.toInt(), 0xFF7C4DFF.toInt(), 0xFF00BCD4.toInt(), 0xFFFF5722.toInt(), 0xFF5865F2.toInt())
+
+    private class Glyph(val letter: String, val color: Int?) : android.graphics.drawable.Drawable() {
+        override fun draw(canvas: Canvas) {
+            val b = bounds
+            val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                this.color = color ?: android.graphics.Color.WHITE
+                colorFilter = cf
+                textSize = b.height() * 0.32f
+                textAlign = Paint.Align.CENTER
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+            }
+            canvas.drawCircle(b.exactCenterX(), b.exactCenterY(), b.width() * 0.2f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = b.width() * 0.025f; this.color = p.color; colorFilter = cf
+            })
+            canvas.drawText(letter, b.exactCenterX(), b.exactCenterY() + p.textSize * 0.35f, p)
+        }
+        override fun setAlpha(alpha: Int) {}
+        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {
+            this.cf = colorFilter
+        }
+        var cf: android.graphics.ColorFilter? = null
+        @Deprecated("Deprecated in Java")
+        override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+    }
+
+    fun install(app: NolxApp) {
+        app.icons.testIconProvider = { a ->
+            val c = colors[Math.floorMod(a.packageName.hashCode(), colors.size)]
+            val letter = a.label.take(1).uppercase()
+            android.graphics.drawable.AdaptiveIconDrawable(
+                android.graphics.drawable.ColorDrawable(c),
+                Glyph(letter, android.graphics.Color.WHITE),
+                Glyph(letter, null),
+            )
+        }
+    }
+}

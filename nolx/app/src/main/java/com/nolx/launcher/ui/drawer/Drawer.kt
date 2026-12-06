@@ -106,6 +106,8 @@ import com.nolx.launcher.ui.components.NPanel
 import com.nolx.launcher.ui.components.glowShadow
 import com.nolx.launcher.ui.components.rememberAppIcon
 import com.nolx.launcher.ui.theme.LocalNolxTheme
+import com.nolx.launcher.ui.theme.opaqueSurface
+import com.nolx.launcher.ui.components.panelShape
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.math.max
@@ -254,7 +256,7 @@ private fun SearchField(state: LauncherState, cfg: DrawerConfig, data: DrawerDat
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 10.dp)
             .clip(shape)
-            .background(if (t.isLight) Color.Black.copy(alpha = 0.06f) else t.surface.copy(alpha = 0.85f))
+            .background(if (t.isLight) Color.Black.copy(alpha = 0.06f) else t.opaqueSurface().copy(alpha = 0.85f))
             .border(1.dp, t.accent.copy(alpha = 0.35f), shape)
             .padding(start = 16.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -350,7 +352,7 @@ private fun ResultChip(icon: androidx.compose.ui.graphics.vector.ImageVector, ti
     val t = LocalNolxTheme.current
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).clip(RoundedCornerShape(14.dp))
-            .background(t.surface.copy(alpha = 0.7f)).clickable(onClick = onClick).padding(14.dp),
+            .background(t.opaqueSurface().copy(alpha = 0.7f)).clickable(onClick = onClick).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, tint = t.accent)
@@ -445,13 +447,18 @@ private fun FoldersLayout(state: LauncherState, data: DrawerData, iconSize: Dp, 
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     val mini = 28.dp
-                    for (rowApps in apps.take(4).chunked(2)) {
+                    val four = apps.take(4)
+                    for (r in 0..1) {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            for (a in rowApps) {
-                                val bmp = rememberAppIcon(a)
-                                Box(Modifier.size(mini)) { if (bmp != null) Image(bmp, null, Modifier.size(mini)) }
+                            for (c in 0..1) {
+                                val a = four.getOrNull(r * 2 + c)
+                                Box(Modifier.size(mini)) {
+                                    if (a != null) {
+                                        val bmp = rememberAppIcon(a)
+                                        if (bmp != null) Image(bmp, null, Modifier.size(mini))
+                                    }
+                                }
                             }
-                            if (rowApps.size == 1) Spacer(Modifier.size(mini))
                         }
                         Spacer(Modifier.height(6.dp))
                     }
@@ -470,14 +477,16 @@ private fun FoldersLayout(state: LauncherState, data: DrawerData, iconSize: Dp, 
 private fun FolderPopup(state: LauncherState, id: String, apps: List<AppEntry>, iconSize: Dp, cfg: DrawerConfig) {
     val t = LocalNolxTheme.current
     Box(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f))
+        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.7f))
             .clickable(remember { MutableInteractionSource() }, null) { state.openFolder = null },
         contentAlignment = Alignment.Center,
     ) {
         val cols = 4
         val rows = min(4, max(1, ceil(apps.size / cols.toFloat()).toInt()))
         NPanel(
-            Modifier.padding(20.dp).fillMaxWidth().clickable(remember { MutableInteractionSource() }, null) { },
+            Modifier.padding(20.dp).fillMaxWidth()
+                .background(t.opaqueSurface(), t.panelShape())
+                .clickable(remember { MutableInteractionSource() }, null) { },
             padding = PaddingValues(vertical = 16.dp, horizontal = 6.dp),
         ) {
             Column {
@@ -517,7 +526,7 @@ private fun TabsLayout(data: DrawerData, iconSize: Dp, cfg: DrawerConfig) {
                     (if (t.uppercaseLabels) g.second.uppercase() else g.second) + "  ${g.third.size}",
                     color = if (active) (if (t.isLight) Color.White else Color.Black) else t.text,
                     fontFamily = t.bodyFont, fontSize = 13.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(50)).background(if (active) t.accent else t.surface.copy(alpha = 0.6f))
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(if (active) t.accent else t.opaqueSurface().copy(alpha = 0.6f))
                         .clickable { scope.launch { pager.animateScrollToPage(i) } }.padding(horizontal = 14.dp, vertical = 8.dp),
                 )
             }
@@ -539,6 +548,11 @@ private fun letterOf(label: String): Char {
     return if (c in 'A'..'Z') c else '#'
 }
 
+private sealed interface AlphaSlot {
+    data class Header(val letter: Char) : AlphaSlot
+    data class App(val app: AppEntry) : AlphaSlot
+}
+
 @Composable
 private fun AlphabetLayout(apps: List<AppEntry>, iconSize: Dp) {
     val t = LocalNolxTheme.current
@@ -550,24 +564,45 @@ private fun AlphabetLayout(apps: List<AppEntry>, iconSize: Dp) {
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val itemH = 56.dp
-        val headerH = 44.dp
         val stripH = 48.dp
-        val perCol = max(1, ((maxHeight - headerH - stripH) / itemH).toInt())
+        val perCol = max(3, ((maxHeight - stripH - 8.dp) / itemH).toInt())
+        // Newspaper-style flow: letter headers inline, columns filled top to bottom, then sideways.
         val columns = remember(byLetter, perCol) {
-            byLetter.flatMap { (letter, list) -> list.chunked(perCol).mapIndexed { i, chunk -> Triple(letter, i, chunk) } }
+            val cols = ArrayList<List<AlphaSlot>>()
+            var cur = ArrayList<AlphaSlot>()
+            for ((letter, list) in byLetter) {
+                // never leave a header alone at the bottom of a column
+                if (cur.size >= perCol - 1) { cols += cur; cur = ArrayList() }
+                cur += AlphaSlot.Header(letter)
+                for (a in list) {
+                    if (cur.size >= perCol) { cols += cur; cur = ArrayList() }
+                    cur += AlphaSlot.App(a)
+                }
+            }
+            if (cur.isNotEmpty()) cols += cur
+            cols
         }
-        val letterIndex = remember(columns) { columns.withIndex().filter { it.value.second == 0 }.associate { it.value.first to it.index } }
+        val letterIndex = remember(columns) {
+            val m = HashMap<Char, Int>()
+            columns.forEachIndexed { i, col -> col.forEach { if (it is AlphaSlot.Header && it.letter !in m) m[it.letter] = i } }
+            m
+        }
         Column(Modifier.fillMaxSize()) {
             LazyRow(state = listState, modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 10.dp)) {
-                items(columns, key = { "${it.first}${it.second}" }) { (letter, idx, chunk) ->
-                    Column(Modifier.width(158.dp).fillMaxHeight().padding(horizontal = 4.dp)) {
-                        Box(Modifier.height(headerH)) {
-                            if (idx == 0) Text(
-                                letter.toString(), color = t.accent, fontFamily = t.displayFont, fontSize = 28.sp,
-                                fontWeight = FontWeight.Bold, style = TextStyle(shadow = t.glowShadow()),
-                            )
+                items(columns.size) { idx ->
+                    Column(Modifier.width(150.dp).fillMaxHeight().padding(horizontal = 4.dp)) {
+                        for (slot in columns[idx]) {
+                            when (slot) {
+                                is AlphaSlot.Header -> Box(Modifier.height(itemH).fillMaxWidth(), contentAlignment = Alignment.BottomStart) {
+                                    Text(
+                                        slot.letter.toString(), color = t.accent, fontFamily = t.displayFont, fontSize = 26.sp,
+                                        fontWeight = FontWeight.Bold, style = TextStyle(shadow = t.glowShadow()),
+                                        modifier = Modifier.padding(start = 6.dp, bottom = 4.dp),
+                                    )
+                                }
+                                is AlphaSlot.App -> AlphaItem(slot.app, itemH)
+                            }
                         }
-                        for (a in chunk) AlphaItem(a, itemH)
                     }
                 }
             }
@@ -579,7 +614,7 @@ private fun AlphabetLayout(apps: List<AppEntry>, iconSize: Dp) {
             ) {
                 items(byLetter.keys.toList()) { l ->
                     Box(
-                        Modifier.size(34.dp).clip(CircleShape).background(t.surface.copy(alpha = 0.6f))
+                        Modifier.size(34.dp).clip(CircleShape).background(t.opaqueSurface().copy(alpha = 0.6f))
                             .clickable { letterIndex[l]?.let { scope.launch { listState.animateScrollToItem(it) } } },
                         contentAlignment = Alignment.Center,
                     ) { Text(l.toString(), color = t.text, fontFamily = t.displayFont, fontSize = 14.sp) }

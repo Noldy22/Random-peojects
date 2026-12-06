@@ -146,6 +146,7 @@ class AppRepository(private val context: Context) {
     }
 
     private fun reload() {
+        if (testMode) return
         val la = launcherApps ?: return
         val collator = Collator.getInstance()
         val result = ArrayList<AppEntry>()
@@ -182,4 +183,15 @@ class AppRepository(private val context: Context) {
     }
 
     fun find(key: String): AppEntry? = _apps.value.firstOrNull { it.key == key }
+
+    /** Used by automated tests, which run without real installed apps. */
+    @Volatile
+    private var testMode = false
+
+    fun injectForTest(list: List<AppEntry>) {
+        testMode = true
+        reloadJob?.cancel()
+        _apps.value = list
+        _loaded.value = true
+    }
 }
