@@ -176,7 +176,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:enabled="false"
-            android:text="Make test pack (A, B = still video; C, D = photo)"
+            android:text="Make test pack (versions A, B, C, D)"
             android:visibility="gone" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -209,11 +209,18 @@
                 android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnWhatsApp"
+                android:id="@+id/btnSendBusiness"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Send to WhatsApp" />
+                android:text="Send through my business number (best quality)" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWhatsApp"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Send to WhatsApp (normal quality)" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBusiness"
@@ -228,6 +235,58 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Share to another app" />
+        </LinearLayout>
+
+        <!-- Business number settings -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBusinessSettings"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Business number settings" />
+
+        <LinearLayout
+            android:id="@+id/businessBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="From your Meta developer dashboard (WhatsApp, then API Setup):" />
+
+            <EditText
+                android:id="@+id/edPhoneId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Phone number ID"
+                android:importantForAutofill="no"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/edToken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Access token"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <EditText
+                android:id="@+id/edMyNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="My WhatsApp number, e.g. 255712345678"
+                android:importantForAutofill="no"
+                android:inputType="phone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveBusiness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save settings" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

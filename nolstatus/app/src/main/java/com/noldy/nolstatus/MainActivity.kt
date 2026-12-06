@@ -52,7 +52,12 @@ import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import android.widget.EditText
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import org.json.JSONObject
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -88,9 +93,9 @@ class MainActivity : AppCompatActivity() {
     )
     // Positive value = target for the SHORT side, negative = target for the LONG side, 0 = original.
     private val imageSizes = listOf(
-        Option("Full HD (1080 × 1920)", 1080),
+        Option("4K (2160 × 3840), like PureStatus", 2160),
         Option("2K (1440 × 2560)", 1440),
-        Option("4K (2160 × 3840)", 2160),
+        Option("Full HD (1080 × 1920)", 1080),
         Option("WhatsApp standard (900 × 1600)", -1600),
         Option("Keep original size", 0)
     )
@@ -100,19 +105,25 @@ class MainActivity : AppCompatActivity() {
 
     /** How a photo is delivered: as a still video (value = seconds) or as a JPEG photo (value = 0). */
     private val photoOutputs = listOf(
-        Option("Still video, 6 seconds (sharpest on status)", 6),
-        Option("Still video, 15 seconds", 15),
-        Option("JPEG photo", 0)
+        Option("Photo (zoomable on status)", 0),
+        Option("Still video, 6 seconds", 6),
+        Option("Still video, 15 seconds", 15)
     )
 
     /** Versions made by the test pack. */
     private val testPack = listOf(
-        PhotoJob("A", 1080, 95, 6, 8_000_000),
-        PhotoJob("B", 1440, 95, 6, 12_000_000),
-        PhotoJob("C", 1080, 95, 0, 0),
-        PhotoJob("D", 1440, 92, 0, 0)
+        PhotoJob("A", 2160, -1536, 0, 0),
+        PhotoJob("B", 2160, -3072, 0, 0),
+        PhotoJob("C", 2160, 92, 0, 0),
+        PhotoJob("D", 1440, 95, 0, 0)
     )
-    private val qualities = listOf(100, 95, 92, 90, 85, 80).map { Option("$it%", it) }
+
+    /** Positive = fixed JPEG quality. Negative = automatic quality to fit that many kilobytes. */
+    private val qualities = listOf(
+        Option("Auto: about 1.5 MB (like PureStatus)", -1536),
+        Option("Auto: about 3 MB", -3072),
+        Option("Auto: about 4.5 MB", -4608)
+    ) + listOf(100, 95, 92, 90, 85, 80).map { Option("Fixed $it%", it) }
 
     // ---- Views ----
     private lateinit var btnPick: MaterialButton
@@ -143,6 +154,7 @@ class MainActivity : AppCompatActivity() {
     private var imageHeight = 0
     private val outputs = mutableListOf<Uri>()
     private val outputDetails = mutableListOf<String>()
+    private val outputMimes = mutableListOf<String>()
     private var outputMime = ""
     private var transformer: Transformer? = null
     private var busy = false
@@ -181,9 +193,9 @@ class MainActivity : AppCompatActivity() {
         setupSpinner(spResolution, resolutions, "resolution", 0)
         setupSpinner(spBitrate, bitrates, "bitrate", 1)
         setupSpinner(spParts, partLengths, "parts", 0)
-        setupSpinner(spImageSize, imageSizes, "imageSize", 0)
-        setupSpinner(spQuality, qualities, "quality", 2)
-        setupSpinner(spPhotoOutput, photoOutputs, "photoOutput", 0)
+        setupSpinner(spImageSize, imageSizes, "imageSize2", 0)
+        setupSpinner(spQuality, qualities, "quality2", 0)
+        setupSpinner(spPhotoOutput, photoOutputs, "photoOutput2", 0)
         cbFps.isChecked = prefs.getBoolean("limitFps", true)
         cbFps.setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean("limitFps", checked).apply() }
 
@@ -195,6 +207,7 @@ class MainActivity : AppCompatActivity() {
             if (!busy) {
                 outputs.clear()
                 outputDetails.clear()
+                outputMimes.clear()
                 resultBox.visibility = View.GONE
                 setBusy(true)
                 processPhotoJobs(testPack)
@@ -203,6 +216,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnWhatsApp).setOnClickListener { share("com.whatsapp") }
         findViewById<MaterialButton>(R.id.btnBusiness).setOnClickListener { share("com.whatsapp.w4b") }
         findViewById<MaterialButton>(R.id.btnShare).setOnClickListener { share(null) }
+        findViewById<MaterialButton>(R.id.btnSendBusiness).setOnClickListener { sendThroughBusinessNumber() }
+        setupBusinessSettings()
 
         handleIncoming(intent)
     }
@@ -251,6 +266,7 @@ class MainActivity : AppCompatActivity() {
         inputUri = uri
         outputs.clear()
         outputDetails.clear()
+        outputMimes.clear()
         resultBox.visibility = View.GONE
         txtStatus.text = ""
         val mime = contentResolver.getType(uri) ?: ""
@@ -323,6 +339,7 @@ class MainActivity : AppCompatActivity() {
     private fun process() {
         outputs.clear()
         outputDetails.clear()
+        outputMimes.clear()
         resultBox.visibility = View.GONE
         setBusy(true)
         if (isVideo) processVideo()
@@ -370,9 +387,9 @@ class MainActivity : AppCompatActivity() {
                 if (job.seconds <= 0) {
                     // Plain JPEG photo
                     val file = File(cacheDir, "photo_out.jpg")
-                    FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.JPEG, job.quality, it) }
+                    val usedQuality = writeJpeg(bmp, file, job.quality)
                     bmp.recycle()
-                    val detail = "$w × $h JPEG photo, ${formatSize(file.length())}, quality ${job.quality}%"
+                    val detail = "$w × $h photo, ${formatSize(file.length())}, quality $usedQuality%"
                     val saved = saveToGallery(file, "image/jpeg", false, part)
                     file.delete()
                     handler.post {
@@ -440,7 +457,39 @@ class MainActivity : AppCompatActivity() {
         t.start(edited, out.absolutePath)
     }
 
+    /**
+     * Saves a JPEG. A positive quality is used as is. A negative value means "fit this many kilobytes":
+     * the highest quality that stays under the target is chosen. Returns the quality used.
+     */
+    private fun writeJpeg(bmp: Bitmap, file: File, quality: Int): Int {
+        if (quality > 0) {
+            FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.JPEG, quality, it) }
+            return quality
+        }
+        val targetBytes = -quality * 1024L
+        var low = 40
+        var high = 98
+        var best: ByteArray? = null
+        var bestQuality = 40
+        while (low <= high) {
+            val mid = (low + high) / 2
+            val buffer = ByteArrayOutputStream()
+            bmp.compress(Bitmap.CompressFormat.JPEG, mid, buffer)
+            if (buffer.size() <= targetBytes) {
+                best = buffer.toByteArray()
+                bestQuality = mid
+                low = mid + 1
+            } else {
+                high = mid - 1
+            }
+        }
+        val bytes = best ?: ByteArrayOutputStream().also { bmp.compress(Bitmap.CompressFormat.JPEG, 40, it) }.toByteArray()
+        FileOutputStream(file).use { it.write(bytes) }
+        return bestQuality
+    }
+
     private fun addOutput(uri: Uri, mime: String, detail: String) {
+        outputMimes.add(mime)
         outputs.add(uri)
         outputDetails.add(detail)
         outputMime = when {
@@ -629,6 +678,160 @@ class MainActivity : AppCompatActivity() {
         } else {
             startActivity(Intent.createChooser(intent, "Share"))
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Business number delivery (the PureStatus method)
+    // Your own free WhatsApp Cloud API number sends the file to your personal number.
+    // A received file can be forwarded to status without WhatsApp shrinking it again.
+    // ------------------------------------------------------------------
+
+    private val graphVersion = "v23.0"
+
+    private fun setupBusinessSettings() {
+        val box = findViewById<LinearLayout>(R.id.businessBox)
+        val edPhoneId = findViewById<EditText>(R.id.edPhoneId)
+        val edToken = findViewById<EditText>(R.id.edToken)
+        val edMyNumber = findViewById<EditText>(R.id.edMyNumber)
+        edPhoneId.setText(prefs.getString("bizPhoneId", ""))
+        edToken.setText(prefs.getString("bizToken", ""))
+        edMyNumber.setText(prefs.getString("bizMyNumber", ""))
+        findViewById<MaterialButton>(R.id.btnBusinessSettings).setOnClickListener {
+            box.visibility = if (box.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+        findViewById<MaterialButton>(R.id.btnSaveBusiness).setOnClickListener {
+            val number = edMyNumber.text.toString().filter { it.isDigit() }
+            prefs.edit()
+                .putString("bizPhoneId", edPhoneId.text.toString().trim())
+                .putString("bizToken", edToken.text.toString().trim())
+                .putString("bizMyNumber", number)
+                .apply()
+            edMyNumber.setText(number)
+            box.visibility = View.GONE
+            Toast.makeText(this, "Business number settings saved", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun sendThroughBusinessNumber() {
+        if (outputs.isEmpty() || busy) return
+        val phoneId = prefs.getString("bizPhoneId", "") ?: ""
+        val token = prefs.getString("bizToken", "") ?: ""
+        val myNumber = prefs.getString("bizMyNumber", "") ?: ""
+        if (phoneId.isEmpty() || token.isEmpty() || myNumber.isEmpty()) {
+            Toast.makeText(this, "Fill in the business number settings first (bottom of the screen)", Toast.LENGTH_LONG).show()
+            findViewById<LinearLayout>(R.id.businessBox).visibility = View.VISIBLE
+            return
+        }
+        val items = outputs.indices.map { Pair(outputs[it], outputMimes.getOrElse(it) { outputMime }) }
+        val details = outputDetails.toList()
+        setBusy(true)
+        progress.isIndeterminate = true
+        txtStatus.text = "Sending ${items.size} file(s) to your WhatsApp…"
+        background.execute {
+            var sent = 0
+            var error: String? = null
+            for ((uri, mime) in items) {
+                try {
+                    val size = fileSize(uri)
+                    val limit = if (mime.startsWith("video")) 16L * 1024 * 1024 else 5L * 1024 * 1024
+                    if (size > limit) {
+                        throw IllegalStateException(
+                            "A file is ${formatSize(size)}, above WhatsApp's limit of ${formatSize(limit)} for this type. Choose a smaller size or lower bitrate."
+                        )
+                    }
+                    val mediaId = uploadMedia(phoneId, token, uri, mime)
+                    sendMediaMessage(phoneId, token, myNumber, mediaId, if (mime.startsWith("video")) "video" else "image")
+                    sent++
+                    handler.post { txtStatus.text = "Sent $sent of ${items.size}…" }
+                } catch (e: Exception) {
+                    error = e.message ?: e.javaClass.simpleName
+                    break
+                }
+            }
+            handler.post {
+                progress.isIndeterminate = false
+                setBusy(false)
+                txtResult.text = details.joinToString("\n")
+                resultBox.visibility = View.VISIBLE
+                txtStatus.text = if (error == null) {
+                    "Sent $sent file(s). Open the chat with your business number in WhatsApp and forward them to your status. " +
+                            "If nothing arrives within a minute, send that number a quick \"hi\" (Meta only allows replies within 24 hours of your last message) and try again."
+                } else {
+                    "Sent $sent of ${items.size}. Problem: $error"
+                }
+            }
+        }
+    }
+
+    private fun uploadMedia(phoneId: String, token: String, uri: Uri, mime: String): String {
+        val boundary = "NolStatus" + System.currentTimeMillis()
+        val connection = URL("https://graph.facebook.com/$graphVersion/$phoneId/media").openConnection() as HttpURLConnection
+        connection.requestMethod = "POST"
+        connection.doOutput = true
+        connection.connectTimeout = 30_000
+        connection.readTimeout = 120_000
+        connection.setChunkedStreamingMode(64 * 1024)
+        connection.setRequestProperty("Authorization", "Bearer $token")
+        connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
+        val extension = if (mime.startsWith("video")) "mp4" else "jpg"
+        connection.outputStream.use { out ->
+            fun field(name: String, value: String) {
+                out.write("--$boundary\r\nContent-Disposition: form-data; name=\"$name\"\r\n\r\n$value\r\n".toByteArray())
+            }
+            field("messaging_product", "whatsapp")
+            field("type", mime)
+            out.write(
+                ("--$boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"nolstatus.$extension\"\r\n" +
+                        "Content-Type: $mime\r\n\r\n").toByteArray()
+            )
+            contentResolver.openInputStream(uri)?.use { it.copyTo(out) }
+                ?: throw IllegalStateException("Could not read the file to send")
+            out.write("\r\n--$boundary--\r\n".toByteArray())
+        }
+        val body = readResponse(connection)
+        return JSONObject(body).getString("id")
+    }
+
+    private fun sendMediaMessage(phoneId: String, token: String, to: String, mediaId: String, type: String) {
+        val payload = JSONObject()
+            .put("messaging_product", "whatsapp")
+            .put("recipient_type", "individual")
+            .put("to", to)
+            .put("type", type)
+            .put(type, JSONObject().put("id", mediaId))
+        val connection = URL("https://graph.facebook.com/$graphVersion/$phoneId/messages").openConnection() as HttpURLConnection
+        connection.requestMethod = "POST"
+        connection.doOutput = true
+        connection.connectTimeout = 30_000
+        connection.readTimeout = 60_000
+        connection.setRequestProperty("Authorization", "Bearer $token")
+        connection.setRequestProperty("Content-Type", "application/json")
+        connection.outputStream.use { it.write(payload.toString().toByteArray()) }
+        readResponse(connection)
+    }
+
+    /** Returns the response body, or throws with Meta's error message in plain words. */
+    private fun readResponse(connection: HttpURLConnection): String {
+        val code = connection.responseCode
+        val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+        val body = stream?.bufferedReader()?.use { it.readText() } ?: ""
+        connection.disconnect()
+        if (code !in 200..299) {
+            val err = try {
+                JSONObject(body).optJSONObject("error")
+            } catch (e: Exception) {
+                null
+            }
+            val message = err?.optString("message") ?: body.take(200)
+            val hint = when (err?.optInt("code") ?: 0) {
+                190 -> " (Your access token has expired or is wrong. Create a new one and paste it in the settings.)"
+                131030 -> " (Your number is not on the test number's allowed list. Add it in the Meta developer dashboard.)"
+                100 -> " (Check the Phone number ID in the settings.)"
+                else -> ""
+            }
+            throw IllegalStateException("$message$hint")
+        }
+        return body
     }
 
     // ------------------------------------------------------------------
