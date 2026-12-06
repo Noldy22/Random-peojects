@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOLX</string>
+    <string name="notif_service_label">NOLX music &amp; badges</string>
+    <string name="a11y_service_label">NOLX gestures</string>
+    <string name="a11y_summary">Lets NOLX lock the screen, open recents and notifications from your gestures.</string>
+    <string name="a11y_description">NOLX uses this only to perform the system actions you assign to gestures and buttons: lock screen, recent apps, notifications, quick settings, screenshot and power menu. It does not read or collect anything on your screen.</string>
+</resources>

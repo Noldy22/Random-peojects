@@ -1,0 +1,238 @@
+package com.nolx.launcher.data
+
+import kotlinx.serialization.Serializable
+import java.util.UUID
+
+/** Everything the user can customise. Stored as JSON; unknown or broken values fall back to defaults. */
+@Serializable
+data class LauncherSettings(
+    val version: Int = 1,
+    // ---- Look ----
+    val themeId: String = "neon",
+    /** ARGB accent override, or null to use the theme's own accent. */
+    val accent: Long? = null,
+    /** "theme" uses the theme's own font. */
+    val fontId: String = "theme",
+    /** 0 = show wallpaper as-is, 1 = pure black. */
+    val wallpaperDim: Float = 0.45f,
+    val bgEffect: String = "none",
+    val blurDrawer: Boolean = false,
+    val showStatusBar: Boolean = true,
+    val allowRotation: Boolean = false,
+    val haptics: Boolean = true,
+    val uiScale: Float = 1f,
+    // ---- Icons ----
+    val iconStyle: String = "themed",
+    val iconShape: String = "squircle",
+    val iconPack: String? = null,
+    val iconSize: Int = 54,
+    val showBadges: Boolean = true,
+    // ---- Home ----
+    val homeBlocks: List<HomeBlock> = Presets.hud(),
+    val homePaddingDp: Int = 20,
+    // ---- Drawer ----
+    val drawer: DrawerConfig = DrawerConfig(),
+    // ---- Gestures ----
+    val gestures: GestureConfig = GestureConfig(),
+    // ---- Apps ----
+    val hiddenApps: Set<String> = emptySet(),
+    val renamedApps: Map<String, String> = emptyMap(),
+    val categoryOverrides: Map<String, String> = emptyMap(),
+    val onboarded: Boolean = false,
+)
+
+@Serializable
+data class HomeBlock(
+    val id: String = UUID.randomUUID().toString(),
+    val type: BlockType = BlockType.SPACER,
+    val enabled: Boolean = true,
+    val align: Align = Align.START,
+    /** Variant id per block type, see [BlockStyles]. */
+    val style: String = "",
+    val apps: List<String> = emptyList(),
+    val actions: List<String> = emptyList(),
+    val columns: Int = 4,
+    /** Size multiplier. */
+    val scale: Float = 1f,
+    val text: String = "",
+    val use24h: Boolean = false,
+    val showSeconds: Boolean = false,
+    val showLabels: Boolean = true,
+    val panel: Boolean = true,
+    val hideWhenIdle: Boolean = false,
+    /** For SPACER: 0 = flexible (fills free space). For WIDGET: height. */
+    val heightDp: Int = 0,
+    val widgetId: Int = -1,
+    val widgetProvider: String = "",
+)
+
+@Serializable
+enum class BlockType(val label: String, val description: String) {
+    CLOCK("Clock", "Time in many styles"),
+    DATE("Date", "Today's date"),
+    GREETING("Greeting", "Good morning / evening message"),
+    SEARCH("Search bar", "Tap to search your apps"),
+    STATS("System stats", "Battery, RAM and storage"),
+    MUSIC("Now playing", "Music controls (needs notification access)"),
+    FAVORITES("Favourite apps", "A grid or list of apps you pick"),
+    QUICK_ACTIONS("Quick actions", "Flashlight, camera, lock and more"),
+    NOTE("Note", "Your own text: a quote, reminder or motto"),
+    WIDGET("Android widget", "Any widget from your installed apps"),
+    DOCK("Dock", "Your main apps along the bottom"),
+    SPACER("Spacer", "Empty space to push things around"),
+}
+
+@Serializable
+enum class Align { START, CENTER, END }
+
+@Serializable
+data class DrawerConfig(
+    val layout: String = "pages",
+    val columns: Int = 4,
+    val rows: Int = 6,
+    val sort: String = "name",
+    val searchAtBottom: Boolean = true,
+    val autoKeyboard: Boolean = false,
+    val showLabels: Boolean = true,
+    val showSuggestions: Boolean = true,
+    val backgroundAlpha: Float = 0.85f,
+    val launchOnEnter: Boolean = true,
+    val searchHidden: Boolean = true,
+    val webSearch: Boolean = true,
+)
+
+@Serializable
+data class GestureConfig(
+    val swipeUp: String = "drawer",
+    val swipeDown: String = "notifications",
+    val swipeLeft: String = "none",
+    val swipeRight: String = "search",
+    val doubleTap: String = "lock",
+)
+
+object BlockStyles {
+    fun forType(type: BlockType): List<Pair<String, String>> = when (type) {
+        BlockType.CLOCK -> listOf(
+            "digital" to "Digital", "stacked" to "Stacked", "hud" to "HUD",
+            "minimal" to "Minimal", "words" to "Words", "analog" to "Analog", "segment" to "Segment",
+        )
+        BlockType.DATE -> listOf("full" to "Full", "short" to "Short", "hud" to "HUD", "numeric" to "Numeric")
+        BlockType.GREETING -> listOf("normal" to "Normal", "big" to "Big", "terminal" to "Terminal")
+        BlockType.SEARCH -> listOf("pill" to "Pill", "line" to "Underline", "terminal" to "Terminal")
+        BlockType.STATS -> listOf("bars" to "Bars", "rings" to "Rings", "compact" to "Compact")
+        BlockType.MUSIC -> listOf("card" to "Card", "compact" to "Compact", "minimal" to "Minimal")
+        BlockType.FAVORITES -> listOf("grid" to "Icon grid", "list" to "Text list", "row" to "Icon row", "tiles" to "Tiles")
+        BlockType.QUICK_ACTIONS -> listOf("circles" to "Circles", "chips" to "Chips", "bar" to "Bar")
+        BlockType.NOTE -> listOf("plain" to "Plain", "quote" to "Quote", "terminal" to "Terminal")
+        BlockType.WIDGET -> listOf("plain" to "Plain")
+        BlockType.DOCK -> listOf("panel" to "Panel", "flat" to "Flat", "floating" to "Floating")
+        BlockType.SPACER -> listOf("space" to "Empty", "line" to "Divider line")
+    }
+
+    fun default(type: BlockType) = forType(type).first().first
+}
+
+object Presets {
+    val names = listOf(
+        "hud" to "HUD dashboard",
+        "minimal" to "Minimal text",
+        "classic" to "Classic grid",
+        "focus" to "Focus",
+        "music" to "Music lover",
+    )
+
+    fun byId(id: String): List<HomeBlock> = when (id) {
+        "minimal" -> minimal()
+        "classic" -> classic()
+        "focus" -> focus()
+        "music" -> music()
+        else -> hud()
+    }
+
+    private fun b(type: BlockType, style: String = BlockStyles.default(type), f: HomeBlock.() -> HomeBlock = { this }) =
+        HomeBlock(type = type, style = style).f()
+
+    fun hud() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 24) },
+        b(BlockType.CLOCK, "hud") { copy(align = Align.START, showSeconds = true) },
+        b(BlockType.DATE, "hud"),
+        b(BlockType.SPACER) { copy(heightDp = 16) },
+        b(BlockType.STATS, "bars"),
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.MUSIC, "card") { copy(hideWhenIdle = false) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.QUICK_ACTIONS, "circles") {
+            copy(align = Align.CENTER, actions = listOf("flashlight", "camera", "wifi", "lock", "settings_launcher"))
+        },
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.SEARCH, "terminal"),
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.DOCK, "panel") { copy(columns = 5) },
+    )
+
+    fun minimal() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 40) },
+        b(BlockType.CLOCK, "minimal") { copy(scale = 1.4f) },
+        b(BlockType.DATE, "short"),
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.FAVORITES, "list") { copy(columns = 1, panel = false) },
+        b(BlockType.SPACER) { copy(heightDp = 40) },
+    )
+
+    fun classic() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 16) },
+        b(BlockType.CLOCK, "stacked") { copy(align = Align.CENTER) },
+        b(BlockType.DATE, "full") { copy(align = Align.CENTER) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.FAVORITES, "grid") { copy(columns = 4, panel = false) },
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.SEARCH, "pill"),
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.DOCK, "flat") { copy(columns = 5) },
+    )
+
+    fun focus() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.CLOCK, "words") { copy(align = Align.START) },
+        b(BlockType.GREETING, "normal"),
+        b(BlockType.SPACER) { copy(heightDp = 16) },
+        b(BlockType.NOTE, "quote") { copy(text = "Discipline is choosing between what you want now and what you want most.") },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.DOCK, "floating") { copy(columns = 4) },
+    )
+
+    fun music() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 24) },
+        b(BlockType.CLOCK, "segment") { copy(align = Align.CENTER) },
+        b(BlockType.DATE, "short") { copy(align = Align.CENTER) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.MUSIC, "card"),
+        b(BlockType.SPACER) { copy(heightDp = 16) },
+        b(BlockType.FAVORITES, "row") { copy(columns = 5, panel = true) },
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.DOCK, "panel") { copy(columns = 5) },
+    )
+}
+
+object DrawerLayouts {
+    val all = listOf(
+        "pages" to "Horizontal pages",
+        "folders" to "Category folders",
+        "tabs" to "Category tabs",
+        "alphabet" to "A–Z columns (sideways)",
+        "grid" to "Vertical grid",
+        "list" to "Text list",
+    )
+    val descriptions = mapOf(
+        "pages" to "Swipe left and right through pages of apps, like a home screen. No vertical scrolling.",
+        "folders" to "Apps grouped into smart folders (Social, Games, Media…). Tap a folder to open it.",
+        "tabs" to "Swipe sideways between categories, each on its own page.",
+        "alphabet" to "Apps in letter columns that scroll sideways. Tap a letter to jump.",
+        "grid" to "The classic vertical-scrolling grid.",
+        "list" to "A clean list of names, no icons in the way.",
+    )
+}
+
+object SortModes {
+    val all = listOf("name" to "A–Z", "usage" to "Most used", "recent" to "Recently installed")
+}

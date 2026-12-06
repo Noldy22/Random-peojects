@@ -1,0 +1,5 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.nolx.launcher.**$$serializer { *; }
+-keepclassmembers class com.nolx.launcher.** { *** Companion; }
+-keepclasseswithmembers class com.nolx.launcher.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep class com.nolx.launcher.system.** { *; }
