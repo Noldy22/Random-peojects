@@ -1,0 +1,59 @@
+name: NOLX Launcher APK
+
+on:
+  push:
+    paths:
+      - "nolx/**"
+      - ".github/workflows/nolx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nolx
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0"
+
+      - name: Build APKs
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew assembleRelease assembleDebug --no-daemon --stacktrace
+
+      - name: Tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Rename APKs
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk ../NOLX-v1.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../NOLX-v1.${{ github.run_number }}-debug.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nolx-v1.${{ github.run_number }}
+          name: NOLX Launcher v1.${{ github.run_number }}
+          body: |
+            Install **NOLX-v1.${{ github.run_number }}.apk** on your phone. Open it, allow installs from your browser or Files app, then press the Home button and pick NOLX.
+            The `-debug` APK is a slower fallback build. Use it only if the main one doesn't open.
+            Setup guide: see `nolx/README.md` in the repo.
+          files: |
+            NOLX-v1.${{ github.run_number }}.apk
+            NOLX-v1.${{ github.run_number }}-debug.apk
+          make_latest: true
