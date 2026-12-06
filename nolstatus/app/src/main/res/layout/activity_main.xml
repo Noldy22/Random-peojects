@@ -209,25 +209,39 @@
                 android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSendBusiness"
+                android:id="@+id/btnSelfWhatsApp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Send through my business number (best quality)" />
+                android:text="Send to myself in WhatsApp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSelfBusiness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Send to myself in WhatsApp Business" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:text="Then in the chat: open the photo, download it, and post it to your status."
+                android:textSize="13sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWhatsApp"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Send to WhatsApp (normal quality)" />
+                android:text="Send to WhatsApp (choose chat)" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBusiness"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Send to WhatsApp Business" />
+                android:text="Send to WhatsApp Business (choose chat)" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShare"
@@ -244,7 +258,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Business number settings" />
+            android:text="My WhatsApp number" />
 
         <LinearLayout
             android:id="@+id/businessBox"
@@ -256,23 +270,9 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="From your Meta developer dashboard (WhatsApp, then API Setup):" />
+                android:text="Your own number, used by the Send to myself buttons:" />
 
-            <EditText
-                android:id="@+id/edPhoneId"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Phone number ID"
-                android:importantForAutofill="no"
-                android:inputType="number" />
 
-            <EditText
-                android:id="@+id/edToken"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Access token"
-                android:importantForAutofill="no"
-                android:inputType="textPassword" />
 
             <EditText
                 android:id="@+id/edMyNumber"
@@ -286,7 +286,7 @@
                 android:id="@+id/btnSaveBusiness"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Save settings" />
+                android:text="Save number" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
