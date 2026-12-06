@@ -95,12 +95,22 @@ class MainActivity : AppCompatActivity() {
         Option("Keep original size", 0)
     )
 
-    /** Versions made by the test pack: label, size value, JPEG quality. */
+    /** One photo output. seconds > 0 means "turn the photo into a still video of that length". */
+    data class PhotoJob(val label: String, val sizeValue: Int, val quality: Int, val seconds: Int, val videoBitrate: Int)
+
+    /** How a photo is delivered: as a still video (value = seconds) or as a JPEG photo (value = 0). */
+    private val photoOutputs = listOf(
+        Option("Still video, 6 seconds (sharpest on status)", 6),
+        Option("Still video, 15 seconds", 15),
+        Option("JPEG photo", 0)
+    )
+
+    /** Versions made by the test pack. */
     private val testPack = listOf(
-        Triple("A", 1080, 95),
-        Triple("B", 1440, 92),
-        Triple("C", 2160, 90),
-        Triple("D", -1600, 95)
+        PhotoJob("A", 1080, 95, 6, 8_000_000),
+        PhotoJob("B", 1440, 95, 6, 12_000_000),
+        PhotoJob("C", 1080, 95, 0, 0),
+        PhotoJob("D", 1440, 92, 0, 0)
     )
     private val qualities = listOf(100, 95, 92, 90, 85, 80).map { Option("$it%", it) }
 
@@ -116,6 +126,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var cbFps: CheckBox
     private lateinit var spImageSize: Spinner
     private lateinit var spQuality: Spinner
+    private lateinit var spPhotoOutput: Spinner
     private lateinit var txtEstimate: TextView
     private lateinit var btnProcess: MaterialButton
     private lateinit var btnTestPack: MaterialButton
@@ -158,6 +169,7 @@ class MainActivity : AppCompatActivity() {
         cbFps = findViewById(R.id.cbFps)
         spImageSize = findViewById(R.id.spImageSize)
         spQuality = findViewById(R.id.spQuality)
+        spPhotoOutput = findViewById(R.id.spPhotoOutput)
         txtEstimate = findViewById(R.id.txtEstimate)
         btnProcess = findViewById(R.id.btnProcess)
         btnTestPack = findViewById(R.id.btnTestPack)
@@ -171,6 +183,7 @@ class MainActivity : AppCompatActivity() {
         setupSpinner(spParts, partLengths, "parts", 0)
         setupSpinner(spImageSize, imageSizes, "imageSize", 0)
         setupSpinner(spQuality, qualities, "quality", 2)
+        setupSpinner(spPhotoOutput, photoOutputs, "photoOutput", 0)
         cbFps.isChecked = prefs.getBoolean("limitFps", true)
         cbFps.setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean("limitFps", checked).apply() }
 
@@ -184,7 +197,7 @@ class MainActivity : AppCompatActivity() {
                 outputDetails.clear()
                 resultBox.visibility = View.GONE
                 setBusy(true)
-                processImages(testPack)
+                processPhotoJobs(testPack)
             }
         }
         findViewById<MaterialButton>(R.id.btnWhatsApp).setOnClickListener { share("com.whatsapp") }
@@ -298,7 +311,8 @@ class MainActivity : AppCompatActivity() {
             txtEstimate.text = "Output: $w × $h, ${parts.size} part(s), about ${formatSize(bytes)} per part"
         } else {
             val scale = imageScale(imageWidth, imageHeight, selected(spImageSize))
-            txtEstimate.text = "Output: ${(imageWidth * scale).roundToInt()} × ${(imageHeight * scale).roundToInt()} JPEG"
+            val kind = if (selected(spPhotoOutput) > 0) "still video (MP4)" else "JPEG photo"
+            txtEstimate.text = "Output: ${(imageWidth * scale).roundToInt()} × ${(imageHeight * scale).roundToInt()} $kind"
         }
     }
 
@@ -312,7 +326,12 @@ class MainActivity : AppCompatActivity() {
         resultBox.visibility = View.GONE
         setBusy(true)
         if (isVideo) processVideo()
-        else processImages(listOf(Triple("", selected(spImageSize), selected(spQuality))))
+        else {
+            val size = selected(spImageSize)
+            val seconds = selected(spPhotoOutput)
+            val bitrate = if (size in 1..1080 || size < 0) 8_000_000 else 12_000_000
+            processPhotoJobs(listOf(PhotoJob("", size, selected(spQuality), seconds, bitrate)))
+        }
     }
 
     private fun setBusy(value: Boolean) {
@@ -326,27 +345,46 @@ class MainActivity : AppCompatActivity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    /**
-     * Makes one photo per entry: (label, size value, JPEG quality).
-     * A non-empty label is drawn small in the top-left corner so test versions can be told apart.
-     */
-    private fun processImages(jobs: List<Triple<String, Int, Int>>) {
-        val uri = inputUri ?: return
-        outputMime = "image/jpeg"
-        progress.isIndeterminate = true
+    /** Runs photo jobs one after another. Photo jobs run in the background; still-video jobs use the video encoder. */
+    private fun processPhotoJobs(jobs: List<PhotoJob>) {
         txtStatus.text = if (jobs.size > 1) "Making ${jobs.size} test versions…" else "Processing photo…"
+        progress.isIndeterminate = true
+        runPhotoJob(jobs, 0)
+    }
+
+    private fun runPhotoJob(jobs: List<PhotoJob>, index: Int) {
+        if (index >= jobs.size) {
+            progress.isIndeterminate = false
+            finishAll()
+            return
+        }
+        val uri = inputUri ?: return
+        val job = jobs[index]
+        val part = if (jobs.size > 1) index + 1 else 0
+        if (jobs.size > 1) txtStatus.text = "Making version ${job.label} (${index + 1} of ${jobs.size})…"
         background.execute {
             try {
-                jobs.forEachIndexed { i, (label, sizeValue, quality) ->
-                    val (saved, detail) = renderImage(uri, sizeValue, quality, label, if (jobs.size > 1) i + 1 else 0)
+                val bmp = renderBitmap(uri, job.sizeValue, job.label)
+                val w = bmp.width
+                val h = bmp.height
+                if (job.seconds <= 0) {
+                    // Plain JPEG photo
+                    val file = File(cacheDir, "photo_out.jpg")
+                    FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.JPEG, job.quality, it) }
+                    bmp.recycle()
+                    val detail = "$w × $h JPEG photo, ${formatSize(file.length())}, quality ${job.quality}%"
+                    val saved = saveToGallery(file, "image/jpeg", false, part)
+                    file.delete()
                     handler.post {
-                        outputs.add(saved)
-                        outputDetails.add(if (label.isNotEmpty()) "$label: $detail, quality $quality%" else detail)
+                        addOutput(saved, "image/jpeg", label(job, detail))
+                        runPhotoJob(jobs, index + 1)
                     }
-                }
-                handler.post {
-                    progress.isIndeterminate = false
-                    finishAll()
+                } else {
+                    // Still video: save a near-lossless frame, then encode it as an MP4
+                    val frame = File(cacheDir, "frame_in.jpg")
+                    FileOutputStream(frame).use { bmp.compress(Bitmap.CompressFormat.JPEG, 100, it) }
+                    bmp.recycle()
+                    handler.post { encodeStillVideo(jobs, index, frame, w, h, part) }
                 }
             } catch (e: Throwable) {
                 handler.post {
@@ -357,11 +395,66 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun renderImage(uri: Uri, sizeValue: Int, quality: Int, label: String, part: Int): Pair<Uri, String> {
+    private fun label(job: PhotoJob, detail: String) = if (job.label.isNotEmpty()) "${job.label}: $detail" else detail
+
+    private fun encodeStillVideo(jobs: List<PhotoJob>, index: Int, frame: File, w: Int, h: Int, part: Int) {
+        val job = jobs[index]
+        val out = File(cacheDir, "still_out.mp4")
+        out.delete()
+        val mediaItem = MediaItem.Builder()
+            .setUri(Uri.fromFile(frame))
+            .setMimeType(MimeTypes.IMAGE_JPEG)
+            .setImageDurationMs(job.seconds * 1000L)
+            .build()
+        val edited = EditedMediaItem.Builder(mediaItem)
+            .setFrameRate(30)
+            .setEffects(Effects(emptyList(), listOf<Effect>(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT))))
+            .build()
+        val encoderFactory = DefaultEncoderFactory.Builder(this)
+            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(job.videoBitrate).build())
+            .setEnableFallback(true)
+            .build()
+        val t = Transformer.Builder(this)
+            .setVideoMimeType(MimeTypes.VIDEO_H264)
+            .setEncoderFactory(encoderFactory)
+            .addListener(object : Transformer.Listener {
+                override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+                    try {
+                        val saved = saveToGallery(out, "video/mp4", true, part)
+                        val detail = "$w × $h still video, ${job.seconds} seconds, ${formatSize(out.length())}"
+                        out.delete()
+                        frame.delete()
+                        addOutput(saved, "video/mp4", label(job, detail))
+                        runPhotoJob(jobs, index + 1)
+                    } catch (e: Exception) {
+                        fail("Could not save the video: ${e.message}")
+                    }
+                }
+
+                override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
+                    fail("Making the still video failed: ${exportException.message}")
+                }
+            })
+            .build()
+        transformer = t
+        t.start(edited, out.absolutePath)
+    }
+
+    private fun addOutput(uri: Uri, mime: String, detail: String) {
+        outputs.add(uri)
+        outputDetails.add(detail)
+        outputMime = when {
+            outputs.size == 1 -> mime
+            outputMime == mime -> mime
+            else -> "*/*"
+        }
+    }
+
+    /** Decodes, rotates and resizes the photo, flattens it onto white and draws the test label if any. */
+    private fun renderBitmap(uri: Uri, sizeValue: Int, label: String): Bitmap {
         val scale = imageScale(imageWidth, imageHeight, sizeValue)
         val wanted = max(1, (max(imageWidth, imageHeight) * scale).roundToInt())
         var bmp = decodeImage(uri, wanted)
-        // Exact final size with smooth scaling
         val currentLong = max(bmp.width, bmp.height)
         if (currentLong > wanted) {
             val s = wanted.toFloat() / currentLong
@@ -369,31 +462,24 @@ class MainActivity : AppCompatActivity() {
             if (scaled != bmp) bmp.recycle()
             bmp = scaled
         }
-        // Flatten onto white (fixes transparent PNGs) and draw the test label if any
-        if (bmp.hasAlpha() || label.isNotEmpty() || !bmp.isMutable) {
-            val flat = Bitmap.createBitmap(bmp.width, bmp.height, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(flat)
-            canvas.drawColor(Color.WHITE)
-            canvas.drawBitmap(bmp, 0f, 0f, null)
-            if (label.isNotEmpty()) {
-                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    color = Color.WHITE
-                    textSize = min(flat.width, flat.height) * 0.06f
-                    typeface = Typeface.DEFAULT_BOLD
-                    setShadowLayer(textSize * 0.15f, 0f, 0f, Color.BLACK)
-                }
-                canvas.drawText(label, paint.textSize * 0.6f, paint.textSize * 1.4f, paint)
+        // Even dimensions keep the video encoder happy
+        val w = bmp.width / 2 * 2
+        val h = bmp.height / 2 * 2
+        val flat = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(flat)
+        canvas.drawColor(Color.WHITE)
+        canvas.drawBitmap(bmp, 0f, 0f, null)
+        if (label.isNotEmpty()) {
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.WHITE
+                textSize = min(w, h) * 0.06f
+                typeface = Typeface.DEFAULT_BOLD
+                setShadowLayer(textSize * 0.15f, 0f, 0f, Color.BLACK)
             }
-            bmp.recycle()
-            bmp = flat
+            canvas.drawText(label, paint.textSize * 0.6f, paint.textSize * 1.4f, paint)
         }
-        val file = File(cacheDir, "photo_out.jpg")
-        FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.JPEG, quality, it) }
-        val detail = "${bmp.width} × ${bmp.height}, ${formatSize(file.length())}"
         bmp.recycle()
-        val saved = saveToGallery(file, "image/jpeg", false, part)
-        file.delete()
-        return Pair(saved, detail)
+        return flat
     }
 
     private fun processVideo() {
@@ -442,10 +528,7 @@ class MainActivity : AppCompatActivity() {
                 override fun onCompleted(composition: Composition, exportResult: ExportResult) {
                     try {
                         val saved = saveToGallery(file, "video/mp4", true, index + 1)
-                        outputs.add(saved)
-                        outputDetails.add(
-                            "Part ${index + 1}: ${formatDuration(end - start)}, ${formatSize(file.length())}"
-                        )
+                        addOutput(saved, "video/mp4", "Part ${index + 1}: ${formatDuration(end - start)}, ${formatSize(file.length())}")
                         file.delete()
                         runPart(index + 1, parts, w, h, bitrate, limitFps)
                     } catch (e: Exception) {

@@ -125,7 +125,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Longest side" />
+                android:text="Send the photo as" />
+
+            <Spinner
+                android:id="@+id/spPhotoOutput"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Size" />
 
             <Spinner
                 android:id="@+id/spImageSize"
@@ -136,7 +147,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="JPEG quality" />
+                android:text="JPEG quality (only for JPEG photo)" />
 
             <Spinner
                 android:id="@+id/spQuality"
@@ -165,7 +176,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:enabled="false"
-            android:text="Make test pack (versions A, B, C, D)"
+            android:text="Make test pack (A, B = still video; C, D = photo)"
             android:visibility="gone" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
