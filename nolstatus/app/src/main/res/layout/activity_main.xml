@@ -159,6 +159,15 @@
             android:enabled="false"
             android:text="Process" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestPack"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="Make test pack (versions A, B, C, D)"
+            android:visibility="gone" />
+
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progress"
             android:layout_width="match_parent"

@@ -9,6 +9,8 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
@@ -84,13 +86,21 @@ class MainActivity : AppCompatActivity() {
         Option("30 seconds", 30),
         Option("Do not split", 0)
     )
+    // Positive value = target for the SHORT side, negative = target for the LONG side, 0 = original.
     private val imageSizes = listOf(
-        Option("1600 pixels (WhatsApp standard)", 1600),
-        Option("2048 pixels", 2048),
-        Option("2560 pixels", 2560),
-        Option("3072 pixels", 3072),
-        Option("4096 pixels", 4096),
+        Option("Full HD (1080 × 1920)", 1080),
+        Option("2K (1440 × 2560)", 1440),
+        Option("4K (2160 × 3840)", 2160),
+        Option("WhatsApp standard (900 × 1600)", -1600),
         Option("Keep original size", 0)
+    )
+
+    /** Versions made by the test pack: label, size value, JPEG quality. */
+    private val testPack = listOf(
+        Triple("A", 1080, 95),
+        Triple("B", 1440, 92),
+        Triple("C", 2160, 90),
+        Triple("D", -1600, 95)
     )
     private val qualities = listOf(100, 95, 92, 90, 85, 80).map { Option("$it%", it) }
 
@@ -108,6 +118,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var spQuality: Spinner
     private lateinit var txtEstimate: TextView
     private lateinit var btnProcess: MaterialButton
+    private lateinit var btnTestPack: MaterialButton
     private lateinit var progress: LinearProgressIndicator
     private lateinit var txtStatus: TextView
     private lateinit var resultBox: LinearLayout
@@ -149,6 +160,7 @@ class MainActivity : AppCompatActivity() {
         spQuality = findViewById(R.id.spQuality)
         txtEstimate = findViewById(R.id.txtEstimate)
         btnProcess = findViewById(R.id.btnProcess)
+        btnTestPack = findViewById(R.id.btnTestPack)
         progress = findViewById(R.id.progress)
         txtStatus = findViewById(R.id.txtStatus)
         resultBox = findViewById(R.id.resultBox)
@@ -166,6 +178,15 @@ class MainActivity : AppCompatActivity() {
             if (!busy) picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
         }
         btnProcess.setOnClickListener { if (!busy) process() }
+        btnTestPack.setOnClickListener {
+            if (!busy) {
+                outputs.clear()
+                outputDetails.clear()
+                resultBox.visibility = View.GONE
+                setBusy(true)
+                processImages(testPack)
+            }
+        }
         findViewById<MaterialButton>(R.id.btnWhatsApp).setOnClickListener { share("com.whatsapp") }
         findViewById<MaterialButton>(R.id.btnBusiness).setOnClickListener { share("com.whatsapp.w4b") }
         findViewById<MaterialButton>(R.id.btnShare).setOnClickListener { share(null) }
@@ -260,7 +281,9 @@ class MainActivity : AppCompatActivity() {
         preview.visibility = View.VISIBLE
         videoSettings.visibility = if (isVideo) View.VISIBLE else View.GONE
         imageSettings.visibility = if (isVideo) View.GONE else View.VISIBLE
+        btnTestPack.visibility = if (isVideo) View.GONE else View.VISIBLE
         btnProcess.isEnabled = true
+        btnTestPack.isEnabled = true
         updateEstimate()
     }
 
@@ -274,9 +297,7 @@ class MainActivity : AppCompatActivity() {
             val (w, h) = targetSize(info.width, info.height, selected(spResolution))
             txtEstimate.text = "Output: $w × $h, ${parts.size} part(s), about ${formatSize(bytes)} per part"
         } else {
-            val target = selected(spImageSize)
-            val longSide = max(imageWidth, imageHeight)
-            val scale = if (target == 0 || longSide <= target) 1.0 else target.toDouble() / longSide
+            val scale = imageScale(imageWidth, imageHeight, selected(spImageSize))
             txtEstimate.text = "Output: ${(imageWidth * scale).roundToInt()} × ${(imageHeight * scale).roundToInt()} JPEG"
         }
     }
@@ -290,12 +311,14 @@ class MainActivity : AppCompatActivity() {
         outputDetails.clear()
         resultBox.visibility = View.GONE
         setBusy(true)
-        if (isVideo) processVideo() else processImage()
+        if (isVideo) processVideo()
+        else processImages(listOf(Triple("", selected(spImageSize), selected(spQuality))))
     }
 
     private fun setBusy(value: Boolean) {
         busy = value
         btnProcess.isEnabled = !value
+        btnTestPack.isEnabled = !value
         btnPick.isEnabled = !value
         progress.visibility = if (value) View.VISIBLE else View.GONE
         progress.progress = 0
@@ -303,42 +326,26 @@ class MainActivity : AppCompatActivity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    private fun processImage() {
+    /**
+     * Makes one photo per entry: (label, size value, JPEG quality).
+     * A non-empty label is drawn small in the top-left corner so test versions can be told apart.
+     */
+    private fun processImages(jobs: List<Triple<String, Int, Int>>) {
         val uri = inputUri ?: return
-        val target = selected(spImageSize)
-        val quality = selected(spQuality)
-        txtStatus.text = "Processing photo…"
+        outputMime = "image/jpeg"
         progress.isIndeterminate = true
+        txtStatus.text = if (jobs.size > 1) "Making ${jobs.size} test versions…" else "Processing photo…"
         background.execute {
             try {
-                val longSide = max(imageWidth, imageHeight)
-                val wanted = if (target == 0 || longSide <= target) longSide else target
-                var bmp = decodeImage(uri, wanted)
-                // Exact final size with smooth scaling
-                val currentLong = max(bmp.width, bmp.height)
-                if (currentLong > wanted) {
-                    val s = wanted.toFloat() / currentLong
-                    val scaled = Bitmap.createScaledBitmap(bmp, (bmp.width * s).roundToInt(), (bmp.height * s).roundToInt(), true)
-                    if (scaled != bmp) bmp.recycle()
-                    bmp = scaled
+                jobs.forEachIndexed { i, (label, sizeValue, quality) ->
+                    val (saved, detail) = renderImage(uri, sizeValue, quality, label, if (jobs.size > 1) i + 1 else 0)
+                    handler.post {
+                        outputs.add(saved)
+                        outputDetails.add(if (label.isNotEmpty()) "$label: $detail, quality $quality%" else detail)
+                    }
                 }
-                // Transparent images (PNG) get a white background instead of black
-                if (bmp.hasAlpha()) {
-                    val flat = Bitmap.createBitmap(bmp.width, bmp.height, Bitmap.Config.ARGB_8888)
-                    Canvas(flat).apply { drawColor(Color.WHITE); drawBitmap(bmp, 0f, 0f, null) }
-                    bmp.recycle()
-                    bmp = flat
-                }
-                val file = File(cacheDir, "photo_out.jpg")
-                FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.JPEG, quality, it) }
-                val detail = "${bmp.width} × ${bmp.height}, ${formatSize(file.length())}"
-                bmp.recycle()
-                val saved = saveToGallery(file, "image/jpeg", false, 0)
                 handler.post {
                     progress.isIndeterminate = false
-                    outputMime = "image/jpeg"
-                    outputs.add(saved)
-                    outputDetails.add(detail)
                     finishAll()
                 }
             } catch (e: Throwable) {
@@ -348,6 +355,45 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun renderImage(uri: Uri, sizeValue: Int, quality: Int, label: String, part: Int): Pair<Uri, String> {
+        val scale = imageScale(imageWidth, imageHeight, sizeValue)
+        val wanted = max(1, (max(imageWidth, imageHeight) * scale).roundToInt())
+        var bmp = decodeImage(uri, wanted)
+        // Exact final size with smooth scaling
+        val currentLong = max(bmp.width, bmp.height)
+        if (currentLong > wanted) {
+            val s = wanted.toFloat() / currentLong
+            val scaled = Bitmap.createScaledBitmap(bmp, (bmp.width * s).roundToInt(), (bmp.height * s).roundToInt(), true)
+            if (scaled != bmp) bmp.recycle()
+            bmp = scaled
+        }
+        // Flatten onto white (fixes transparent PNGs) and draw the test label if any
+        if (bmp.hasAlpha() || label.isNotEmpty() || !bmp.isMutable) {
+            val flat = Bitmap.createBitmap(bmp.width, bmp.height, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(flat)
+            canvas.drawColor(Color.WHITE)
+            canvas.drawBitmap(bmp, 0f, 0f, null)
+            if (label.isNotEmpty()) {
+                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = Color.WHITE
+                    textSize = min(flat.width, flat.height) * 0.06f
+                    typeface = Typeface.DEFAULT_BOLD
+                    setShadowLayer(textSize * 0.15f, 0f, 0f, Color.BLACK)
+                }
+                canvas.drawText(label, paint.textSize * 0.6f, paint.textSize * 1.4f, paint)
+            }
+            bmp.recycle()
+            bmp = flat
+        }
+        val file = File(cacheDir, "photo_out.jpg")
+        FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.JPEG, quality, it) }
+        val detail = "${bmp.width} × ${bmp.height}, ${formatSize(file.length())}"
+        bmp.recycle()
+        val saved = saveToGallery(file, "image/jpeg", false, part)
+        file.delete()
+        return Pair(saved, detail)
     }
 
     private fun processVideo() {
@@ -505,6 +551,14 @@ class MainActivity : AppCompatActivity() {
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
+
+    /** Scale factor for a photo: positive value = short side target, negative = long side target, 0 = keep. Never upscales. */
+    private fun imageScale(w: Int, h: Int, value: Int): Double {
+        if (value == 0 || w <= 0 || h <= 0) return 1.0
+        val side = if (value > 0) min(w, h) else max(w, h)
+        val target = kotlin.math.abs(value)
+        return if (side <= target) 1.0 else target.toDouble() / side
+    }
 
     /** Keeps the shape, makes the short side match the target, never upscales. Even numbers for the encoder. */
     private fun targetSize(w: Int, h: Int, shortTarget: Int): Pair<Int, Int> {
