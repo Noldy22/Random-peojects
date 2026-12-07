@@ -46,7 +46,7 @@ class NolxApp : Application() {
                 val sw = StringWriter()
                 error.printStackTrace(PrintWriter(sw))
                 File(filesDir, CRASH_FILE).writeText(
-                    "Time: ${java.util.Date()}\nVersion: ${BuildConfig.VERSION_NAME}\nAndroid: ${android.os.Build.VERSION.RELEASE} (${android.os.Build.VERSION.SDK_INT})\n\n$sw",
+                    "Time: ${java.util.Date()}\nVersion: ${BuildConfig.VERSION_NAME} (${if (BuildConfig.FULL_EDITION) "full" else "standard"})\nAndroid: ${android.os.Build.VERSION.RELEASE} (${android.os.Build.VERSION.SDK_INT})\n\n$sw",
                 )
                 val p = crashPrefs()
                 val now = System.currentTimeMillis()

@@ -41,6 +41,21 @@ android {
         }
     }
 
+    // Two editions of the same app (same id and key, so one installs over the other).
+    // "standard" leaves out the accessibility service and notification listener: Google Play
+    // Protect blocks sideloaded apps that declare those. "full" has everything.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("standard") {
+            dimension = "edition"
+            buildConfigField("boolean", "FULL_EDITION", "false")
+        }
+        create("full") {
+            dimension = "edition"
+            buildConfigField("boolean", "FULL_EDITION", "true")
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

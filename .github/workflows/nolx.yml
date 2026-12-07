@@ -34,15 +34,16 @@ jobs:
       - name: Build APKs
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          ./gradlew assembleRelease assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleStandardRelease assembleFullRelease assembleStandardDebug --no-daemon --stacktrace
 
       - name: Tests
-        run: ./gradlew testDebugUnitTest --no-daemon
+        run: ./gradlew testStandardDebugUnitTest testFullDebugUnitTest --no-daemon
 
       - name: Rename APKs
         run: |
-          cp app/build/outputs/apk/release/app-release.apk ../NOLX-v1.${{ github.run_number }}.apk
-          cp app/build/outputs/apk/debug/app-debug.apk ../NOLX-v1.${{ github.run_number }}-debug.apk
+          cp app/build/outputs/apk/standard/release/app-standard-release.apk ../NOLX-v1.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/full/release/app-full-release.apk ../NOLX-v1.${{ github.run_number }}-full.apk
+          cp app/build/outputs/apk/standard/debug/app-standard-debug.apk ../NOLX-v1.${{ github.run_number }}-debug.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -50,10 +51,12 @@ jobs:
           tag_name: nolx-v1.${{ github.run_number }}
           name: NOLX Launcher v1.${{ github.run_number }}
           body: |
-            Install **NOLX-v1.${{ github.run_number }}.apk** on your phone. Open it, allow installs from your browser or Files app, then press the Home button and pick NOLX.
-            The `-debug` APK is a slower fallback build. Use it only if the main one doesn't open.
+            **NOLX-v1.${{ github.run_number }}.apk** is the standard edition. Install it on your phone, then press Home and pick NOLX.
+            **NOLX-v1.${{ github.run_number }}-full.apk** adds the music card, notification badges, and lock/recents gestures. Play Protect blocks it unless you briefly turn off "Scan apps with Play Protect" while installing (see the README).
+            The `-debug` APK is a slower fallback of the standard edition. Use it only if the main one doesn't open.
             Setup guide: see `nolx/README.md` in the repo.
           files: |
             NOLX-v1.${{ github.run_number }}.apk
+            NOLX-v1.${{ github.run_number }}-full.apk
             NOLX-v1.${{ github.run_number }}-debug.apk
           make_latest: true

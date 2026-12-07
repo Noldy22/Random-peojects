@@ -1,5 +1,6 @@
 package com.nolx.launcher.ui.home
 
+import com.nolx.launcher.data.Edition
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -239,6 +240,7 @@ private fun Ring(label: String, pct: Int, value: String, color: Color, scale: Fl
 
 @Composable
 fun MusicBlock(block: HomeBlock) {
+    if (!Edition.full) return
     val t = LocalNolxTheme.current
     val ctx = LocalContext.current
     val media by NotificationState.media.collectAsState()
@@ -444,6 +446,7 @@ fun QuickActionsBlock(block: HomeBlock) {
     val state = LocalLauncher.current
     val torch by Flashlight.on.collectAsState()
     val actions = block.actions.ifEmpty { listOf("flashlight", "camera", "wifi", "lock", "settings_launcher") }
+        .filter { Actions.available(it) }
     val arrangement = when (block.align) {
         Align.START -> Arrangement.spacedBy(12.dp, Alignment.Start)
         Align.CENTER -> Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally)

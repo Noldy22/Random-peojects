@@ -1,5 +1,6 @@
 package com.nolx.launcher.ui.settings
 
+import com.nolx.launcher.data.Edition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,6 +89,7 @@ private fun blockSummary(b: HomeBlock): String {
         BlockType.SPACER -> if (b.heightDp == 0) "Flexible: fills free space" else "${b.heightDp} dp"
         BlockType.FAVORITES, BlockType.DOCK -> "$style · " + if (b.apps.isEmpty()) "automatic apps" else "${b.apps.size} apps"
         BlockType.NOTE -> b.text.take(40)
+        BlockType.MUSIC -> if (Edition.full) style else "Hidden: needs NOLX Full"
         else -> style
     }
 }
@@ -168,7 +170,7 @@ fun AddBlockScreen(nav: Nav) {
     val ctx = LocalContext.current
     val repo = ctx.nolx.settings
     SettingsScaffold("Add a block", nav.pop) {
-        items(BlockType.entries.toList()) { type ->
+        items(BlockType.entries.filter { Edition.full || it != BlockType.MUSIC }) { type ->
             NavRow(blockIcon(type), type.label, type.description) {
                 if (type == BlockType.WIDGET) {
                     nav.replace("widget:new")
@@ -232,8 +234,9 @@ fun BlockEditorScreen(settings: LauncherSettings, id: String, nav: Nav) {
             }
             BlockType.QUICK_ACTIONS -> item { NavRow(Icons.Rounded.Bolt, "Choose buttons", "${b.actions.size} buttons") { nav.push("pick_actions:${b.id}") } }
             BlockType.MUSIC -> {
+                if (!Edition.full) item { InfoText("The music card needs NOLX Full. It stays hidden on this edition. See Permissions & setup.") }
                 item { SwitchRow("Hide when nothing is playing", null, b.hideWhenIdle) { on -> upd { it.copy(hideWhenIdle = on) } } }
-                if (!NotificationService.isEnabled(ctx)) item {
+                if (Edition.full && !NotificationService.isEnabled(ctx)) item {
                     NavRow(Icons.Rounded.NotificationsActive, "Allow music controls", "Needs notification access. Tap to open settings.", tint = Color(0xFFFFB000)) {
                         Actions.openNotificationAccess(ctx)
                     }
@@ -358,8 +361,8 @@ fun PickActionsScreen(settings: LauncherSettings, blockId: String, nav: Nav) {
             }) { Text("Save", fontWeight = FontWeight.Bold) }
         },
     ) {
-        item { InfoText("Buttons appear in the order you tick them. Lock, recents, screenshot and power need NOLX gestures turned on in Accessibility.") }
-        items(Actions.quickActionIds) { id ->
+        item { InfoText(if (Edition.full) "Buttons appear in the order you tick them. Lock, recents, screenshot and power need NOLX gestures turned on in Accessibility." else "Buttons appear in the order you tick them.") }
+        items(Actions.quickActionIds.filter { Actions.available(it) }) { id ->
             val idx = chosen.indexOf(id)
             Card {
                 Row(

@@ -107,7 +107,7 @@ data class GestureConfig(
     val swipeDown: String = "notifications",
     val swipeLeft: String = "none",
     val swipeRight: String = "search",
-    val doubleTap: String = "lock",
+    val doubleTap: String = if (Edition.full) "lock" else "none",
 )
 
 object BlockStyles {
@@ -133,13 +133,16 @@ object BlockStyles {
 }
 
 object Presets {
-    val names = listOf(
+    private val allNames = listOf(
         "hud" to "HUD dashboard",
         "minimal" to "Minimal text",
         "classic" to "Classic grid",
         "focus" to "Focus",
         "music" to "Music lover",
     )
+
+    /** The music preset is built around the music card, which only the full edition has. */
+    val names get() = if (Edition.full) allNames else allNames.filter { it.first != "music" }
 
     fun byId(id: String): List<HomeBlock> = when (id) {
         "minimal" -> minimal()
@@ -162,7 +165,7 @@ object Presets {
         b(BlockType.MUSIC, "card") { copy(hideWhenIdle = false) },
         b(BlockType.SPACER) { copy(heightDp = 0) },
         b(BlockType.QUICK_ACTIONS, "circles") {
-            copy(align = Align.CENTER, actions = listOf("flashlight", "camera", "wifi", "lock", "settings_launcher"))
+            copy(align = Align.CENTER, actions = listOf("flashlight", "camera", "wifi", if (Edition.full) "lock" else "alarm", "settings_launcher"))
         },
         b(BlockType.SPACER) { copy(heightDp = 12) },
         b(BlockType.SEARCH, "terminal"),

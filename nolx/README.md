@@ -5,27 +5,46 @@ Almost everything can be changed: themes, layout, the app drawer, icons and gest
 
 ## Install
 
+There are two editions of the same app. They share one ID and signing key, so either installs over the other and your settings carry over.
+
+| | Standard: `NOLX-v1.x.apk` | Full: `NOLX-v1.x-full.apk` |
+|---|---|---|
+| Installs straight from the download | Yes | No, Play Protect blocks it (see below) |
+| Themes, home blocks, drawer layouts, icons, search, widgets, hide/rename | Yes | Yes |
+| Swipe gestures (drawer, notifications, quick settings, search, apps, flashlight…) | Yes | Yes |
+| Music card and notification dots | No | Yes |
+| Double-tap to lock, recent apps, screenshot, power menu | No | Yes |
+
+Why: Google Play Protect blocks any downloaded app that includes an **accessibility service** or a **notification listener** ("App blocked to protect your device"). Full needs both. Standard leaves them out.
+
 1. On your phone, open the repo's **Releases** page (signed in to GitHub, since the repo is private) and download the newest `NOLX-v1.x.apk`.
-   You can also download `nolx/release/NOLX.apk` straight from the branch.
+   It's also on the branch as `nolx/release/NOLX.apk`, with `NOLX-full.apk` next to it.
 2. Open the APK. If Android asks, allow your browser (or Files) to **install unknown apps**.
 3. Press the **Home** button. When asked, pick **NOLX** and choose **Always**.
    You can also open NOLX and tap **Make NOLX your home screen**. If no prompt appears, go to Settings, then Apps, then Default apps, then Home app.
 
 New versions install over the old one and keep your settings.
-The `-debug` APK on each release is a slower fallback. Use it only if the main APK doesn't open.
+The `-debug` APK on each release is a slower fallback of the standard edition. Use it only if the main APK doesn't open.
 
-## Turn on the extra features (optional)
+### Installing the Full edition
 
-Open the **NOLX** app (settings), then **Permissions & setup**:
+1. Open the **Play Store**, tap your profile picture, then **Play Protect**, then the **gear** icon (top right).
+2. Turn off **Scan apps with Play Protect**.
+3. Install `NOLX-v1.x-full.apk`. It goes over the standard edition, and your settings stay.
+4. Turn **Scan apps with Play Protect** back on.
+
+Or, from a computer: `adb install -r NOLX-v1.x-full.apk`.
+
+Then open the **NOLX** app (settings), go to **Permissions & setup**, and turn on:
 
 | Feature | Needs |
 |---|---|
 | Music card (play/pause/skip, album art), notification dots | **Notification access** for NOLX |
-| Double-tap to lock, recents, quick settings, screenshot, power menu gestures | **Accessibility**: NOLX Gestures |
+| Double-tap to lock, recents, screenshot, power menu gestures | **Accessibility**: NOLX Gestures |
 
-Android blocks accessibility for sideloaded apps at first. If the switch is greyed out:
+Android blocks these settings for sideloaded apps at first. If a switch is greyed out:
 Settings, then Apps, then NOLX, then the **⋮** menu (top right), then **Allow restricted settings**.
-Then turn on the accessibility switch again.
+Then turn the switch on again.
 
 ## What you can change
 
@@ -35,7 +54,7 @@ Then turn on the accessibility switch again.
 - UI scale and screen margins.
 
 **Home screen**
-- Built from blocks you can add, remove, reorder and style: clock (7 styles, including analog, words and 7-segment), date, greeting, search bar, system stats, music, favourites, quick actions, note, any Android widget, dock, and spacers.
+- Built from blocks you can add, remove, reorder and style: clock (7 styles, including analog, words and 7-segment), date, greeting, search bar, system stats, music (Full), favourites, quick actions, note, any Android widget, dock, and spacers.
 - 5 starting presets: HUD, Minimal, Classic, Focus, Music.
 - Long-press empty space to edit the home screen. Long-press a block to change or move it.
 
@@ -56,10 +75,10 @@ Every layout has fuzzy search (type initials like `ig` for Instagram), a calcula
 **Icons**
 - Styles: original, themed (tinted), neon outline, mono.
 - Shapes: system, squircle, circle, rounded, square, hexagon, teardrop.
-- Adjustable size, notification dots, and support for icon packs from the Play Store.
+- Adjustable size, notification dots (Full), and support for icon packs from the Play Store.
 
 **Gestures**
-Swipe up, down, left, right, and double-tap can each do any of these: open the drawer, search, notifications, quick settings, lock, recents, screenshot, power menu, flashlight, camera, assistant, any app, and more.
+Swipe up, down, left, right, and double-tap can each do any of these: open the drawer, search, notifications, quick settings, flashlight, camera, assistant, any app, and more. The Full edition adds lock, recents, screenshot and power menu.
 
 **Backup**
 Save and restore all settings as a file, and undo the last big change (such as a preset or reset).
@@ -73,8 +92,9 @@ The crash report is shown in NOLX settings under **About & crash reports**.
 
 ```
 cd nolx
-./gradlew assembleRelease        # app/build/outputs/apk/release/app-release.apk
-./gradlew testDebugUnitTest      # logic tests and screenshot smoke tests (Robolectric)
+./gradlew assembleStandardRelease   # app/build/outputs/apk/standard/release/
+./gradlew assembleFullRelease       # app/build/outputs/apk/full/release/
+./gradlew testStandardDebugUnitTest testFullDebugUnitTest
 ```
 
 Needs JDK 21 and Android SDK platform 37.2.

@@ -1,5 +1,6 @@
 package com.nolx.launcher.system
 
+import com.nolx.launcher.data.Edition
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.app.ActivityManager
@@ -111,7 +112,7 @@ object Actions {
         Def("drawer", "Open app drawer"),
         Def("search", "Search apps"),
         Def("notifications", "Notifications"),
-        Def("quick_settings", "Quick settings", needsAccessibility = true),
+        Def("quick_settings", "Quick settings"),
         Def("lock", "Lock screen", needsAccessibility = true),
         Def("recents", "Recent apps", needsAccessibility = true),
         Def("screenshot", "Screenshot", needsAccessibility = true),
@@ -142,6 +143,12 @@ object Actions {
     }
 
     fun needsAccessibility(id: String) = all.firstOrNull { it.id == id }?.needsAccessibility == true
+
+    /** Lock, recents, screenshot and power menu need the accessibility service: full edition only. */
+    fun available(id: String) = Edition.full || !needsAccessibility(id)
+
+    /** Actions this edition can offer in pickers. */
+    val choices: List<Def> get() = all.filter { available(it.id) }
 
     /**
      * Runs a system-level action. UI actions (drawer, search, edit home, launcher settings, apps)
@@ -203,6 +210,14 @@ object Actions {
         val now = System.currentTimeMillis()
         if (now - lastHint < 1500) return
         lastHint = now
+        if (!Edition.full) {
+            Toast.makeText(
+                context,
+                "Lock, recents, screenshot and power menu need NOLX Full. See NOLX settings, Permissions & setup.",
+                Toast.LENGTH_LONG,
+            ).show()
+            return
+        }
         Toast.makeText(
             context,
             "Turn on NOLX in Accessibility settings to use this gesture",

@@ -1,5 +1,6 @@
 package com.nolx.launcher.ui.settings
 
+import com.nolx.launcher.data.Edition
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -114,10 +115,11 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
             Column(Modifier.fillMaxWidth().padding(vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("NOLX", color = t.accent, fontFamily = Fonts.orbitron, fontWeight = FontWeight.Bold, fontSize = 46.sp,
                     letterSpacing = 8.sp, style = TextStyle(shadow = t.glowShadow(blur = 40f)))
-                Text("LAUNCHER  ·  v${BuildConfig.VERSION_NAME}", color = t.textDim, fontFamily = t.bodyFont, fontSize = 12.sp, letterSpacing = 3.sp)
+                Text("LAUNCHER  ·  v${BuildConfig.VERSION_NAME}" + if (Edition.full) "  ·  FULL" else "", color = t.textDim, fontFamily = t.bodyFont, fontSize = 12.sp, letterSpacing = 3.sp)
             }
         }
-        if (!isDefault || !notif || !a11y) {
+        val needExtras = Edition.full && (!notif || !a11y)
+        if (!isDefault || needExtras) {
             section("Finish setting up")
             if (!isDefault) item {
                 NavRow(Icons.Rounded.Home, "Make NOLX your home screen", "Tap, then choose NOLX", tint = warn) {
@@ -126,7 +128,7 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
                     }
                 }
             }
-            if (!notif || !a11y) item {
+            if (needExtras) item {
                 NavRow(Icons.Rounded.Security, "Turn on extra features", listOfNotNull(
                     if (!notif) "music controls & badges" else null, if (!a11y) "lock/recents gestures" else null,
                 ).joinToString(" and "), tint = warn) { nav.push("permissions") }
@@ -372,7 +374,7 @@ fun GesturesScreen(settings: LauncherSettings, apps: List<AppEntry>, nav: Nav) {
     val repo = ctx.nolx.settings
     val (_, _, a11y) = rememberSetupStatus()
     val appLabel: (String) -> String? = { k -> apps.firstOrNull { it.key == k }?.let { settings.renamedApps[it.key] ?: it.label } }
-    val options = Actions.all.filter { it.id != "app" }.map { it.id to (it.label + if (it.needsAccessibility) " *" else "") } + ("app" to "Open an app…")
+    val options = Actions.choices.filter { it.id != "app" }.map { it.id to (it.label + if (it.needsAccessibility) " *" else "") } + ("app" to "Open an app…")
     SettingsScaffold("Gestures", nav.pop) {
         item { InfoText("Gestures work on empty parts of the home screen. Long-press opens the home menu, or a block's menu.") }
         for ((name, label) in gestureNames) {
@@ -384,7 +386,9 @@ fun GesturesScreen(settings: LauncherSettings, apps: List<AppEntry>, nav: Nav) {
                 }
             }
         }
-        if (!a11y) {
+        if (!Edition.full) {
+            item { InfoText("Lock screen, recent apps, screenshot and power menu gestures need NOLX Full. See Permissions & setup.") }
+        } else if (!a11y) {
             item {
                 NavRow(Icons.Rounded.Accessibility, "* Needs NOLX gestures in Accessibility", "Tap to see how to turn it on", tint = warn) { nav.push("permissions") }
             }
@@ -458,9 +462,9 @@ fun IconsScreen(settings: LauncherSettings, apps: List<AppEntry>, nav: Nav) {
                 }
             }
         }
-        section("Size & badges")
+        section(if (Edition.full) "Size & badges" else "Size")
         item { SliderRow("Icon size", settings.iconSize.toFloat(), 36f..76f, label = { "${it.toInt()} dp" }) { v -> repo.update { it.copy(iconSize = v.toInt()) } } }
-        item { SwitchRow("Notification badges", "Count bubbles on apps with notifications (needs notification access)", settings.showBadges) { on -> repo.update { it.copy(showBadges = on) } } }
+        if (Edition.full) item { SwitchRow("Notification badges", "Count bubbles on apps with notifications (needs notification access)", settings.showBadges) { on -> repo.update { it.copy(showBadges = on) } } }
         section("Icon pack")
         item {
             ChoiceRow(
@@ -534,28 +538,43 @@ fun PermissionsScreen(nav: Nav) {
                 }
             }
         }
-        item {
-            StatusCard(
-                Icons.Rounded.MusicNote, "Notification access", notif,
-                "For the Now Playing music controls and notification badges. NOLX never stores or sends your notifications anywhere.",
-                "Open settings",
-            ) { Actions.openNotificationAccess(ctx) }
+        if (Edition.full) {
+            item {
+                StatusCard(
+                    Icons.Rounded.MusicNote, "Notification access", notif,
+                    "For the Now Playing music controls and notification badges. NOLX never stores or sends your notifications anywhere.",
+                    "Open settings",
+                ) { Actions.openNotificationAccess(ctx) }
+            }
+            item {
+                StatusCard(
+                    Icons.Rounded.Accessibility, "NOLX gestures (Accessibility)", a11y,
+                    "For double-tap to lock, recent apps, quick settings, screenshot and power menu. NOLX does not read your screen.",
+                    "Open settings",
+                ) { Actions.start(ctx, Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+            }
+            section("If Android blocks a setting")
+            item {
+                InfoText(
+                    "Because NOLX was installed from an APK (not the Play Store), Android may grey out Accessibility or Notification access with a \"Restricted setting\" message. To fix it:\n\n" +
+                        "1. Tap \"Open NOLX app info\" below\n2. Tap the ⋮ menu (top right)\n3. Tap \"Allow restricted settings\" and confirm\n4. Come back and turn the setting on",
+                )
+            }
+            item { NavRow(Icons.Rounded.Info, "Open NOLX app info", null) { Actions.openAppInfoForSelf(ctx) } }
+        } else {
+            section("NOLX Full")
+            item {
+                InfoText(
+                    "This is the standard edition. It leaves out two features that Google Play Protect blocks in apps installed from a downloaded APK:\n\n" +
+                        "• Music card (play, pause, skip, album art) and notification badges, which need notification access\n" +
+                        "• Double-tap to lock, recent apps, screenshot and power menu gestures, which need an accessibility service\n\n" +
+                        "To get them, install the APK ending in -full from the same GitHub release over this one. Your settings stay. " +
+                        "Play Protect will block it unless you first turn off \"Scan apps with Play Protect\" " +
+                        "(Play Store, tap your profile picture, Play Protect, the gear icon). Install, then turn scanning back on. " +
+                        "Installing from a computer with adb also works.",
+                )
+            }
         }
-        item {
-            StatusCard(
-                Icons.Rounded.Accessibility, "NOLX gestures (Accessibility)", a11y,
-                "For double-tap to lock, recent apps, quick settings, screenshot and power menu. NOLX does not read your screen.",
-                "Open settings",
-            ) { Actions.start(ctx, Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
-        }
-        section("If Android blocks a setting")
-        item {
-            InfoText(
-                "Because NOLX was installed from an APK (not the Play Store), Android may grey out Accessibility or Notification access with a \"Restricted setting\" message. To fix it:\n\n" +
-                    "1. Tap \"Open NOLX app info\" below\n2. Tap the ⋮ menu (top right)\n3. Tap \"Allow restricted settings\" and confirm\n4. Come back and turn the setting on",
-            )
-        }
-        item { NavRow(Icons.Rounded.Info, "Open NOLX app info", null) { Actions.openAppInfoForSelf(ctx) } }
     }
 }
 
@@ -637,7 +656,7 @@ fun AboutScreen(nav: Nav) {
             Card {
                 Column(Modifier.padding(16.dp)) {
                     Text("NOLX Launcher", color = t.text, fontFamily = t.displayFont, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Text("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = t.textDim, fontSize = 13.sp)
+                    Text("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${Edition.name} edition", color = t.textDim, fontSize = 13.sp)
                     Text("Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}", color = t.textDim, fontSize = 13.sp)
                     Spacer(Modifier.height(8.dp))
                     Text("Fonts: Orbitron, Rajdhani, Share Tech Mono, Space Grotesk and Audiowide, under the SIL Open Font License.", color = t.textDim, fontSize = 12.sp)

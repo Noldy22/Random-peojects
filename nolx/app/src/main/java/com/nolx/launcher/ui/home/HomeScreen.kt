@@ -1,5 +1,6 @@
 package com.nolx.launcher.ui.home
 
+import com.nolx.launcher.data.Edition
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -221,7 +222,7 @@ fun HomeScreen(
             ) {
                 if (!isDefault) DefaultBanner()
                 if (showSafeModeNote) SafeModeBanner()
-                val blocks = settings.homeBlocks.filter { it.enabled }
+                val blocks = settings.homeBlocks.filter { it.enabled && (Edition.full || it.type != BlockType.MUSIC) }
                 if (blocks.none { it.type == BlockType.SPACER && it.heightDp == 0 }) {
                     // Nothing flexible: content just stacks from the top.
                 }

@@ -172,7 +172,7 @@ class UiSmokeTest {
             val i = Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r)
             val sc = ActivityScenario.launch<SettingsActivity>(i)
             compose.waitForIdle()
-            if (r in setOf("main", "look", "home", "drawer", "icons")) shot("settings_$r")
+            if (r in setOf("main", "look", "home", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
             sc.close()
         }
         // every block editor
