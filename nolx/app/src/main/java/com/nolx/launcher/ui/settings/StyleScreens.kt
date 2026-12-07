@@ -248,6 +248,8 @@ fun StylesScreen(settings: LauncherSettings, nav: Nav) {
     }
     pending?.let { style ->
         var withWallpaper by remember(style.id) { mutableStateOf(settings.wallpaperAuto) }
+        val extras = remember(style.id) { DesignStyles.overlayNames(style) }
+        var everywhere by remember(style.id) { mutableStateOf(true) }
         AlertDialog(
             onDismissRequest = { pending = null },
             title = { Text("Use ${style.name}?") },
@@ -259,12 +261,20 @@ fun StylesScreen(settings: LauncherSettings, nav: Nav) {
                         Checkbox(withWallpaper, onCheckedChange = { withWallpaper = it })
                         Text("Change wallpaper too", fontSize = 15.sp)
                     }
+                    if (extras.isNotEmpty()) {
+                        Row(Modifier.fillMaxWidth().clickable { everywhere = !everywhere }, verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(everywhere, onCheckedChange = { everywhere = it })
+                            Text("Show the ${extras.joinToString(" and ")} in other apps too", fontSize = 15.sp)
+                        }
+                    }
                 }
             },
             confirmButton = {
                 TextButton({
-                    applyStyle(ctx, settings, style, withWallpaper)
+                    applyStyle(ctx, settings, style, withWallpaper, everywhere && extras.isNotEmpty())
                     pending = null
+                    // Over-other-apps features need one permission first.
+                    if (everywhere && extras.isNotEmpty() && !com.nolx.launcher.system.SystemOverlays.available(ctx)) nav.push("overlays")
                 }) { Text("Apply") }
             },
             dismissButton = { TextButton({ pending = null }) { Text("Cancel") } },
@@ -273,11 +283,11 @@ fun StylesScreen(settings: LauncherSettings, nav: Nav) {
 }
 
 /** Applies a design style: backs up the current setup, swaps the settings and (optionally) the wallpaper. */
-fun applyStyle(ctx: android.content.Context, settings: LauncherSettings, style: DesignStyle, withWallpaper: Boolean) {
+fun applyStyle(ctx: android.content.Context, settings: LauncherSettings, style: DesignStyle, withWallpaper: Boolean, everywhere: Boolean = true) {
     val repo = ctx.nolx.settings
     repo.backupCurrent()
     (settings.homeBlocks + settings.todayBlocks).filter { it.type == BlockType.WIDGET }.forEach { Widgets.delete(ctx, it.widgetId) }
-    repo.update { DesignStyles.apply(it, style) }
+    repo.update { DesignStyles.apply(it, style, everywhere) }
     if (withWallpaper) Wallpapers.apply(ctx, style.wallpaper, Wallpapers.lockWanted(settings))
 }
 

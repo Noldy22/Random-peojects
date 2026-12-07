@@ -142,6 +142,15 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
         item { NavRow(Icons.Rounded.Wallpaper, "Wallpapers", com.nolx.launcher.data.Wallpapers.byId(settings.wallpaperId)?.name ?: "Bundled wallpapers for every theme") { nav.push("wallpapers") } }
         item { NavRow(Icons.Rounded.DashboardCustomize, "Home screen", "${settings.homeBlocks.count { it.enabled }} blocks · presets") { nav.push("home") } }
         item { NavRow(Icons.Rounded.ViewCarousel, "Home pages", if (settings.pages.enabled) "On · Today, app pages, App Library" else "Off · swipe sideways between pages") { nav.push("pages") } }
+        item {
+            val names = buildList {
+                if (settings.overlays.island) add("Island")
+                if (settings.overlays.ring) add("Camera ring")
+                if (settings.overlays.edgePanel) add("Edge panel")
+                if (settings.overlays.edgeLighting) add("Edge lighting")
+            }
+            NavRow(Icons.Rounded.Layers, "Show in other apps", if (names.isEmpty()) "Island, edge panel, camera ring, edge lighting" else names.joinToString(" · ")) { nav.push("overlays") }
+        }
         item { NavRow(Icons.Rounded.Apps, "App drawer", DrawerLayouts.all.firstOrNull { it.first == settings.drawer.layout }?.second) { nav.push("drawer") } }
         item { NavRow(Icons.Rounded.Gesture, "Gestures", "Swipes and double-tap") { nav.push("gestures") } }
         item { NavRow(Icons.Rounded.Category, "Icons", IconStyles.all.firstOrNull { it.first == settings.iconStyle }?.second) { nav.push("icons") } }
@@ -259,6 +268,7 @@ fun LookScreen(settings: LauncherSettings, nav: Nav) {
                 settings.dynamicIsland,
             ) { on -> repo.update { it.copy(dynamicIsland = on) } }
         }
+        item { NavRow(Icons.Rounded.Layers, "Show in other apps", "Keep the island, edge panel, camera ring or edge lighting in every app") { nav.push("overlays") } }
         item { SwitchRow("Allow rotation", null, settings.allowRotation) { on -> repo.update { it.copy(allowRotation = on) } } }
         item { SwitchRow("Vibration feedback", null, settings.haptics) { on -> repo.update { it.copy(haptics = on) } } }
     }
@@ -602,7 +612,7 @@ fun PermissionsScreen(nav: Nav) {
 }
 
 @Composable
-private fun StatusCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, ok: Boolean, body: String, button: String, onClick: () -> Unit) {
+internal fun StatusCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, ok: Boolean, body: String, button: String, onClick: () -> Unit) {
     val t = LocalNolxTheme.current
     Card {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {

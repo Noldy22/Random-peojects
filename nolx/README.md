@@ -14,6 +14,7 @@ There are two editions of the same app. They share one ID and signing key, so ei
 | Swipe gestures (drawer, notifications, quick settings, search, apps, flashlight…) | Yes | Yes |
 | Music card and notification dots | No | Yes |
 | Double-tap to lock, recent apps, screenshot, power menu | No | Yes |
+| Island, edge panel, camera ring, edge lighting over other apps | Yes | Yes, and the small island can be tapped |
 
 Why: Google Play Protect blocks any downloaded app that includes an **accessibility service** or a **notification listener** ("App blocked to protect your device"). Full needs both. Standard leaves them out.
 
@@ -80,8 +81,24 @@ Complete looks that switch the theme, home layout, icons, app drawer and wallpap
 - Pressing Home takes you back to the main page.
 
 **Dynamic Island** (NOLX settings, then **Look**)
-- A black pill around the front camera, like the iPhone's. It grows to show music with album art and sound bars (Full), "Charging" with the battery level when you plug in, and the torch. Tap it to expand: music gets play, pause and skip.
-- It shows on the home screen and in the app drawer. Showing it over other apps would need the accessibility permission, which Play Protect blocks for sideloaded apps.
+- A black pill around the front camera, like the iPhone's. It grows for music (album art and sound bars in Full, a "playing" pill in Standard), "Charging" when you plug in, low battery, silent/vibrate/ring changes, headphones connecting, and the torch. Tap it to expand: music gets play, pause and skip. A new song opens it for a few seconds.
+
+**Show in other apps** (NOLX settings, then **Show in other apps**)
+
+Your theme keeps going after you open an app. Each style switches on its own features, in its theme's colours. You can turn each one on or off:
+
+| Feature | What it does | Styles that use it |
+|---|---|---|
+| Dynamic Island | The island above, in every app | iPhone |
+| Edge panel | A slim handle on the side of the screen. Tap it or swipe in for up to 10 favourite apps. Pick the side, height and apps | Galaxy, Metro |
+| Camera ring | A battery ring around the front camera: glowing for neon themes, dots for Dot Matrix, tick marks for Tactical. Spins while charging, red when low | Neon HUD, Dot Matrix, Tactical, Retro Wave, Carbon |
+| Edge lighting | The screen edges glow when you plug in, and for new notifications (Full) | Neon HUD, Galaxy, Retro Wave, Carbon |
+
+They need one permission, **Display over other apps**, in both editions. Play Protect doesn't block it. NOLX asks when you pick a style that uses these features. If the switch is greyed out ("Restricted setting"): open NOLX's app info, tap ⋮ (top right), then **Allow restricted settings**, and try again.
+
+They hide in landscape and (optional) in full-screen apps such as videos and games.
+
+On Android, apps can't draw over the status bar, so in Standard the small island can't be tapped: tapping there pulls down notifications. It opens by itself when something happens, and the open island can be tapped. In Full, with **NOLX gestures** (accessibility) on, everything is drawn above the status bar and can be tapped.
 
 
 **Look**

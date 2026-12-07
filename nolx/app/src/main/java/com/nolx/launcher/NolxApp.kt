@@ -35,6 +35,7 @@ class NolxApp : Application() {
         apps = AppRepository(this)
         icons = IconRepository(this)
         apps.onPackageChanged = { pkg -> icons.invalidate(pkg) }
+        try { com.nolx.launcher.system.SystemOverlays.start(this) } catch (_: Exception) { }
     }
 
     private fun crashPrefs() = getSharedPreferences("nolx_crash", Context.MODE_PRIVATE)

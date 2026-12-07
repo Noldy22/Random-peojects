@@ -6,12 +6,13 @@ import android.view.accessibility.AccessibilityEvent
 /**
  * Only used to perform system actions the user asks for with gestures:
  * lock screen, recent apps, notifications, quick settings, screenshot and power menu.
- * It reads nothing on screen.
+ * It reads nothing on screen. It can also draw the theme's island and panels above the status bar.
  */
 class NolxAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        SystemOverlays.sync(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
@@ -19,6 +20,7 @@ class NolxAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         if (instance === this) instance = null
+        SystemOverlays.sync(applicationContext)
         super.onDestroy()
     }
 

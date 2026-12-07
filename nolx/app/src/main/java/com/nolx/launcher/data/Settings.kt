@@ -48,6 +48,8 @@ data class LauncherSettings(
     val pages: PagesConfig = PagesConfig(),
     /** Blocks on the Today page, left of the main page. */
     val todayBlocks: List<HomeBlock> = Presets.today(),
+    /** Features that also show over other apps (island, camera ring, edge panel, edge lighting). */
+    val overlays: OverlayConfig = OverlayConfig(),
     // ---- Drawer ----
     val drawer: DrawerConfig = DrawerConfig(),
     // ---- Gestures ----
@@ -87,6 +89,30 @@ data class HomeBlock(
     /** With home pages on: stays at the bottom on every page (dock, search pill). */
     val pinned: Boolean = false,
 )
+
+/** Theme features that stay on screen over every app. Need "Display over other apps" (or NOLX Gestures in Full). */
+@Serializable
+data class OverlayConfig(
+    /** Dynamic Island in every app. */
+    val island: Boolean = false,
+    /** Glowing battery ring around the front camera. */
+    val ring: Boolean = false,
+    /** Samsung-style edge panel: a handle on the side of the screen that slides out your apps. */
+    val edgePanel: Boolean = false,
+    /** Glow around the screen edges when you plug in or get a notification. */
+    val edgeLighting: Boolean = false,
+    val lightOnCharge: Boolean = true,
+    val lightOnNotification: Boolean = true,
+    /** Hide the island and ring while an app is full screen (videos, games). */
+    val hideInFullscreen: Boolean = true,
+    val panelRight: Boolean = true,
+    /** Handle position, 0 = top of the screen, 1 = bottom. */
+    val panelY: Float = 0.3f,
+    /** Apps in the edge panel; empty = most used. */
+    val panelApps: List<String> = emptyList(),
+) {
+    val any get() = island || ring || edgePanel || edgeLighting
+}
 
 /** Sideways home pages. The main page holds your blocks; pages of apps, Today and App Library sit around it. */
 @Serializable

@@ -106,4 +106,21 @@ class LogicTest {
         assertEquals(3, bad.pages.rows)
         assertEquals(8, bad.pages.appPages)
     }
+
+    @Test
+    fun stylesBringTheirOverlays() {
+        val base = LauncherSettings()
+        assertTrue(!base.overlays.any)
+        val island = com.nolx.launcher.data.DesignStyles.byId("island")!!
+        val s1 = com.nolx.launcher.data.DesignStyles.apply(base, island)
+        assertTrue(s1.overlays.island)
+        val s2 = com.nolx.launcher.data.DesignStyles.apply(s1.copy(overlays = s1.overlays.copy(panelRight = false)), com.nolx.launcher.data.DesignStyles.byId("oneui")!!)
+        assertTrue(s2.overlays.edgePanel && !s2.overlays.island)
+        assertTrue(!s2.overlays.panelRight) // personal choices stay
+        val s3 = com.nolx.launcher.data.DesignStyles.apply(s2, island, everywhere = false)
+        assertTrue(!s3.overlays.any)
+        // Old backups have no overlays; silly values get clamped.
+        assertTrue(!SettingsRepository.decode("""{"themeId":"neon"}""")!!.overlays.any)
+        assertEquals(0.85f, SettingsRepository.decode("""{"overlays":{"panelY":7}}""")!!.overlays.panelY)
+    }
 }

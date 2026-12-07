@@ -114,6 +114,7 @@ fun LauncherSettings.sanitized(): LauncherSettings = copy(
         rows = drawer.rows.coerceIn(3, 9),
         backgroundAlpha = drawer.backgroundAlpha.coerceIn(0f, 1f),
     ),
+    overlays = overlays.copy(panelY = overlays.panelY.coerceIn(0.05f, 0.85f)),
     pages = pages.copy(
         appPages = pages.appPages.coerceIn(0, 8),
         columns = pages.columns.coerceIn(3, 6),

@@ -176,6 +176,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         isDefault = AppLauncher.isDefaultLauncher(this)
+        com.nolx.launcher.system.SystemOverlays.sync(this)
     }
 
     override fun onStop() {

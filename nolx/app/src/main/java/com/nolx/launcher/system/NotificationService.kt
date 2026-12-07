@@ -33,6 +33,9 @@ object NotificationState {
     val badges = MutableStateFlow<Map<String, Int>>(emptyMap())
     val connected = MutableStateFlow(false)
 
+    /** A new notification arrived (for edge lighting). */
+    val posted = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 4)
+
     @Volatile
     var controller: MediaController? = null
 
@@ -106,7 +109,18 @@ class NotificationService : NotificationListenerService() {
         super.onListenerDisconnected()
     }
 
-    override fun onNotificationPosted(sbn: StatusBarNotification?) = refreshBadges()
+    override fun onNotificationPosted(sbn: StatusBarNotification?) {
+        refreshBadges()
+        try {
+            val n = sbn ?: return
+            val fresh = !n.isOngoing && n.packageName != packageName &&
+                n.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY == 0 &&
+                n.notification.flags and android.app.Notification.FLAG_ONLY_ALERT_ONCE == 0 &&
+                System.currentTimeMillis() - n.postTime < 5000
+            if (fresh) NotificationState.posted.tryEmit(n.packageName)
+        } catch (_: Exception) {
+        }
+    }
     override fun onNotificationRemoved(sbn: StatusBarNotification?) = refreshBadges()
 
     private fun refreshBadges() {

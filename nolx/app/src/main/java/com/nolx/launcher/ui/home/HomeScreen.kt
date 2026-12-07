@@ -261,7 +261,7 @@ fun HomeScreen(
             }
         }
 
-        if (settings.dynamicIsland) DynamicIsland(settings, apps)
+        if (settings.dynamicIsland && !com.nolx.launcher.system.SystemOverlays.islandActive) DynamicIsland(settings, apps)
 
         AppMenuOverlay(state, settings, apps)
         HomeMenuOverlay(state)

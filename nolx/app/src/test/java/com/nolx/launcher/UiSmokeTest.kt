@@ -10,6 +10,24 @@ import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.os.Process
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -251,12 +269,12 @@ class UiSmokeTest {
     fun settingsScreensRender() {
         installFakeApps()
         configure(LauncherSettings(themeId = "neon"))
-        val routes = listOf("main", "styles", "wallpapers", "look", "home", "pages", "today", "add_block", "add_block:today", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
+        val routes = listOf("main", "styles", "wallpapers", "look", "home", "pages", "today", "overlays", "add_block", "add_block:today", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
         for (r in routes) {
             val i = Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r)
             val sc = ActivityScenario.launch<SettingsActivity>(i)
             compose.waitForIdle()
-            if (r in setOf("main", "styles", "wallpapers", "look", "home", "pages", "today", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
+            if (r in setOf("main", "styles", "wallpapers", "look", "home", "pages", "today", "overlays", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
             sc.close()
         }
         // every block editor
@@ -267,7 +285,7 @@ class UiSmokeTest {
             compose.waitForIdle()
             sc.close()
         }
-        for (r in listOf("pick_apps:" + blocks.first { it.type == com.nolx.launcher.data.BlockType.DOCK }.id, "widget:new", "pick_gesture_app:swipeLeft")) {
+        for (r in listOf("pick_apps:" + blocks.first { it.type == com.nolx.launcher.data.BlockType.DOCK }.id, "widget:new", "pick_gesture_app:swipeLeft", "pick_apps:edge_panel")) {
             val sc = ActivityScenario.launch<SettingsActivity>(Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r))
             compose.waitForIdle()
             sc.close()
@@ -285,6 +303,79 @@ class UiSmokeTest {
             shot("icons_$style")
             sc.close()
         }
+    }
+
+    /** The over-other-apps pieces, drawn side by side in several themes (they can't be screenshotted as real windows). */
+    @Test
+    fun overlayPiecesRender() {
+        installFakeApps()
+        configure(LauncherSettings(themeId = "neon"))
+        val sc = ActivityScenario.launch(androidx.activity.ComponentActivity::class.java)
+        val themes = listOf("neon", "dot", "tactical", "island", "oneui", "synth")
+        sc.onActivity { act ->
+            act.setContent {
+                com.nolx.launcher.ui.overlay.OverlayTheme {
+                    val all = app.apps.apps.collectAsState().value
+                    Column(Modifier.fillMaxSize().background(Color(0xFF101318)).padding(12.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            for ((i, id) in themes.withIndex()) {
+                                val t = com.nolx.launcher.ui.theme.Themes.byId(id, act)
+                                val b = com.nolx.launcher.ui.home.Battery(if (i == 5) 12 else 30 + i * 12, i == 3)
+                                Box(Modifier.size(56.dp).background(Color.Black, CircleShape), contentAlignment = Alignment.Center) {
+                                    Box(Modifier.size(14.dp).background(Color(0xFF222222), CircleShape))
+                                    com.nolx.launcher.ui.overlay.CameraRing(t, b, 38, Modifier.fillMaxSize())
+                                }
+                            }
+                        }
+                        Box(Modifier.fillMaxWidth().height(110.dp).padding(top = 10.dp)) {
+                            val ctrl = remember { com.nolx.launcher.ui.home.IslandController() }
+                            com.nolx.launcher.ui.home.IslandPill(387.dp, 500f, 40f, ctrl)
+                        }
+                        Box(Modifier.fillMaxWidth().weight(1f)) {
+                            com.nolx.launcher.ui.overlay.EdgeLight(com.nolx.launcher.ui.theme.Themes.neon, 0.4f, 60f, Modifier.fillMaxSize())
+                            com.nolx.launcher.ui.overlay.EdgePanel(
+                                right = true,
+                                apps = com.nolx.launcher.ui.overlay.panelApps(com.nolx.launcher.data.OverlayConfig(), all, app.settings.usage.value, emptySet()),
+                                onApp = {}, onEdit = {}, onClose = {},
+                            )
+                            Box(Modifier.align(Alignment.CenterStart).size(22.dp, 120.dp)) {
+                                com.nolx.launcher.ui.overlay.EdgeHandle(right = false) {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        Thread.sleep(400)
+        compose.mainClock.advanceTimeBy(600)
+        shot("overlays_pieces")
+        sc.close()
+    }
+
+    /** With the permission granted, turning features on adds real windows, and the home screen steps aside for the island. */
+    @Test
+    fun overlayWindowsComeAndGo() {
+        installFakeApps()
+        org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(true)
+        configure(LauncherSettings(themeId = "island", dynamicIsland = true))
+        val o = com.nolx.launcher.system.SystemOverlays
+        app.settings.update { it.copy(overlays = it.overlays.copy(island = true, ring = true, edgePanel = true, edgeLighting = true)) }
+        o.sync(app)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        org.junit.Assert.assertTrue(o.islandActive)
+        val sc = launchHome()
+        o.openPanel(app)
+        o.flash(app)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+        o.closePanel()
+        app.settings.update { it.copy(overlays = it.overlays.copy(island = false, ring = false, edgePanel = false, edgeLighting = false)) }
+        o.sync(app)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        org.junit.Assert.assertFalse(o.islandActive)
+        compose.waitForIdle()
+        sc.close()
     }
 }
 

@@ -4,8 +4,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.os.BatteryManager
 import android.os.Build
+import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -28,6 +32,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,20 +41,27 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.FlashlightOn
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -61,6 +73,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -76,17 +89,39 @@ import com.nolx.launcher.data.LauncherSettings
 import com.nolx.launcher.system.Flashlight
 import com.nolx.launcher.system.MediaInfo
 import com.nolx.launcher.system.NotificationState
-import com.nolx.launcher.ui.LocalLauncher
 import com.nolx.launcher.ui.theme.LocalNolxTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlin.math.roundToInt
 
-private enum class IslandMode { IDLE, MUSIC, TORCH, CHARGING }
+private enum class IslandMode { IDLE, MUSIC, PLAYING, TORCH, BANNER }
 
-private data class Battery(val pct: Int, val plugged: Boolean)
+private enum class BannerKind { CHARGING, LOW_BATTERY, HEADPHONES, SILENT, VIBRATE, RING }
+
+private data class Banner(val kind: BannerKind, val text: String, val value: String = "", val id: Long = System.nanoTime()) {
+    /** Wide banners grow down like the iPhone's charging animation; ringer changes stay a slim pill. */
+    val wide get() = kind == BannerKind.CHARGING || kind == BannerKind.LOW_BATTERY || kind == BannerKind.HEADPHONES
+}
+
+data class Battery(val pct: Int, val plugged: Boolean)
+
+/** Shared between the island and whoever hosts it (home screen or the over-other-apps window). */
+@Stable
+class IslandController {
+    var expanded by mutableStateOf(false)
+
+    /** Bottom edge of the island as it will be once its animation ends, in pixels from the top. */
+    var bottomPx by mutableIntStateOf(0)
+
+    /** Width of the island once its animation ends, in pixels. */
+    var widthPx by mutableIntStateOf(0)
+
+    /** True while there's something to tap (music, torch, a banner). */
+    var active by mutableStateOf(false)
+}
 
 @Composable
-private fun rememberBattery(): Battery {
+fun rememberBattery(): Battery {
     val ctx = LocalContext.current
     var b by remember { mutableStateOf(Battery(0, false)) }
     DisposableEffect(ctx) {
@@ -100,21 +135,66 @@ private fun rememberBattery(): Battery {
         val r = object : BroadcastReceiver() {
             override fun onReceive(c: Context?, i: Intent?) = read(i)
         }
-        val sticky = try {
-            if (Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(r, IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED)
-            else ctx.registerReceiver(r, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-        } catch (_: Exception) {
-            null
-        }
+        val sticky = registerSystemReceiver(ctx, r, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         read(sticky)
         onDispose { try { ctx.unregisterReceiver(r) } catch (_: Exception) { } }
     }
     return b
 }
 
+fun registerSystemReceiver(ctx: Context, r: BroadcastReceiver, f: IntentFilter): Intent? = try {
+    if (Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(r, f, Context.RECEIVER_NOT_EXPORTED) else ctx.registerReceiver(r, f)
+} catch (_: Exception) {
+    null
+}
+
+/** Ringer changes (silent / vibrate / ring), skipping the value at start. */
+@Composable
+private fun RingerEvents(onChange: (Int) -> Unit) {
+    val ctx = LocalContext.current
+    DisposableEffect(ctx) {
+        var first = true
+        val r = object : BroadcastReceiver() {
+            override fun onReceive(c: Context?, i: Intent?) {
+                val mode = i?.getIntExtra(AudioManager.EXTRA_RINGER_MODE, -1) ?: -1
+                if (first || isInitialStickyBroadcast) { first = false; return }
+                if (mode >= 0) onChange(mode)
+            }
+        }
+        registerSystemReceiver(ctx, r, IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION))
+        first = false
+        onDispose { try { ctx.unregisterReceiver(r) } catch (_: Exception) { } }
+    }
+}
+
+/** Headphones or earbuds connecting (no permission needed). */
+@Composable
+private fun HeadphoneEvents(onConnect: (String) -> Unit) {
+    val ctx = LocalContext.current
+    DisposableEffect(ctx) {
+        val am = ctx.getSystemService(AudioManager::class.java)
+        val kinds = buildSet {
+            add(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP); add(AudioDeviceInfo.TYPE_WIRED_HEADSET); add(AudioDeviceInfo.TYPE_WIRED_HEADPHONES)
+            add(AudioDeviceInfo.TYPE_USB_HEADSET)
+            if (Build.VERSION.SDK_INT >= 31) add(AudioDeviceInfo.TYPE_BLE_HEADSET)
+        }
+        var ready = false
+        val cb = object : AudioDeviceCallback() {
+            override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>?) {
+                // The first call lists what was already connected; only react to new ones.
+                if (!ready) { ready = true; return }
+                val d = added?.firstOrNull { it.isSink && it.type in kinds } ?: return
+                onConnect(d.productName?.toString()?.takeIf { it.isNotBlank() } ?: "Headphones")
+            }
+        }
+        try { am?.registerAudioDeviceCallback(cb, android.os.Handler(android.os.Looper.getMainLooper())) } catch (_: Exception) { }
+        onDispose { try { am?.unregisterAudioDeviceCallback(cb) } catch (_: Exception) { } }
+    }
+}
+
 /** Where the front camera is, in window pixels (centre x, centre y), or null if the screen has no cutout. */
 @Composable
-private fun cutoutCenter(widthPx: Int): Pair<Float, Float>? {
+fun cutoutCenter(widthPx: Int): Pair<Float, Float>? {
     val view = LocalView.current
     // Reading the inset makes this run again once the window's insets are known.
     val cutTop = androidx.compose.foundation.layout.WindowInsets.displayCutout.getTop(LocalDensity.current)
@@ -130,54 +210,104 @@ private fun cutoutCenter(widthPx: Int): Pair<Float, Float>? {
 }
 
 /**
- * The Dynamic Island: a black pill around the front camera that grows to show what's going on
- * (music, charging, the torch). Tap it to expand; tap outside to close.
+ * The Dynamic Island on the home screen: a black pill around the front camera that grows to show what's going on.
+ * When the island is shown over every app (see SystemOverlays) this one steps aside.
  */
 @Composable
 fun DynamicIsland(settings: LauncherSettings, apps: List<AppEntry>) {
-    BoxWithConstraints(Modifier.fillMaxSize()) { IslandContent(maxWidth, constraints.maxWidth) }
+    val ctrl = remember { IslandController() }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val center = cutoutCenter(constraints.maxWidth)
+        if (ctrl.expanded) {
+            Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { ctrl.expanded = false })
+        }
+        IslandPill(maxWidth, center?.first ?: (constraints.maxWidth / 2f), center?.second, ctrl)
+    }
 }
 
+/**
+ * The pill itself, drawn with its top-left wherever the host puts this composable.
+ * [cx]/[cy]: camera centre in this composable's pixels ([cy] null = no camera found).
+ */
 @Composable
-private fun IslandContent(screenW: Dp, widthPx: Int) {
+fun IslandPill(screenW: Dp, cx: Float, cy: Float?, ctrl: IslandController) {
     val t = LocalNolxTheme.current
     val ctx = LocalContext.current
-    val state = LocalLauncher.current
+    val view = LocalView.current
     val density = LocalDensity.current
     val media by NotificationState.media.collectAsState()
     val torch by Flashlight.on.collectAsState()
     val battery = rememberBattery()
 
-    // Plugging in shows "Charging" big for a moment, like on iPhone.
-    var chargeFlash by remember { mutableIntStateOf(0) }
+    // ---- short banners: charging, low battery, headphones, ringer ----
+    var banner by remember { mutableStateOf<Banner?>(null) }
     var wasPlugged by remember { mutableStateOf<Boolean?>(null) }
-    LaunchedEffect(battery.plugged) {
-        if (wasPlugged == false && battery.plugged) chargeFlash++
+    var lowShown by remember { mutableStateOf(false) }
+    LaunchedEffect(battery) {
+        if (wasPlugged == false && battery.plugged) banner = Banner(BannerKind.CHARGING, "Charging", "${battery.pct}%")
         wasPlugged = battery.plugged
+        if (!battery.plugged && battery.pct in 1..20 && !lowShown) {
+            lowShown = true
+            banner = Banner(BannerKind.LOW_BATTERY, "Low Battery", "${battery.pct}%")
+        }
+        if (battery.pct > 25 || battery.plugged) lowShown = false
     }
-    var showCharge by remember { mutableStateOf(false) }
-    LaunchedEffect(chargeFlash) {
-        if (chargeFlash > 0) {
-            showCharge = true
-            delay(3200)
-            showCharge = false
+    RingerEvents { mode ->
+        banner = when (mode) {
+            AudioManager.RINGER_MODE_SILENT -> Banner(BannerKind.SILENT, "Silent")
+            AudioManager.RINGER_MODE_VIBRATE -> Banner(BannerKind.VIBRATE, "Vibrate")
+            else -> Banner(BannerKind.RING, "Ring")
         }
     }
+    HeadphoneEvents { name -> banner = Banner(BannerKind.HEADPHONES, name, "Connected") }
+    LaunchedEffect(banner?.id) {
+        val b = banner ?: return@LaunchedEffect
+        delay(if (b.wide) 3200 else 2000)
+        if (banner?.id == b.id) banner = null
+    }
 
+    // ---- music: full details in Full (notification access); in Standard just "something is playing" ----
     val m = media
+    var playing by remember { mutableStateOf(false) }
+    LaunchedEffect(m == null) {
+        if (m != null) return@LaunchedEffect
+        val am = ctx.getSystemService(AudioManager::class.java)
+        while (isActive) {
+            playing = try { am?.isMusicActive == true } catch (_: Exception) { false }
+            delay(2000)
+        }
+    }
+    // A new song pops the island open for a few seconds, like on iPhone.
+    var autoOpen by remember { mutableIntStateOf(0) }
+    var lastTitle by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(m?.title, m?.isPlaying) {
+        val title = m?.title
+        if (m != null && m.isPlaying && title != null && lastTitle != null && title != lastTitle) autoOpen++
+        if (title != null) lastTitle = title
+    }
+    LaunchedEffect(autoOpen) {
+        if (autoOpen == 0) return@LaunchedEffect
+        ctrl.expanded = true
+        delay(4500)
+        ctrl.expanded = false
+    }
+
     val mode = when {
-        showCharge -> IslandMode.CHARGING
+        banner != null -> IslandMode.BANNER
         m != null && m.isPlaying -> IslandMode.MUSIC
         torch -> IslandMode.TORCH
+        m == null && playing -> IslandMode.PLAYING
         else -> IslandMode.IDLE
     }
-    var expanded by remember { mutableStateOf(false) }
-    if (mode == IslandMode.IDLE && expanded) expanded = false
+    if ((mode == IslandMode.IDLE || mode == IslandMode.PLAYING || mode == IslandMode.BANNER) && ctrl.expanded) ctrl.expanded = false
+    val expanded = ctrl.expanded
 
     // Sizes follow Apple's proportions (126×37 on a 393-wide screen), scaled to this screen.
     val k = (screenW / 393.dp).coerceIn(0.85f, 1.25f)
+    val b = banner
     val (w, h, corner) = when {
-        mode == IslandMode.CHARGING -> Triple(screenW - 24.dp, 74.dp * k, 37.dp * k)
+        mode == IslandMode.BANNER && b != null && b.wide -> Triple(screenW - 24.dp, 74.dp * k, 37.dp * k)
+        mode == IslandMode.BANNER -> Triple(176.dp * k, 35.dp * k, 17.5.dp * k)
         expanded && mode == IslandMode.MUSIC -> Triple(screenW - 20.dp, 168.dp * k, 44.dp * k)
         expanded -> Triple(screenW - 24.dp, 74.dp * k, 37.dp * k)
         mode == IslandMode.IDLE -> Triple(120.dp * k, 35.dp * k, 17.5.dp * k)
@@ -188,16 +318,18 @@ private fun IslandContent(screenW: Dp, widthPx: Int) {
     val ah by animateDpAsState(h, spec, label = "ih")
     val ac by animateDpAsState(corner, spec, label = "ic")
 
-    val center = cutoutCenter(widthPx)
-    val cx = center?.first ?: (widthPx / 2f)
     val idleH = with(density) { (35.dp * k).toPx() }
-    val cy = maxOf(center?.second ?: 0f, idleH / 2 + with(density) { 6.dp.toPx() })
+    val centerY = maxOf(cy ?: 0f, idleH / 2 + with(density) { 6.dp.toPx() })
     // Grows down and sideways from the camera, keeping its top edge where it was.
-    val topPx = cy - idleH / 2
-
-    if (expanded) {
-        Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { expanded = false })
+    val topPx = centerY - idleH / 2
+    val bottom = (topPx + with(density) { h.toPx() }).roundToInt()
+    val widthTarget = with(density) { w.toPx() }.roundToInt()
+    SideEffect {
+        ctrl.bottomPx = bottom
+        ctrl.widthPx = widthTarget
+        ctrl.active = mode != IslandMode.IDLE
     }
+
     Box(
         Modifier
             .offset { IntOffset((cx - aw.toPx() / 2).roundToInt(), topPx.roundToInt()) }
@@ -205,35 +337,44 @@ private fun IslandContent(screenW: Dp, widthPx: Int) {
             .clip(RoundedCornerShape(ac))
             .background(Color.Black)
             .clickable(remember { MutableInteractionSource() }, null) {
-                when {
-                    mode == IslandMode.TORCH && !expanded -> Flashlight.toggle(ctx)
-                    mode != IslandMode.IDLE -> { state.haptic(); expanded = !expanded }
+                when (mode) {
+                    IslandMode.TORCH -> if (!expanded) Flashlight.toggle(ctx)
+                    IslandMode.MUSIC -> { view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); ctrl.expanded = !expanded }
+                    IslandMode.BANNER -> banner = null
+                    else -> Unit
                 }
             },
     ) {
         AnimatedContent(
-            targetState = Triple(mode, expanded, m?.title),
+            targetState = Triple(mode, expanded, (b?.id ?: 0L) to m?.title),
             transitionSpec = { fadeIn(tween(220, 90)) togetherWith fadeOut(tween(90)) },
             label = "island",
         ) { (md, ex, _) ->
             val cam = 30.dp * k // keep the middle clear: that's where the camera is
             when {
-                md == IslandMode.CHARGING -> Row(
-                    Modifier.fillMaxSize().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text("Charging", color = Color.White, fontFamily = t.bodyFont, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.weight(1f))
-                    Text("${battery.pct}%", color = Color(0xFF34C759), fontFamily = t.bodyFont, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.width(8.dp))
-                    BatteryGlyph(battery.pct, Color(0xFF34C759))
-                }
+                md == IslandMode.BANNER && b != null && b.wide -> WideBanner(b, battery, t.bodyFont)
+                md == IslandMode.BANNER && b != null -> SlimRow(
+                    when (b.kind) {
+                        BannerKind.SILENT -> Icons.Rounded.NotificationsOff
+                        BannerKind.VIBRATE -> Icons.Rounded.Vibration
+                        else -> Icons.Rounded.NotificationsActive
+                    },
+                    if (b.kind == BannerKind.SILENT) Color(0xFFFF453A) else Color.White, b.text, Color.White, t.bodyFont,
+                )
                 md == IslandMode.MUSIC && ex && m != null -> MusicExpanded(m, t.bodyFont)
                 md == IslandMode.MUSIC && m != null -> Row(
                     Modifier.fillMaxSize().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Art(m, 23.dp * k, 7.dp)
                     Spacer(Modifier.weight(1f).padding(horizontal = cam / 2))
-                    Bars(Color(0xFFFF9F0A).takeIf { m.art == null } ?: artTint(m), Modifier.padding(end = 6.dp))
+                    Bars(if (m.art == null) Color(0xFFFF9F0A) else artTint(m), Modifier.padding(end = 6.dp))
+                }
+                md == IslandMode.PLAYING -> Row(
+                    Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Rounded.MusicNote, null, tint = t.accent, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.weight(1f))
+                    Bars(t.accent, Modifier.padding(end = 2.dp))
                 }
                 md == IslandMode.TORCH && ex -> Row(
                     Modifier.fillMaxSize().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically,
@@ -244,22 +385,59 @@ private fun IslandContent(screenW: Dp, widthPx: Int) {
                     Spacer(Modifier.weight(1f))
                     Text(
                         "Turn off", color = Color(0xFFFFD60A), fontFamily = t.bodyFont, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.clip(RoundedCornerShape(50)).clickable { Flashlight.toggle(ctx); expanded = false }
+                        modifier = Modifier.clip(RoundedCornerShape(50)).clickable { Flashlight.toggle(ctx); ctrl.expanded = false }
                             .background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 14.dp, vertical = 7.dp),
                     )
                 }
-                md == IslandMode.TORCH -> Row(
-                    Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.Rounded.FlashlightOn, null, tint = Color(0xFFFFD60A), modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.weight(1f))
-                    Text("On", color = Color(0xFFFFD60A), fontFamily = t.bodyFont, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                }
+                md == IslandMode.TORCH -> SlimRow(Icons.Rounded.FlashlightOn, Color(0xFFFFD60A), "On", Color(0xFFFFD60A), t.bodyFont)
                 else -> Box(Modifier.fillMaxSize())
             }
         }
     }
 }
+
+@Composable
+private fun SlimRow(icon: ImageVector, iconTint: Color, text: String, textColor: Color, font: androidx.compose.ui.text.font.FontFamily) {
+    Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, tint = iconTint, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.weight(1f))
+        Text(text, color = textColor, fontFamily = font, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun WideBanner(b: Banner, battery: Battery, font: androidx.compose.ui.text.font.FontFamily) {
+    val green = Color(0xFF34C759)
+    val red = Color(0xFFFF453A)
+    Row(Modifier.fillMaxSize().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+        when (b.kind) {
+            BannerKind.HEADPHONES -> {
+                Icon(Icons.Rounded.Headphones, null, tint = Color.White, modifier = Modifier.size(26.dp))
+                Spacer(Modifier.width(12.dp))
+                Text(b.text, color = Color.White, fontFamily = font, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(b.value, color = Color(0xFF0A84FF), fontFamily = font, fontSize = 15.sp)
+            }
+            BannerKind.LOW_BATTERY -> {
+                Icon(Icons.Rounded.BatteryAlert, null, tint = red, modifier = Modifier.size(24.dp))
+                Spacer(Modifier.width(10.dp))
+                Text(b.text, color = Color.White, fontFamily = font, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.weight(1f))
+                Text("${battery.pct}%", color = red, fontFamily = font, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.width(8.dp))
+                BatteryGlyph(battery.pct, red)
+            }
+            else -> {
+                Text(b.text, color = Color.White, fontFamily = font, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.weight(1f))
+                Text("${battery.pct}%", color = green, fontFamily = font, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.width(8.dp))
+                BatteryGlyph(battery.pct, green)
+            }
+        }
+    }
+}
+
 
 @Composable
 private fun MusicExpanded(m: MediaInfo, font: androidx.compose.ui.text.font.FontFamily) {

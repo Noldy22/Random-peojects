@@ -310,9 +310,13 @@ fun TextFieldRow(label: String, value: String, singleLine: Boolean, onDone: (Str
 fun PickAppsScreen(settings: LauncherSettings, apps: List<AppEntry>, blockId: String, nav: Nav) {
     val ctx = LocalContext.current
     val t = LocalNolxTheme.current
-    val b = BlockOps.find(settings, blockId) ?: run { nav.pop(); return }
+    val panel = blockId == "edge_panel"
+    val b = if (panel) HomeBlock(id = "edge_panel", type = BlockType.FAVORITES, apps = settings.overlays.panelApps)
+    else BlockOps.find(settings, blockId) ?: run { nav.pop(); return }
     val initial = remember(blockId) {
-        b.apps.ifEmpty { defaultApps(apps, if (b.type == BlockType.DOCK) b.columns else b.columns * 2).map { it.key } }
+        if (panel) {
+            com.nolx.launcher.ui.overlay.panelApps(settings.overlays, apps, ctx.nolx.settings.usage.value, settings.hiddenApps).map { it.key }
+        } else b.apps.ifEmpty { defaultApps(apps, if (b.type == BlockType.DOCK) b.columns else b.columns * 2).map { it.key } }
     }
     val chosen = remember(blockId) { mutableStateListOf<String>().apply { addAll(initial) } }
     var query by remember { mutableStateOf("") }
@@ -325,13 +329,16 @@ fun PickAppsScreen(settings: LauncherSettings, apps: List<AppEntry>, blockId: St
         "Choose apps", nav.pop,
         actions = {
             TextButton({
-                ctx.nolx.settings.update { s -> BlockOps.replace(s, b.copy(apps = chosen.toList())) }
+                ctx.nolx.settings.update { s ->
+                    if (panel) s.copy(overlays = s.overlays.copy(panelApps = chosen.toList()))
+                    else BlockOps.replace(s, b.copy(apps = chosen.toList()))
+                }
                 nav.pop()
             }) { Text("Save", fontWeight = FontWeight.Bold) }
         },
     ) {
         item {
-            InfoText(if (b.type == BlockType.DOCK) "The dock shows the first ${b.columns} apps you pick, in the order you pick them." else "Apps appear in the order you pick them.")
+            InfoText(if (panel) "The edge panel shows up to 10 apps, in the order you pick them." else if (b.type == BlockType.DOCK) "The dock shows the first ${b.columns} apps you pick, in the order you pick them." else "Apps appear in the order you pick them.")
         }
         item {
             OutlinedTextField(query, { query = it }, label = { Text("Search") }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp))

@@ -46,6 +46,7 @@ import com.nolx.launcher.ui.settings.DrawerScreen
 import com.nolx.launcher.ui.settings.GesturesScreen
 import com.nolx.launcher.ui.settings.HomeEditorScreen
 import com.nolx.launcher.ui.settings.PagesScreen
+import com.nolx.launcher.ui.settings.OverlaysScreen
 import com.nolx.launcher.ui.settings.IconsScreen
 import com.nolx.launcher.ui.settings.LookScreen
 import com.nolx.launcher.ui.settings.MainScreen
@@ -140,6 +141,7 @@ class SettingsActivity : ComponentActivity() {
                             "home" -> HomeEditorScreen(settings, nav)
                             "today" -> HomeEditorScreen(settings, nav, today = true)
                             "pages" -> PagesScreen(settings, nav)
+                            "overlays" -> OverlaysScreen(settings, nav)
                             "add_block" -> AddBlockScreen(nav, today = arg == "today")
                             "block" -> BlockEditorScreen(settings, arg, nav)
                             "pick_apps" -> PickAppsScreen(settings, apps, arg, nav)
@@ -159,6 +161,12 @@ class SettingsActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from granting "Display over other apps": start the overlays.
+        com.nolx.launcher.system.SystemOverlays.sync(this)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
