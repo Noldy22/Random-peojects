@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -115,7 +116,9 @@ private fun rememberBattery(): Battery {
 @Composable
 private fun cutoutCenter(widthPx: Int): Pair<Float, Float>? {
     val view = LocalView.current
-    return remember(widthPx) {
+    // Reading the inset makes this run again once the window's insets are known.
+    val cutTop = androidx.compose.foundation.layout.WindowInsets.displayCutout.getTop(LocalDensity.current)
+    return remember(widthPx, cutTop) {
         try {
             val rects = view.rootWindowInsets?.displayCutout?.boundingRects.orEmpty()
             val top = rects.filter { it.top <= 4 && it.width() < widthPx / 2 }.minByOrNull { kotlin.math.abs(it.centerX() - widthPx / 2) }
