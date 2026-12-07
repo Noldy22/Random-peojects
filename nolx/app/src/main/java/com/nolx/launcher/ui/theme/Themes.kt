@@ -16,7 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.nolx.launcher.R
 import com.nolx.launcher.data.LauncherSettings
 
-enum class PanelStyle { NONE, SOLID, GLASS, NEON, BRACKETS }
+/** How blocks are boxed: FROST is an iPhone-style translucent card, DOTTED a dot-matrix outline. */
+enum class PanelStyle { NONE, SOLID, GLASS, NEON, BRACKETS, FROST, DOTTED }
 
 @Immutable
 data class NolxTheme(
@@ -58,8 +59,17 @@ object Fonts {
     )
     val audiowide = FontFamily(Font(R.font.audiowide, FontWeight.Normal))
 
+    val inter = FontFamily(
+        Font(R.font.inter_regular, FontWeight.Normal),
+        Font(R.font.inter_semibold, FontWeight.Bold),
+        Font(R.font.inter_semibold, FontWeight.SemiBold),
+    )
+    val doto = FontFamily(Font(R.font.doto_bold, FontWeight.Normal), Font(R.font.doto_bold, FontWeight.Bold))
+
     val all = listOf(
         "theme" to "Theme default",
+        "inter" to "Inter",
+        "doto" to "Doto (dot matrix)",
         "orbitron" to "Orbitron",
         "rajdhani" to "Rajdhani",
         "sharetech" to "Share Tech Mono",
@@ -76,6 +86,8 @@ object Fonts {
         "sharetech" -> shareTech
         "grotesk" -> spaceGrotesk
         "audiowide" -> audiowide
+        "inter" -> inter
+        "doto" -> doto
         "sans" -> FontFamily.SansSerif
         "serif" -> FontFamily.Serif
         "mono" -> FontFamily.Monospace
@@ -134,6 +146,28 @@ object Themes {
         glow = false, uppercaseLabels = false, defaultEffect = "none",
     )
 
+    val island = NolxTheme(
+        id = "island", name = "Island", tagline = "iPhone style: frosted cards, full-colour icons, big widgets",
+        background = Color(0xFF000000), surface = Color(0x33FFFFFF), accent = Color(0xFF0A84FF), accent2 = Color(0xFFFF453A),
+        text = Color(0xFFFFFFFF), textDim = Color(0xD9EBEBF5), isLight = false,
+        displayFont = Fonts.inter, bodyFont = Fonts.inter, corner = 24.dp, panel = PanelStyle.FROST,
+        glow = false, uppercaseLabels = false, defaultEffect = "none",
+    )
+    val dot = NolxTheme(
+        id = "dot", name = "Dot Matrix", tagline = "Black, white and one red dot. Pixel-dot type",
+        background = Color(0xFF000000), surface = Color(0xFF0E0E0E), accent = Color(0xFFFF2B2B), accent2 = Color(0xFFFFFFFF),
+        text = Color(0xFFFFFFFF), textDim = Color(0xFF9A9A9A), isLight = false,
+        displayFont = Fonts.doto, bodyFont = Fonts.shareTech, corner = 22.dp, panel = PanelStyle.DOTTED,
+        glow = false, uppercaseLabels = true, defaultEffect = "none",
+    )
+    val metro = NolxTheme(
+        id = "metro", name = "Metro Tiles", tagline = "Flat colour tiles, sharp squares, clean type",
+        background = Color(0xFF000000), surface = Color(0xFF1F1F1F), accent = Color(0xFF1BA1E2), accent2 = Color(0xFFF09609),
+        text = Color(0xFFFFFFFF), textDim = Color(0xFFB0B0B0), isLight = false,
+        displayFont = Fonts.inter, bodyFont = Fonts.inter, corner = 0.dp, panel = PanelStyle.SOLID,
+        glow = false, uppercaseLabels = false, defaultEffect = "none",
+    )
+
     private fun you(context: Context): NolxTheme {
         val base = NolxTheme(
             id = "you", name = "Material You", tagline = "Colours taken from your wallpaper",
@@ -154,10 +188,13 @@ object Themes {
         }
     }
 
-    val ids = listOf("neon", "tactical", "glass", "synth", "crimson", "mono", "you", "paper")
+    val ids = listOf("neon", "island", "you", "dot", "metro", "tactical", "glass", "synth", "crimson", "mono", "paper")
 
     fun byId(id: String, context: Context): NolxTheme = when (id) {
         "tactical" -> tactical
+        "island" -> island
+        "dot" -> dot
+        "metro" -> metro
         "glass" -> glass
         "mono" -> mono
         "synth" -> synth

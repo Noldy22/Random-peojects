@@ -1,5 +1,7 @@
 package com.nolx.launcher
 
+import com.nolx.launcher.ui.settings.WallpapersScreen
+import com.nolx.launcher.ui.settings.StylesScreen
 import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.os.Bundle
@@ -132,6 +134,8 @@ class SettingsActivity : ComponentActivity() {
                         val arg = r.substringAfter(':', "")
                         when (r.substringBefore(':')) {
                             "look" -> LookScreen(settings, nav)
+                            "styles" -> StylesScreen(settings, nav)
+                            "wallpapers" -> WallpapersScreen(settings, nav)
                             "home" -> HomeEditorScreen(settings, nav)
                             "add_block" -> AddBlockScreen(nav)
                             "block" -> BlockEditorScreen(settings, arg, nav)

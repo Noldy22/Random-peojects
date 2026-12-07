@@ -117,6 +117,7 @@ fun LauncherSettings.sanitized(): LauncherSettings = copy(
     homeBlocks = homeBlocks.map {
         it.copy(
             columns = it.columns.coerceIn(1, 7),
+            rows = it.rows.coerceIn(1, 8),
             scale = it.scale.coerceIn(0.5f, 2.5f),
             heightDp = it.heightDp.coerceIn(0, 600),
         )

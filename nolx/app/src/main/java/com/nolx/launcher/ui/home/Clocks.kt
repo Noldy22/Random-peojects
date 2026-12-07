@@ -1,5 +1,8 @@
 package com.nolx.launcher.ui.home
 
+import com.nolx.launcher.ui.components.NPanel
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -148,6 +151,37 @@ fun ClockBlock(block: HomeBlock) {
             fontSize = (44 * sc).sp, lineHeight = (50 * sc).sp, color = t.text, textAlign = align,
             modifier = Modifier.fillMaxWidth(), style = TextStyle(shadow = t.glowShadow(t.accent, 18f)),
         )
+        "widget" -> {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val loc = java.util.Locale.getDefault()
+            val battery = remember(now / 60_000) {
+                try {
+                    (ctx.getSystemService(android.content.Context.BATTERY_SERVICE) as android.os.BatteryManager)
+                        .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)
+                } catch (_: Exception) { -1 }
+            }
+            NPanel(Modifier.fillMaxWidth(), enabled = block.panel, padding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(java.text.SimpleDateFormat("EEEE", loc).format(cal.time).uppercase(), color = t.accent2,
+                            fontFamily = t.bodyFont, fontWeight = FontWeight.Bold, fontSize = (13 * sc).sp, letterSpacing = 0.5.sp)
+                        Text(cal.get(Calendar.DAY_OF_MONTH).toString(), color = t.text, fontFamily = t.displayFont,
+                            fontWeight = FontWeight.Normal, fontSize = (54 * sc).sp, lineHeight = (58 * sc).sp)
+                        Text(java.text.SimpleDateFormat("MMMM yyyy", loc).format(cal.time), color = t.textDim,
+                            fontFamily = t.bodyFont, fontSize = (13 * sc).sp)
+                    }
+                    Column(horizontalAlignment = Alignment.End) {
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text("$hDisplay:${two(m)}", color = t.text, fontFamily = t.displayFont, fontWeight = FontWeight.Bold,
+                                fontSize = (46 * sc).sp, style = TextStyle(shadow = t.glowShadow()))
+                            if (ampm.isNotEmpty()) Text(" $ampm", color = t.textDim, fontFamily = t.bodyFont,
+                                fontSize = (15 * sc).sp, modifier = Modifier.padding(bottom = (9 * sc).dp))
+                        }
+                        if (battery in 0..100) Text("Battery $battery%", color = t.textDim, fontFamily = t.bodyFont, fontSize = (13 * sc).sp)
+                    }
+                }
+            }
+        }
         "analog" -> Box(Modifier.fillMaxWidth(), contentAlignment = when (block.align) {
             Align.START -> Alignment.CenterStart; Align.CENTER -> Alignment.Center; Align.END -> Alignment.CenterEnd
         }) { AnalogClock(h24, m, s, (180 * sc).dp.value) }
@@ -213,6 +247,25 @@ fun DateBlock(block: HomeBlock) {
     val cal = remember(now) { Calendar.getInstance().apply { timeInMillis = now } }
     val loc = java.util.Locale.getDefault()
     val sc = block.scale
+    if (block.style == "glance") {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val alarm = remember(now / 60_000) {
+            try {
+                (ctx.getSystemService(android.content.Context.ALARM_SERVICE) as android.app.AlarmManager).nextAlarmClock?.triggerTime
+            } catch (_: Exception) { null }
+        }
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = block.align.horizontal()) {
+            Text(java.text.SimpleDateFormat("EEE, d MMM", loc).format(cal.time), color = t.text, fontFamily = t.bodyFont,
+                fontSize = (28 * sc).sp, style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = if (t.isLight) 0f else 0.35f), Offset(0f, 1f), 6f)))
+            if (alarm != null && alarm - now in 0..(24 * 3600_000L)) {
+                Text(
+                    "⏰ " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, loc).format(java.util.Date(alarm)),
+                    color = t.textDim, fontFamily = t.bodyFont, fontSize = (15 * sc).sp,
+                )
+            }
+        }
+        return
+    }
     val text = when (block.style) {
         "short" -> java.text.SimpleDateFormat("EEE dd MMM", loc).format(cal.time).uppercase()
         "hud" -> "[ " + java.text.SimpleDateFormat("yyyy.MM.dd", loc).format(cal.time) + " ]  " +

@@ -16,6 +16,14 @@ data class LauncherSettings(
     /** 0 = show wallpaper as-is, 1 = pure black. */
     val wallpaperDim: Float = 0.45f,
     val bgEffect: String = "none",
+    /** Last design style applied (see [DesignStyles]); only used to highlight it in settings. */
+    val styleId: String = "neon",
+    /** Change the system wallpaper to match when the theme or style changes. */
+    val wallpaperAuto: Boolean = true,
+    /** Also set NOLX wallpapers on the lock screen. */
+    val wallpaperLock: Boolean = false,
+    /** Bundled wallpaper last applied, or null. */
+    val wallpaperId: String? = null,
     val blurDrawer: Boolean = false,
     val showStatusBar: Boolean = true,
     val allowRotation: Boolean = false,
@@ -52,6 +60,8 @@ data class HomeBlock(
     val apps: List<String> = emptyList(),
     val actions: List<String> = emptyList(),
     val columns: Int = 4,
+    /** Rows of apps for favourites grids. */
+    val rows: Int = 2,
     /** Size multiplier. */
     val scale: Float = 1f,
     val text: String = "",
@@ -115,17 +125,18 @@ object BlockStyles {
         BlockType.CLOCK -> listOf(
             "digital" to "Digital", "stacked" to "Stacked", "hud" to "HUD",
             "minimal" to "Minimal", "words" to "Words", "analog" to "Analog", "segment" to "Segment",
+            "widget" to "Widget card",
         )
-        BlockType.DATE -> listOf("full" to "Full", "short" to "Short", "hud" to "HUD", "numeric" to "Numeric")
+        BlockType.DATE -> listOf("full" to "Full", "short" to "Short", "hud" to "HUD", "numeric" to "Numeric", "glance" to "At a glance")
         BlockType.GREETING -> listOf("normal" to "Normal", "big" to "Big", "terminal" to "Terminal")
-        BlockType.SEARCH -> listOf("pill" to "Pill", "line" to "Underline", "terminal" to "Terminal")
+        BlockType.SEARCH -> listOf("pill" to "Pill", "line" to "Underline", "terminal" to "Terminal", "island" to "Small pill", "material" to "Material bar")
         BlockType.STATS -> listOf("bars" to "Bars", "rings" to "Rings", "compact" to "Compact")
         BlockType.MUSIC -> listOf("card" to "Card", "compact" to "Compact", "minimal" to "Minimal")
-        BlockType.FAVORITES -> listOf("grid" to "Icon grid", "list" to "Text list", "row" to "Icon row", "tiles" to "Tiles")
+        BlockType.FAVORITES -> listOf("grid" to "Icon grid", "list" to "Text list", "row" to "Icon row", "tiles" to "Tiles", "metro" to "Metro tiles")
         BlockType.QUICK_ACTIONS -> listOf("circles" to "Circles", "chips" to "Chips", "bar" to "Bar")
         BlockType.NOTE -> listOf("plain" to "Plain", "quote" to "Quote", "terminal" to "Terminal")
         BlockType.WIDGET -> listOf("plain" to "Plain")
-        BlockType.DOCK -> listOf("panel" to "Panel", "flat" to "Flat", "floating" to "Floating")
+        BlockType.DOCK -> listOf("panel" to "Panel", "flat" to "Flat", "floating" to "Floating", "glass" to "Glass dock")
         BlockType.SPACER -> listOf("space" to "Empty", "line" to "Divider line")
     }
 
@@ -139,6 +150,11 @@ object Presets {
         "classic" to "Classic grid",
         "focus" to "Focus",
         "music" to "Music lover",
+        "island" to "Island (iPhone style)",
+        "pixel" to "Pixel",
+        "dot" to "Dot matrix",
+        "metro" to "Metro tiles",
+        "race" to "Race dashboard",
     )
 
     /** The music preset is built around the music card, which only the full edition has. */
@@ -149,6 +165,11 @@ object Presets {
         "classic" -> classic()
         "focus" -> focus()
         "music" -> music()
+        "island" -> island()
+        "pixel" -> pixel()
+        "dot" -> dot()
+        "metro" -> metro()
+        "race" -> race()
         else -> hud()
     }
 
@@ -202,6 +223,68 @@ object Presets {
         b(BlockType.NOTE, "quote") { copy(text = "Discipline is choosing between what you want now and what you want most.") },
         b(BlockType.SPACER) { copy(heightDp = 0) },
         b(BlockType.DOCK, "floating") { copy(columns = 4) },
+    )
+
+    /** iPhone-style: widget card, a grid of apps, small search pill, glass dock without labels. */
+    fun island() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 8) },
+        b(BlockType.CLOCK, "widget"),
+        b(BlockType.SPACER) { copy(heightDp = 22) },
+        b(BlockType.FAVORITES, "grid") { copy(columns = 4, rows = 4, panel = false) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.SEARCH, "island") { copy(align = Align.CENTER) },
+        b(BlockType.SPACER) { copy(heightDp = 14) },
+        b(BlockType.DOCK, "glass") { copy(columns = 4, showLabels = false) },
+    )
+
+    /** Stock-Pixel feel: date at a glance, a row of apps, dock and a search bar at the bottom. */
+    fun pixel() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 28) },
+        b(BlockType.DATE, "glance"),
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.FAVORITES, "grid") { copy(columns = 5, rows = 1, panel = false) },
+        b(BlockType.SPACER) { copy(heightDp = 10) },
+        b(BlockType.DOCK, "flat") { copy(columns = 5, showLabels = false) },
+        b(BlockType.SPACER) { copy(heightDp = 14) },
+        b(BlockType.SEARCH, "material"),
+    )
+
+    /** Dot matrix: big dot-type clock, stats line, text app list and a mono dock. */
+    fun dot() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 30) },
+        b(BlockType.CLOCK, "stacked") { copy(scale = 1.05f) },
+        b(BlockType.DATE, "short"),
+        b(BlockType.SPACER) { copy(heightDp = 10) },
+        b(BlockType.STATS, "compact"),
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.FAVORITES, "list") { copy(columns = 1, panel = false, scale = 0.9f) },
+        b(BlockType.SPACER) { copy(heightDp = 18) },
+        b(BlockType.DOCK, "panel") { copy(columns = 4, showLabels = false) },
+    )
+
+    /** Metro: time and date, then a wall of colour tiles. */
+    fun metro() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 18) },
+        b(BlockType.CLOCK, "minimal") { copy(scale = 1.1f) },
+        b(BlockType.DATE, "full"),
+        b(BlockType.SPACER) { copy(heightDp = 18) },
+        b(BlockType.FAVORITES, "metro") { copy(columns = 4, rows = 3, panel = false) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.SEARCH, "line"),
+        b(BlockType.SPACER) { copy(heightDp = 8) },
+    )
+
+    /** Race dashboard: centred clock, gauge rings, quick chips and a floating dock. */
+    fun race() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 24) },
+        b(BlockType.CLOCK, "digital") { copy(align = Align.CENTER, scale = 1.15f) },
+        b(BlockType.DATE, "short") { copy(align = Align.CENTER) },
+        b(BlockType.SPACER) { copy(heightDp = 20) },
+        b(BlockType.STATS, "rings"),
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.QUICK_ACTIONS, "chips") { copy(align = Align.CENTER, actions = listOf("flashlight", "camera", "wifi")) },
+        b(BlockType.SPACER) { copy(heightDp = 14) },
+        b(BlockType.DOCK, "floating") { copy(columns = 5) },
     )
 
     fun music() = listOf(

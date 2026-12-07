@@ -1,5 +1,7 @@
 package com.nolx.launcher.ui.settings
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.graphics.asImageBitmap
 import com.nolx.launcher.data.Edition
 import android.content.Intent
 import android.net.Uri
@@ -135,7 +137,9 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
             }
         }
         section("Customise")
+        item { NavRow(Icons.Rounded.AutoAwesome, "Design style", (com.nolx.launcher.data.DesignStyles.byId(settings.styleId)?.name ?: "Custom") + " · complete looks, incl. iPhone style") { nav.push("styles") } }
         item { NavRow(Icons.Rounded.Palette, "Look & themes", Themes.byId(settings.themeId, ctx).name) { nav.push("look") } }
+        item { NavRow(Icons.Rounded.Wallpaper, "Wallpapers", com.nolx.launcher.data.Wallpapers.byId(settings.wallpaperId)?.name ?: "Bundled wallpapers for every theme") { nav.push("wallpapers") } }
         item { NavRow(Icons.Rounded.DashboardCustomize, "Home screen", "${settings.homeBlocks.count { it.enabled }} blocks · presets") { nav.push("home") } }
         item { NavRow(Icons.Rounded.Apps, "App drawer", DrawerLayouts.all.firstOrNull { it.first == settings.drawer.layout }?.second) { nav.push("drawer") } }
         item { NavRow(Icons.Rounded.Gesture, "Gestures", "Swipes and double-tap") { nav.push("gestures") } }
@@ -152,12 +156,19 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
 
 @Composable
 private fun ThemeCard(theme: NolxTheme, selected: Boolean, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    val thumb = remember(theme.id) { com.nolx.launcher.data.Wallpapers.defaultFor(theme.id)?.let { com.nolx.launcher.data.Wallpapers.thumb(ctx, it.id) }?.asImageBitmap() }
     CompositionLocalProvider(LocalNolxTheme provides theme) {
         Box(
             Modifier.width(132.dp).height(210.dp).clip(RoundedCornerShape(18.dp)).background(theme.background)
                 .border(if (selected) 2.5.dp else 1.dp, if (selected) theme.accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(18.dp))
-                .clickable(onClick = onClick).padding(12.dp),
+                .clickable(onClick = onClick),
         ) {
+            if (thumb != null) {
+                Image(thumb, null, Modifier.matchParentSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                Box(Modifier.matchParentSize().background(theme.background.copy(alpha = 0.35f)))
+            }
+          Box(Modifier.matchParentSize().padding(12.dp)) {
             Column {
                 Text("21:47", color = theme.text, fontFamily = theme.displayFont, fontWeight = FontWeight.Bold, fontSize = 26.sp,
                     style = TextStyle(shadow = theme.glowShadow(blur = 18f)))
@@ -177,6 +188,7 @@ private fun ThemeCard(theme: NolxTheme, selected: Boolean, onClick: () -> Unit) 
                 Text(theme.name, color = theme.text, fontFamily = theme.bodyFont, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
             if (selected) Icon(Icons.Rounded.CheckCircle, null, tint = theme.accent, modifier = Modifier.align(Alignment.TopEnd).size(20.dp))
+          }
         }
     }
 }
@@ -188,12 +200,16 @@ fun LookScreen(settings: LauncherSettings, nav: Nav) {
     val repo = ctx.nolx.settings
     var customColor by remember { mutableStateOf(false) }
     SettingsScaffold("Look & themes", nav.pop) {
+        item { NavRow(Icons.Rounded.AutoAwesome, "Design styles", "Complete looks: Island (iPhone style), Pixel, Dot Matrix, Metro and more") { nav.push("styles") } }
         section("Theme")
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(Themes.ids) { id ->
                     val th = remember(id) { Themes.byId(id, ctx) }
-                    ThemeCard(th, settings.themeId == id) { repo.update { it.copy(themeId = id) } }
+                    ThemeCard(th, settings.themeId == id) {
+                        repo.update { it.copy(themeId = id) }
+                        com.nolx.launcher.data.Wallpapers.matchTheme(ctx, id)
+                    }
                 }
             }
         }
@@ -230,7 +246,7 @@ fun LookScreen(settings: LauncherSettings, nav: Nav) {
         item {
             ChoiceRow("Background effect", listOf("theme" to "Theme default") + Effects.all, settings.bgEffect) { e -> repo.update { it.copy(bgEffect = e) } }
         }
-        item { NavRow(Icons.Rounded.Wallpaper, "Change wallpaper", null) { Actions.runSystem(ctx, "wallpaper") } }
+        item { NavRow(Icons.Rounded.Wallpaper, "Wallpapers", if (settings.wallpaperAuto) "Changes with the theme" else "Pick a bundled wallpaper or your own") { nav.push("wallpapers") } }
         item { SwitchRow("Blur wallpaper behind app drawer", "Uses Android's window blur (may not work in battery saver)", settings.blurDrawer) { on -> repo.update { it.copy(blurDrawer = on) } } }
         section("Layout & feel")
         item { SliderRow("Interface scale", settings.uiScale, 0.8f..1.25f, label = { "${(it * 100).toInt()}%" }) { v -> repo.update { it.copy(uiScale = (v * 20).toInt() / 20f) } } }

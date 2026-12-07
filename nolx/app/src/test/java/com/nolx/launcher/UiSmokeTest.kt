@@ -92,10 +92,13 @@ class UiSmokeTest {
         return b
     }
 
-    private fun shot(name: String) {
+    private fun shot(name: String, wallpaperId: String? = null) {
         compose.waitForIdle()
         val img = compose.onRoot().captureToImage().asAndroidBitmap()
-        val out = wallpaper(img.width, img.height)
+        val out = wallpaperId?.let { id ->
+            val src = app.assets.open("wallpapers/$id.webp").use { android.graphics.BitmapFactory.decodeStream(it) }
+            Bitmap.createScaledBitmap(src, img.width, img.height, true).copy(Bitmap.Config.ARGB_8888, true)
+        } ?: wallpaper(img.width, img.height)
         Canvas(out).drawBitmap(img, 0f, 0f, null)
         File(outDir, "$name.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -120,6 +123,24 @@ class UiSmokeTest {
             configure(LauncherSettings(themeId = theme, homeBlocks = Presets.byId(preset), bgEffect = "theme"))
             val sc = launchHome()
             shot("home_${theme}_$preset")
+            sc.close()
+        }
+    }
+
+    @Test
+    fun everyDesignStyleRenders() {
+        installFakeApps()
+        for (style in com.nolx.launcher.data.DesignStyles.all) {
+            configure(com.nolx.launcher.data.DesignStyles.apply(LauncherSettings(), style).copy(wallpaperId = style.wallpaper))
+            val sc = launchHome()
+            shot("style_${style.id}", style.wallpaper)
+            if (style.id in setOf("island", "metro", "dot")) {
+                compose.onRoot().performTouchInput { swipeUp(startY = bottom * 0.75f, endY = top + 50f, durationMillis = 250) }
+                compose.waitForIdle()
+                Thread.sleep(500)
+                compose.mainClock.advanceTimeBy(1500)
+                shot("style_${style.id}_drawer", style.wallpaper)
+            }
             sc.close()
         }
     }
@@ -167,12 +188,12 @@ class UiSmokeTest {
     fun settingsScreensRender() {
         installFakeApps()
         configure(LauncherSettings(themeId = "neon"))
-        val routes = listOf("main", "look", "home", "add_block", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
+        val routes = listOf("main", "styles", "wallpapers", "look", "home", "add_block", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
         for (r in routes) {
             val i = Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r)
             val sc = ActivityScenario.launch<SettingsActivity>(i)
             compose.waitForIdle()
-            if (r in setOf("main", "look", "home", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
+            if (r in setOf("main", "styles", "wallpapers", "look", "home", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
             sc.close()
         }
         // every block editor

@@ -1,5 +1,11 @@
 package com.nolx.launcher.ui.home
 
+import com.nolx.launcher.ui.components.frostColor
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.BoxWithConstraints
 import com.nolx.launcher.data.Edition
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
@@ -137,6 +143,29 @@ fun SearchBlock(block: HomeBlock) {
                 color = t.accent, fontFamily = Fonts.shareTech, fontSize = (16 * block.scale).sp,
                 style = TextStyle(shadow = t.glowShadow()),
             )
+        }
+        "island" -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(frostColor(t)).then(click)
+                    .padding(horizontal = 16.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Search, null, tint = t.text, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Search", color = t.text, fontFamily = t.bodyFont, fontSize = (15 * block.scale).sp)
+            }
+        }
+        "material" -> Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(t.opaqueSurface()).then(click)
+                .padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Search, null, tint = t.accent, modifier = Modifier.size(24.dp))
+            Spacer(Modifier.width(14.dp))
+            Text("Search apps", color = t.textDim, fontFamily = t.bodyFont, fontSize = (16 * block.scale).sp, modifier = Modifier.weight(1f))
+            Box(Modifier.size(44.dp).clip(CircleShape).clickable { state.runAction("assistant") }, contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.Mic, "Voice", tint = t.text, modifier = Modifier.size(22.dp))
+            }
         }
         else -> Row(
             Modifier.fillMaxWidth().clip(shape)
@@ -363,7 +392,14 @@ fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp, skip: S
     val state = LocalLauncher.current
     val labels = LocalLabels.current
     val cols = block.columns.coerceIn(1, 7)
-    val list = resolveApps(block, apps, if (block.style == "list") 6 else cols * 2, skip)
+    val rows = block.rows.coerceIn(1, 8)
+    val count = when (block.style) {
+        "list" -> 6
+        "metro" -> metroCount(rows)
+        "tiles" -> rows * 2
+        else -> cols * rows
+    }
+    val list = resolveApps(block, apps, count, skip)
     when (block.style) {
         "list" -> Column(Modifier.fillMaxWidth(), horizontalAlignment = block.align.horizontal(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             for (a in list) {
@@ -380,6 +416,7 @@ fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp, skip: S
                 for (a in list.take(cols)) AppIcon(a, size = iconSize * block.scale, showLabel = block.showLabels)
             }
         }
+        "metro" -> MetroTiles(list, rows)
         "tiles" -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             for (rowApps in list.chunked(2)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -424,6 +461,14 @@ fun DockBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp) {
     }
     when (block.style) {
         "flat" -> row()
+        "glass" -> {
+            val shape = RoundedCornerShape(34.dp)
+            Box(
+                Modifier.fillMaxWidth().clip(shape).background(frostColor(t))
+                    .border(0.5.dp, Color.White.copy(alpha = if (t.isLight) 0.6f else 0.18f), shape)
+                    .padding(horizontal = 6.dp, vertical = 12.dp),
+            ) { row() }
+        }
         "floating" -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val shape = RoundedCornerShape(50)
             Box(
@@ -561,5 +606,107 @@ fun SpacerLine(block: HomeBlock) {
     val t = LocalNolxTheme.current
     if (block.style == "line") {
         Box(Modifier.fillMaxWidth().padding(vertical = 6.dp).height(1.dp).background(t.accent.copy(alpha = 0.35f)))
+    }
+}
+
+// ------------------------------------------------------------------ metro tiles
+
+/** Apps used by [MetroTiles]: bands cycle big+4 small, 4 small+big, then one wide tile. */
+fun metroCount(bands: Int): Int = (0 until bands).sumOf { if (it % 3 == 2) 1 else 5 }
+
+@Composable
+private fun MetroTiles(list: List<AppEntry>, bands: Int) {
+    val gap = 6.dp
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val u = (maxWidth - gap * 3) / 4
+        val big = u * 2 + gap
+        var i = 0
+        fun next(): AppEntry? = list.getOrNull(i++)
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            for (band in 0 until bands) {
+                if (i >= list.size) break
+                when (band % 3) {
+                    2 -> next()?.let { MetroTile(it, Modifier.fillMaxWidth().height(big), wide = true) }
+                    else -> {
+                        val first = next()
+                        val small = listOf(next(), next(), next(), next())
+                        val smallGrid: @Composable () -> Unit = {
+                            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                                for (r in 0..1) Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                                    for (c in 0..1) {
+                                        val a = small[r * 2 + c]
+                                        if (a != null) MetroTile(a, Modifier.size(u)) else Spacer(Modifier.size(u))
+                                    }
+                                }
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                            if (band % 3 == 1) smallGrid()
+                            if (first != null) MetroTile(first, Modifier.size(big), label = true)
+                            if (band % 3 == 0) smallGrid()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+private fun MetroTile(app: AppEntry, modifier: Modifier, label: Boolean = false, wide: Boolean = false) {
+    val t = LocalNolxTheme.current
+    val state = LocalLauncher.current
+    val labels = LocalLabels.current
+    val bmp = rememberAppIcon(app)
+    val color = remember(bmp, t.accent) { tileColor(bmp, t.accent) }
+    Box(
+        modifier
+            .background(color)
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() }, indication = null,
+                onClick = { state.launch(app) },
+                onLongClick = {
+                    state.markChildLongPress()
+                    state.haptic(android.view.HapticFeedbackConstants.LONG_PRESS)
+                    state.menuApp = app
+                },
+            ),
+    ) {
+        if (bmp != null) {
+            Image(bmp, labels(app), Modifier.align(Alignment.Center).fillMaxSize(if (wide) 0.3f else if (label) 0.42f else 0.55f).aspectRatio(1f))
+        }
+        if (label || wide) {
+            Text(
+                labels(app), color = Color.White, fontFamily = t.bodyFont, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 8.dp, vertical = 6.dp),
+            )
+        }
+    }
+}
+
+/** A flat tile colour taken from the icon (its average colour), or the accent when the icon is too pale or grey. */
+private fun tileColor(bmp: androidx.compose.ui.graphics.ImageBitmap?, accent: Color): Color {
+    val fallback = accent.copy(alpha = 1f)
+    if (bmp == null) return fallback
+    return try {
+        val b = bmp.asAndroidBitmap()
+        val small = android.graphics.Bitmap.createScaledBitmap(b.copy(android.graphics.Bitmap.Config.ARGB_8888, false), 6, 6, true)
+        var r = 0f; var g = 0f; var bl = 0f; var w = 0f
+        for (x in 0 until 6) for (y in 0 until 6) {
+            val p = small.getPixel(x, y)
+            val a = android.graphics.Color.alpha(p) / 255f
+            if (a < 0.3f) continue
+            r += android.graphics.Color.red(p) * a; g += android.graphics.Color.green(p) * a; bl += android.graphics.Color.blue(p) * a; w += a
+        }
+        if (w < 1f) return fallback
+        val hsv = FloatArray(3)
+        android.graphics.Color.RGBToHSV((r / w).toInt(), (g / w).toInt(), (bl / w).toInt(), hsv)
+        if (hsv[1] < 0.22f) return fallback
+        hsv[1] = hsv[1].coerceIn(0.45f, 0.85f)
+        hsv[2] = hsv[2].coerceIn(0.42f, 0.72f)
+        Color(android.graphics.Color.HSVToColor(hsv))
+    } catch (_: Exception) {
+        fallback
     }
 }

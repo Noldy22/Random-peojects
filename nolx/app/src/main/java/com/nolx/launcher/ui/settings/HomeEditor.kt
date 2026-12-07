@@ -228,6 +228,11 @@ fun BlockEditorScreen(settings: LauncherSettings, id: String, nav: Nav) {
                     SliderRow(if (isDock) "Number of apps" else "Columns", b.columns.toFloat(), (if (isDock) 2f else 1f)..7f,
                         steps = if (isDock) 4 else 5, label = { it.toInt().toString() }) { v -> upd { it.copy(columns = v.toInt()) } }
                 }
+                if (!isDock && b.style in setOf("grid", "tiles", "metro")) item {
+                    SliderRow(if (b.style == "metro") "Tile groups" else "Rows", b.rows.toFloat(), 1f..8f, steps = 6, label = { it.toInt().toString() }) { v ->
+                        upd { it.copy(rows = v.toInt()) }
+                    }
+                }
                 item { SwitchRow("Show app names", null, b.showLabels) { on -> upd { it.copy(showLabels = on) } } }
                 item { NavRow(Icons.Rounded.Apps, "Choose apps", if (b.apps.isEmpty()) "Automatic for now" else "${b.apps.size} chosen") { nav.push("pick_apps:${b.id}") } }
                 if (b.apps.isNotEmpty()) item { NavRow(Icons.Rounded.AutoAwesome, "Go back to automatic apps", null) { upd { it.copy(apps = emptyList()) } } }

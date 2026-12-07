@@ -108,6 +108,23 @@ private fun Modifier.brackets(color: Color, len: Dp = 14.dp): Modifier = drawWit
     corner(size.width - h, size.height - h, -1f, -1f)
 }
 
+/** Translucent "frosted" fill for iPhone-style docks and pills. */
+fun frostColor(t: NolxTheme): Color = if (t.isLight) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.17f)
+
+/** Outline made of round dots, for the dot-matrix theme. */
+fun Modifier.dottedBorder(color: Color, shape: Shape, dot: Dp = 2.dp, gap: Dp = 5.dp): Modifier = drawWithContent {
+    drawContent()
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val path = Path().apply { addOutline(outline) }
+    drawPath(
+        path, color,
+        style = Stroke(
+            width = dot.toPx(), cap = StrokeCap.Round,
+            pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(0.01f, gap.toPx())),
+        ),
+    )
+}
+
 /** A themed container. Looks different in each theme. */
 @Composable
 fun NPanel(
@@ -135,6 +152,12 @@ fun NPanel(
             .background(Color.Black.copy(alpha = 0.45f), shape)
             .border(1.dp, t.accent.copy(alpha = 0.18f), shape)
             .brackets(t.accent)
+        PanelStyle.FROST -> modifier
+            .background(if (t.isLight) Color.White.copy(alpha = 0.55f) else Color(0xFF2C2C2E).copy(alpha = 0.55f), shape)
+            .border(0.5.dp, Color.White.copy(alpha = if (t.isLight) 0.6f else 0.14f), shape)
+        PanelStyle.DOTTED -> modifier
+            .background(t.surface.copy(alpha = 0.82f), shape)
+            .dottedBorder(t.textDim.copy(alpha = 0.7f), shape)
         PanelStyle.NONE -> modifier
     }
     Box(m.padding(padding), content = content)

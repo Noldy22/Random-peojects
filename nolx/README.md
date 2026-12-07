@@ -48,6 +48,29 @@ Then turn the switch on again.
 
 ## What you can change
 
+**Design styles** (NOLX settings, then **Design style**)
+Complete looks that switch the theme, home layout, icons, app drawer and wallpaper in one tap. Your previous setup is saved, and Backup can bring it back.
+
+| Style | Look |
+|---|---|
+| Neon HUD | Cyberpunk dashboard with live system stats |
+| Island | iPhone style: date/time widget card, 4×4 app grid, small search pill, frosted glass dock, App Library-style folders |
+| Pixel | Material You: date at a glance, app row, dock, search bar with mic |
+| Dot Matrix | Black and white, dot-matrix clock, text app list, one red dot |
+| Metro | Flat colour tiles in big and small sizes |
+| Tactical | Amber military display with brackets |
+| Retro Wave | 80s sunset and neon grid |
+| Frosted | Soft glass panels over colour |
+| Carbon | Race dashboard: big clock, gauge rings, red accents |
+| Minimal | Just text |
+| Light | Bright paper look with black type |
+
+**Wallpapers** (NOLX settings, then **Wallpapers**)
+- 23 wallpapers drawn for NOLX, two or three for each theme, at the Pixel 9 Pro's full resolution.
+- With **Match wallpaper to theme** on (the default), changing the theme or style also changes the wallpaper. Turn it off to keep your own.
+- Optionally set them on the lock screen too, or use your own picture.
+
+
 **Look**
 - 8 themes: Neon Cyberpunk, Tactical HUD, Frosted Glass, Retro Wave, Crimson Carbon, Minimal Mono, Minimal Light, and Material You (colours from your wallpaper).
 - Any accent colour, a choice of fonts, wallpaper dimming, and animated backgrounds: scanlines, grid, aurora, particles, rain.
