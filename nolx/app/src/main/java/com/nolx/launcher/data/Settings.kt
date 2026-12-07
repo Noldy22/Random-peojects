@@ -20,10 +20,16 @@ data class LauncherSettings(
     val styleId: String = "neon",
     /** Change the system wallpaper to match when the theme or style changes. */
     val wallpaperAuto: Boolean = true,
-    /** Also set NOLX wallpapers on the lock screen. */
+    /** Old lock-screen switch (off by default); replaced by [lockMatch]. Kept so old backups load. */
     val wallpaperLock: Boolean = false,
+    /** Put the theme's wallpaper on the lock screen too, so it matches the home screen. */
+    val lockMatch: Boolean = true,
     /** Bundled wallpaper last applied, or null. */
     val wallpaperId: String? = null,
+    /** Bundled wallpaper last put on the lock screen, or null. */
+    val lockWallpaperId: String? = null,
+    /** iPhone-style black pill around the front camera, showing music, charging and the torch. */
+    val dynamicIsland: Boolean = false,
     val blurDrawer: Boolean = false,
     val showStatusBar: Boolean = true,
     val allowRotation: Boolean = false,
@@ -38,6 +44,10 @@ data class LauncherSettings(
     // ---- Home ----
     val homeBlocks: List<HomeBlock> = Presets.hud(),
     val homePaddingDp: Int = 20,
+    /** Sideways home pages (iPhone / Samsung style). */
+    val pages: PagesConfig = PagesConfig(),
+    /** Blocks on the Today page, left of the main page. */
+    val todayBlocks: List<HomeBlock> = Presets.today(),
     // ---- Drawer ----
     val drawer: DrawerConfig = DrawerConfig(),
     // ---- Gestures ----
@@ -74,6 +84,29 @@ data class HomeBlock(
     val heightDp: Int = 0,
     val widgetId: Int = -1,
     val widgetProvider: String = "",
+    /** With home pages on: stays at the bottom on every page (dock, search pill). */
+    val pinned: Boolean = false,
+)
+
+/** Sideways home pages. The main page holds your blocks; pages of apps, Today and App Library sit around it. */
+@Serializable
+data class PagesConfig(
+    val enabled: Boolean = false,
+    /** Widgets page left of the main page. */
+    val today: Boolean = true,
+    /** iPhone-style App Library after the last page. */
+    val library: Boolean = false,
+    /** Pages of apps after the main page. */
+    val appPages: Int = 2,
+    val columns: Int = 4,
+    val rows: Int = 6,
+    val showLabels: Boolean = true,
+    /** "usage", "name" or "recent". */
+    val sort: String = "usage",
+    /** "auto" (dots or the search pill), "dots", "none". */
+    val indicator: String = "auto",
+    /** Apps taken off the app pages (still in the app drawer). */
+    val removed: Set<String> = emptySet(),
 )
 
 @Serializable
@@ -125,7 +158,7 @@ object BlockStyles {
         BlockType.CLOCK -> listOf(
             "digital" to "Digital", "stacked" to "Stacked", "hud" to "HUD",
             "minimal" to "Minimal", "words" to "Words", "analog" to "Analog", "segment" to "Segment",
-            "widget" to "Widget card",
+            "widget" to "Widget card", "pair" to "Calendar + clock (iPhone)", "oneui" to "Big clock (Samsung)",
         )
         BlockType.DATE -> listOf("full" to "Full", "short" to "Short", "hud" to "HUD", "numeric" to "Numeric", "glance" to "At a glance")
         BlockType.GREETING -> listOf("normal" to "Normal", "big" to "Big", "terminal" to "Terminal")
@@ -155,6 +188,7 @@ object Presets {
         "dot" to "Dot matrix",
         "metro" to "Metro tiles",
         "race" to "Race dashboard",
+        "oneui" to "One UI (Samsung style)",
     )
 
     /** The music preset is built around the music card, which only the full edition has. */
@@ -170,6 +204,7 @@ object Presets {
         "dot" -> dot()
         "metro" -> metro()
         "race" -> race()
+        "oneui" -> oneui()
         else -> hud()
     }
 
@@ -225,16 +260,48 @@ object Presets {
         b(BlockType.DOCK, "floating") { copy(columns = 4) },
     )
 
-    /** iPhone-style: widget card, a grid of apps, small search pill, glass dock without labels. */
+    /**
+     * iPhone style: two small widgets (calendar and clock) on top, a 4-wide grid of apps,
+     * and the Search pill and glass dock pinned to the bottom of every page.
+     */
     fun island() = listOf(
-        b(BlockType.SPACER) { copy(heightDp = 8) },
-        b(BlockType.CLOCK, "widget"),
-        b(BlockType.SPACER) { copy(heightDp = 22) },
+        b(BlockType.SPACER) { copy(heightDp = 10) },
+        b(BlockType.CLOCK, "pair"),
+        b(BlockType.SPACER) { copy(heightDp = 18) },
         b(BlockType.FAVORITES, "grid") { copy(columns = 4, rows = 4, panel = false) },
         b(BlockType.SPACER) { copy(heightDp = 0) },
-        b(BlockType.SEARCH, "island") { copy(align = Align.CENTER) },
+        b(BlockType.SEARCH, "island") { copy(align = Align.CENTER, pinned = true) },
+        b(BlockType.SPACER) { copy(heightDp = 12, pinned = true) },
+        b(BlockType.DOCK, "glass") { copy(columns = 4, showLabels = false, pinned = true) },
+    )
+
+    /** Samsung One UI: big clock and date, a row of apps, Google-style search bar, dock on every page. */
+    fun oneui() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 34) },
+        b(BlockType.CLOCK, "oneui") { copy(align = Align.CENTER) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
+        b(BlockType.FAVORITES, "grid") { copy(columns = 4, rows = 1, panel = false) },
         b(BlockType.SPACER) { copy(heightDp = 14) },
-        b(BlockType.DOCK, "glass") { copy(columns = 4, showLabels = false) },
+        b(BlockType.SEARCH, "material"),
+        b(BlockType.SPACER) { copy(heightDp = 6) },
+        b(BlockType.DOCK, "flat") { copy(columns = 4, showLabels = false, pinned = true) },
+    )
+
+    /** Default Today page: search, a widget card, battery rings, music and quick buttons. */
+    fun today() = listOf(
+        b(BlockType.SPACER) { copy(heightDp = 8) },
+        b(BlockType.SEARCH, "pill"),
+        b(BlockType.SPACER) { copy(heightDp = 14) },
+        b(BlockType.CLOCK, "widget"),
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.STATS, "rings"),
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.MUSIC, "card") { copy(hideWhenIdle = true) },
+        b(BlockType.SPACER) { copy(heightDp = 12) },
+        b(BlockType.QUICK_ACTIONS, "circles") {
+            copy(align = Align.CENTER, actions = listOf("flashlight", "camera", "wifi", "alarm", "settings_launcher"))
+        },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
     )
 
     /** Stock-Pixel feel: date at a glance, a row of apps, dock and a search bar at the bottom. */
@@ -308,8 +375,10 @@ object DrawerLayouts {
         "alphabet" to "A–Z columns (sideways)",
         "grid" to "Vertical grid",
         "list" to "Text list",
+        "library" to "App Library (iPhone)",
     )
     val descriptions = mapOf(
+        "library" to "Smart category boxes like the iPhone App Library: tap a big icon to open it, the small ones to see the whole group.",
         "pages" to "Swipe left and right through pages of apps, like a home screen. No vertical scrolling.",
         "folders" to "Apps grouped into smart folders (Social, Games, Media…). Tap a folder to open it.",
         "tabs" to "Swipe sideways between categories, each on its own page.",

@@ -178,6 +178,21 @@ private fun AppMenu(state: LauncherState, app: AppEntry, settings: LauncherSetti
                 }
             }
         }
+        if (settings.pages.enabled && settings.pages.appPages > 0) {
+            val removed = app.key in settings.pages.removed
+            val onMain = remember(settings.homeBlocks, allApps) { homeAppKeys(settings.homeBlocks, allApps) }.contains(app.key)
+            if (removed) {
+                MenuRow(Icons.Rounded.AddCircleOutline, "Add back to home pages") {
+                    repo.update { s -> s.copy(pages = s.pages.copy(removed = s.pages.removed - app.key)) }
+                    state.menuApp = null
+                }
+            } else if (!onMain) {
+                MenuRow(Icons.Rounded.RemoveCircleOutline, "Remove from home pages") {
+                    repo.update { s -> s.copy(pages = s.pages.copy(removed = s.pages.removed + app.key)) }
+                    state.menuApp = null
+                }
+            }
+        }
         MenuRow(Icons.Rounded.Edit, "Rename") { state.renameApp = app; state.menuApp = null }
         MenuRow(Icons.Rounded.Category, "Change category") { state.categoryApp = app; state.menuApp = null }
         MenuRow(if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, if (hidden) "Unhide" else "Hide from drawer") {

@@ -112,6 +112,8 @@ object IconStyles {
         "themed" to "Themed (tinted to accent)",
         "neon" to "Neon outline",
         "mono" to "Monochrome",
+        "glass" to "Liquid glass (iPhone)",
+        "clear" to "Clear glass (iPhone)",
     )
 }
 
@@ -222,6 +224,8 @@ class IconRepository(private val context: Context) {
                 "themed" -> drawThemed(canvas, drawable, inner, s, grayscale = false)
                 "mono" -> drawThemed(canvas, drawable, inner, s, grayscale = true)
                 "neon" -> drawNeon(canvas, drawable, inner, s)
+                "glass" -> { drawOriginal(canvas, drawable, inner, s); drawGlassRim(canvas, drawable, inner, s, sheen = true) }
+                "clear" -> drawClear(canvas, drawable, inner, s)
                 else -> drawOriginal(canvas, drawable, inner, s)
             }
         }
@@ -345,6 +349,46 @@ class IconRepository(private val context: Context) {
             style = Paint.Style.STROKE; strokeWidth = size * 0.015f
             color = Color.argb(60, Color.red(fg), Color.green(fg), Color.blue(fg))
         })
+    }
+
+    /** iOS 26 Liquid Glass: a soft top sheen and a bright rim that fades towards the bottom. */
+    private fun drawGlassRim(canvas: Canvas, d: Drawable, size: Float, s: IconSpec, sheen: Boolean) {
+        val shape = if (s.shape == "system") "squircle" else s.shape
+        val path = IconShapes.path(shape, size, d as? AdaptiveIconDrawable)
+        if (sheen) {
+            val save = canvas.save()
+            canvas.clipPath(path)
+            canvas.drawRect(0f, 0f, size, size, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = android.graphics.LinearGradient(0f, 0f, 0f, size * 0.62f,
+                    Color.argb(85, 255, 255, 255), Color.argb(0, 255, 255, 255), android.graphics.Shader.TileMode.CLAMP)
+            })
+            canvas.drawRect(0f, size * 0.7f, size, size, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = android.graphics.LinearGradient(0f, size * 0.7f, 0f, size,
+                    Color.argb(0, 0, 0, 0), Color.argb(40, 0, 0, 0), android.graphics.Shader.TileMode.CLAMP)
+            })
+            canvas.restoreToCount(save)
+        }
+        canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = size * 0.028f
+            shader = android.graphics.LinearGradient(0f, 0f, size * 0.4f, size,
+                Color.argb(210, 255, 255, 255), Color.argb(40, 255, 255, 255), android.graphics.Shader.TileMode.CLAMP)
+        })
+    }
+
+    /** iOS 26 "Clear" icons: frosted see-through tile with a white glyph. */
+    private fun drawClear(canvas: Canvas, d: Drawable, size: Float, s: IconSpec) {
+        val shape = if (s.shape == "system") "squircle" else s.shape
+        val path = IconShapes.path(shape, size, d as? AdaptiveIconDrawable)
+        canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = android.graphics.LinearGradient(0f, 0f, 0f, size,
+                Color.argb(95, 255, 255, 255), Color.argb(45, 255, 255, 255), android.graphics.Shader.TileMode.CLAMP)
+        })
+        val save = canvas.save()
+        canvas.clipPath(path)
+        drawGlyph(canvas, d, size, Color.WHITE)
+        canvas.restoreToCount(save)
+        drawGlassRim(canvas, d, size, s, sheen = false)
     }
 
     private fun drawNeon(canvas: Canvas, d: Drawable, size: Float, s: IconSpec) {

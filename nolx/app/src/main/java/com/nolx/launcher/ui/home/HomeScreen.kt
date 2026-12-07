@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -47,6 +48,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nolx.launcher.data.AppEntry
+import com.nolx.launcher.data.BlockOps
 import com.nolx.launcher.data.BlockType
 import com.nolx.launcher.data.GestureConfig
 import com.nolx.launcher.data.HomeBlock
@@ -55,6 +57,7 @@ import com.nolx.launcher.system.AppLauncher
 import com.nolx.launcher.ui.LauncherState
 import com.nolx.launcher.ui.LocalLauncher
 import com.nolx.launcher.ui.drawer.AppDrawer
+import com.nolx.launcher.ui.drawer.CategoryFolder
 import com.nolx.launcher.ui.drawer.DrawerData
 import com.nolx.launcher.ui.theme.LocalNolxTheme
 import kotlin.math.abs
@@ -72,8 +75,9 @@ private sealed interface Phase {
 private fun Modifier.homeGestures(
     state: LauncherState,
     gestures: GestureConfig,
+    pagesMode: Boolean,
     onLongPress: (Offset) -> Unit,
-): Modifier = pointerInput(gestures) {
+): Modifier = pointerInput(gestures, pagesMode) {
     val slop = viewConfiguration.touchSlop
     val longPressMs = viewConfiguration.longPressTimeoutMillis
     val doubleTapMs = viewConfiguration.doubleTapTimeoutMillis
@@ -126,7 +130,12 @@ private fun Modifier.homeGestures(
             Phase.Moved -> {
                 val d = last.position - start
                 val vertical = abs(d.y) > abs(d.x)
-                if (vertical && d.y < 0 && gestures.swipeUp == "drawer") {
+                if (pagesMode && (!vertical || state.verticalLocked)) {
+                    // Sideways swipes turn pages; a scrolling page (App Library) keeps vertical swipes.
+                    do {
+                        val ev = awaitPointerEvent()
+                    } while (ev.changes.any { it.pressed })
+                } else if (vertical && d.y < 0 && gestures.swipeUp == "drawer") {
                     // Finger-following drawer.
                     val h = size.height.toFloat()
                     var p = (state.drawerNow - d.y / h).coerceIn(0f, 1f)
@@ -209,46 +218,35 @@ fun HomeScreen(
                     val s = 1f - 0.06f * progress
                     scaleX = s; scaleY = s
                 }
-                .homeGestures(state, settings.gestures) { pos ->
+                .homeGestures(state, settings.gestures, settings.pages.enabled) { pos ->
                     state.haptic(android.view.HapticFeedbackConstants.LONG_PRESS)
-                    val hit = state.blockBounds.entries.firstOrNull { it.value.contains(pos) }?.key
-                    val block = settings.homeBlocks.firstOrNull { it.id == hit && it.type != BlockType.SPACER }
+                    val active = if (settings.pages.enabled) state.activeBlockIds else null
+                    val hit = state.blockBounds.entries.firstOrNull { (id, r) -> r.contains(pos) && (active == null || id in active) }?.key
+                    val block = hit?.let { BlockOps.find(settings, it) }?.takeIf { it.type != BlockType.SPACER }
                     if (block != null) state.blockMenu = block else state.homeMenu = true
                 },
         ) {
-            Column(
-                Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)
-                    .padding(horizontal = settings.homePaddingDp.dp, vertical = 8.dp),
-            ) {
+            val banners: @Composable () -> Unit = {
                 if (!isDefault) DefaultBanner()
                 if (showSafeModeNote) SafeModeBanner()
-                val blocks = settings.homeBlocks.filter { it.enabled && (Edition.full || it.type != BlockType.MUSIC) }
-                if (blocks.none { it.type == BlockType.SPACER && it.heightDp == 0 }) {
-                    // Nothing flexible: content just stacks from the top.
-                }
-                for (b in blocks) {
-                    if (b.type == BlockType.SPACER && b.heightDp == 0) {
-                        Box(
-                            Modifier.weight(1f).fillMaxWidth()
-                                .onGloballyPositioned { state.blockBounds[b.id] = it.boundsInRoot() },
-                            contentAlignment = Alignment.Center,
-                        ) { SpacerLine(b) }
-                    } else {
-                        Box(
-                            Modifier.fillMaxWidth()
-                                .onGloballyPositioned { state.blockBounds[b.id] = it.boundsInRoot() }
-                                .then(if (b.type == BlockType.SPACER) Modifier.height(b.heightDp.dp) else Modifier),
-                            contentAlignment = when (b.align) {
-                                com.nolx.launcher.data.Align.START -> Alignment.TopStart
-                                com.nolx.launcher.data.Align.CENTER -> Alignment.TopCenter
-                                com.nolx.launcher.data.Align.END -> Alignment.TopEnd
-                            },
-                        ) {
-                            BlockContent(b, apps, settings)
-                        }
-                    }
+            }
+            if (settings.pages.enabled) {
+                PagedHome(settings, apps, drawerData, banners)
+            } else {
+                Column(
+                    Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)
+                        .padding(horizontal = settings.homePaddingDp.dp, vertical = 8.dp),
+                ) {
+                    banners()
+                    BlockList(settings.homeBlocks.filter { it.enabled && (Edition.full || it.type != BlockType.MUSIC) }, apps, settings)
                 }
             }
+        }
+
+        // App Library groups open as a pop-up over the home screen.
+        val folder = state.openFolder
+        if (folder != null && progress < 0.01f) {
+            CategoryFolder(state, folder, drawerData, settings.iconSize.dp, true)
         }
 
         // App drawer
@@ -263,11 +261,41 @@ fun HomeScreen(
             }
         }
 
+        if (settings.dynamicIsland) DynamicIsland(settings, apps)
+
         AppMenuOverlay(state, settings, apps)
         HomeMenuOverlay(state)
         BlockMenuOverlay(state)
         RenameDialog(state, settings)
         CategoryDialog(state, settings)
+    }
+}
+
+/** Blocks stacked top to bottom; flexible spacers share the free height. */
+@Composable
+fun ColumnScope.BlockList(blocks: List<HomeBlock>, apps: List<AppEntry>, settings: LauncherSettings) {
+    val state = LocalLauncher.current
+    for (b in blocks) {
+        if (b.type == BlockType.SPACER && b.heightDp == 0) {
+            Box(
+                Modifier.weight(1f).fillMaxWidth()
+                    .onGloballyPositioned { state.blockBounds[b.id] = it.boundsInRoot() },
+                contentAlignment = Alignment.Center,
+            ) { SpacerLine(b) }
+        } else {
+            Box(
+                Modifier.fillMaxWidth()
+                    .onGloballyPositioned { state.blockBounds[b.id] = it.boundsInRoot() }
+                    .then(if (b.type == BlockType.SPACER) Modifier.height(b.heightDp.dp) else Modifier),
+                contentAlignment = when (b.align) {
+                    com.nolx.launcher.data.Align.START -> Alignment.TopStart
+                    com.nolx.launcher.data.Align.CENTER -> Alignment.TopCenter
+                    com.nolx.launcher.data.Align.END -> Alignment.TopEnd
+                },
+            ) {
+                BlockContent(b, apps, settings)
+            }
+        }
     }
 }
 

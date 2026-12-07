@@ -22,16 +22,26 @@ data class DesignStyle(
     /** App drawer background opacity; lower lets the (blurred) wallpaper show through. */
     val drawerAlpha: Float = 0.92f,
     val blurDrawer: Boolean = false,
+    /** Sideways home pages; off for the dashboard-type styles. */
+    val pages: PagesConfig = PagesConfig(),
+    val dynamicIsland: Boolean = false,
+    val drawerRows: Int = 6,
 )
 
 object DesignStyles {
     val all = listOf(
         DesignStyle("neon", "Neon HUD", "Cyberpunk dashboard with live system stats", "neon", "hud",
             "themed", "squircle", 54, "pages", 4, true, 0.3f, "scanlines", "neon_grid"),
-        DesignStyle("island", "Island", "iPhone style: widget card, app grid, glass dock", "island", "island",
-            "original", "squircle", 60, "folders", 4, false, 0f, "none", "island_flow", drawerAlpha = 0.5f, blurDrawer = true),
+        DesignStyle("island", "iPhone", "Dynamic Island, swipe-able pages, Today view, App Library, glass dock", "island", "island",
+            "glass", "squircle", 60, "library", 4, false, 0f, "none", "island_flow", drawerAlpha = 0.45f, blurDrawer = true,
+            pages = PagesConfig(enabled = true, today = true, library = true, appPages = 2, columns = 4, rows = 6, indicator = "auto"),
+            dynamicIsland = true),
+        DesignStyle("oneui", "Galaxy", "Samsung One UI: big clock, home pages, dock and page dots", "oneui", "oneui",
+            "original", "squircle", 58, "pages", 4, true, 0.05f, "none", "oneui_bloom", drawerAlpha = 0.55f, blurDrawer = true,
+            pages = PagesConfig(enabled = true, today = false, library = false, appPages = 2, columns = 4, rows = 6, indicator = "dots")),
         DesignStyle("pixel", "Pixel", "Clean Material You, colours from the wallpaper", "you", "pixel",
-            "original", "circle", 56, "pages", 5, false, 0.05f, "none", "you_sage"),
+            "original", "circle", 56, "pages", 5, false, 0.05f, "none", "you_sage",
+            pages = PagesConfig(enabled = true, today = true, library = false, appPages = 1, columns = 5, rows = 5, indicator = "dots")),
         DesignStyle("dot", "Dot Matrix", "Black and white, dot type, one red dot", "dot", "dot",
             "mono", "circle", 52, "alphabet", 4, true, 0f, "none", "dot_grid"),
         DesignStyle("metro", "Metro", "Flat colour tiles and clean type", "metro", "metro",
@@ -64,9 +74,12 @@ object DesignStyles {
             iconShape = style.iconShape,
             iconSize = style.iconSize,
             homeBlocks = Presets.byId(preset),
+            todayBlocks = Presets.today(),
+            pages = style.pages.copy(removed = s.pages.removed),
+            dynamicIsland = style.dynamicIsland,
             drawer = s.drawer.copy(
-                layout = style.drawerLayout, columns = style.drawerColumns, searchAtBottom = style.searchAtBottom,
-                backgroundAlpha = style.drawerAlpha,
+                layout = style.drawerLayout, columns = style.drawerColumns, rows = style.drawerRows,
+                searchAtBottom = style.searchAtBottom, backgroundAlpha = style.drawerAlpha,
             ),
             blurDrawer = style.blurDrawer,
             wallpaperDim = style.wallpaperDim,

@@ -118,6 +118,7 @@ data class DrawerData(
     val hidden: List<AppEntry>,
     val suggestions: List<AppEntry>,
     val categoryOf: (AppEntry) -> String,
+    val usage: Map<String, Int> = emptyMap(),
 )
 
 private fun Modifier.pullDownToClose(state: LauncherState, heightPx: () -> Float): Modifier = pointerInput(Unit) {
@@ -195,7 +196,7 @@ fun AppDrawer(state: LauncherState, cfg: DrawerConfig, data: DrawerData, iconSiz
                     SearchResults(state, cfg, data, iconSize)
                 } else {
                     Column(Modifier.fillMaxSize()) {
-                        if (cfg.showSuggestions && data.suggestions.isNotEmpty() && cfg.layout != "list" && cfg.layout != "grid") {
+                        if (cfg.showSuggestions && data.suggestions.isNotEmpty() && cfg.layout !in setOf("list", "grid", "library")) {
                             Suggestions(data.suggestions, iconSize, cfg.showLabels)
                         }
                         Box(Modifier.weight(1f)) {
@@ -205,6 +206,7 @@ fun AppDrawer(state: LauncherState, cfg: DrawerConfig, data: DrawerData, iconSiz
                                 "alphabet" -> AlphabetLayout(data.apps, iconSize)
                                 "grid" -> GridLayout(data, iconSize, cfg)
                                 "list" -> ListLayout(data.apps)
+                                "library" -> AppLibrary(state, data, showSearch = false)
                                 else -> PagedApps(data.apps, cfg.columns, cfg.rows, iconSize, cfg.showLabels)
                             }
                         }
@@ -216,7 +218,7 @@ fun AppDrawer(state: LauncherState, cfg: DrawerConfig, data: DrawerData, iconSiz
         // Category folder popup
         val folder = state.openFolder
         if (folder != null && state.query.isBlank()) {
-            FolderPopup(state, folder, data.apps.filter { data.categoryOf(it) == folder }, iconSize, cfg)
+            CategoryFolder(state, folder, data, iconSize, cfg.showLabels)
         }
     }
 }
@@ -473,8 +475,15 @@ private fun FoldersLayout(state: LauncherState, data: DrawerData, iconSize: Dp, 
     }
 }
 
+/** Pop-up showing every app of a category (or an App Library group). */
 @Composable
-private fun FolderPopup(state: LauncherState, id: String, apps: List<AppEntry>, iconSize: Dp, cfg: DrawerConfig) {
+fun CategoryFolder(state: LauncherState, id: String, data: DrawerData, iconSize: Dp, showLabels: Boolean) {
+    val apps = remember(id, data) { Library.apps(id, data) }
+    FolderPopup(state, Library.title(id), apps, iconSize, showLabels)
+}
+
+@Composable
+private fun FolderPopup(state: LauncherState, title: String, apps: List<AppEntry>, iconSize: Dp, showLabels: Boolean) {
     val t = LocalNolxTheme.current
     Box(
         Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.7f))
@@ -491,12 +500,12 @@ private fun FolderPopup(state: LauncherState, id: String, apps: List<AppEntry>, 
         ) {
             Column {
                 Text(
-                    Categories.label(id).let { if (t.uppercaseLabels) it.uppercase() else it },
+                    title.let { if (t.uppercaseLabels) it.uppercase() else it },
                     color = t.accent, fontFamily = t.displayFont, fontSize = 20.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(start = 14.dp, bottom = 8.dp), style = TextStyle(shadow = t.glowShadow()),
                 )
                 Box(Modifier.fillMaxWidth().height((rows * (iconSize.value + 38)).dp + if (apps.size > 16) 28.dp else 0.dp)) {
-                    PagedApps(apps, cols, rows, iconSize, cfg.showLabels)
+                    PagedApps(apps, cols, rows, iconSize, showLabels)
                 }
             }
         }

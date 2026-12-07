@@ -11,6 +11,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.drawText
+import com.nolx.launcher.ui.components.frostColor
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -108,7 +115,7 @@ private fun timeInWords(h24: Int, m: Int): String {
 @Composable
 fun ClockBlock(block: HomeBlock) {
     val t = LocalNolxTheme.current
-    val needsSeconds = block.showSeconds || block.style == "analog" || block.style == "hud"
+    val needsSeconds = block.showSeconds || block.style == "analog" || block.style == "hud" || block.style == "pair"
     val now = rememberNow(if (needsSeconds) 1000L else 60_000L)
     val cal = remember(now) { Calendar.getInstance().apply { timeInMillis = now } }
     val h24 = cal.get(Calendar.HOUR_OF_DAY)
@@ -182,6 +189,44 @@ fun ClockBlock(block: HomeBlock) {
                 }
             }
         }
+        "pair" -> {
+            // iPhone home screen: a small Calendar widget and a small Clock widget side by side.
+            val loc = java.util.Locale.getDefault()
+            val alarm = rememberNextAlarm(now)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                SmallWidget(Modifier.weight(1f), block.panel) {
+                    Column(Modifier.fillMaxSize().padding(16.dp)) {
+                        Text(java.text.SimpleDateFormat("EEEE", loc).format(cal.time).uppercase(), color = Color(0xFFFF453A),
+                            fontFamily = t.bodyFont, fontWeight = FontWeight.SemiBold, fontSize = (12 * sc).sp, letterSpacing = 0.3.sp)
+                        Text(cal.get(Calendar.DAY_OF_MONTH).toString(), color = t.text, fontFamily = t.bodyFont,
+                            fontWeight = FontWeight.Normal, fontSize = (46 * sc).sp, lineHeight = (48 * sc).sp)
+                        Spacer(Modifier.weight(1f))
+                        Text(if (alarm != null) "Alarm" else "No events today", color = t.textDim, fontFamily = t.bodyFont,
+                            fontSize = (12 * sc).sp, lineHeight = (14 * sc).sp)
+                        if (alarm != null) Text(alarm, color = t.text, fontFamily = t.bodyFont, fontWeight = FontWeight.SemiBold, fontSize = (13 * sc).sp)
+                    }
+                }
+                SmallWidget(Modifier.weight(1f), block.panel) {
+                    Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) { IosClockFace(h24, m, s) }
+                }
+            }
+        }
+        "oneui" -> {
+            // Samsung One UI clock: big light digits, the date and the next alarm, centred.
+            val loc = java.util.Locale.getDefault()
+            val alarm = rememberNextAlarm(now)
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = block.align.horizontal()) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text("$hDisplay:${two(m)}", color = t.text, fontFamily = t.displayFont, fontWeight = FontWeight.Light,
+                        fontSize = (78 * sc).sp, lineHeight = (80 * sc).sp, style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = 0.25f), Offset(0f, 2f), 8f)))
+                    if (ampm.isNotEmpty()) Text(" ${ampm.lowercase()}", color = t.text, fontFamily = t.displayFont,
+                        fontSize = (18 * sc).sp, modifier = Modifier.padding(bottom = (16 * sc).dp))
+                }
+                Text(java.text.SimpleDateFormat("EEE, d MMMM", loc).format(cal.time), color = t.text, fontFamily = t.bodyFont,
+                    fontSize = (17 * sc).sp, textAlign = align, style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = 0.25f), Offset(0f, 1f), 6f)))
+                if (alarm != null) Text("⏰ $alarm", color = t.textDim, fontFamily = t.bodyFont, fontSize = (13 * sc).sp, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
         "analog" -> Box(Modifier.fillMaxWidth(), contentAlignment = when (block.align) {
             Align.START -> Alignment.CenterStart; Align.CENTER -> Alignment.Center; Align.END -> Alignment.CenterEnd
         }) { AnalogClock(h24, m, s, (180 * sc).dp.value) }
@@ -207,6 +252,75 @@ fun ClockBlock(block: HomeBlock) {
                 }
             }
         }
+    }
+}
+
+/** Square card like an iOS small widget (frosted, 22dp corners). */
+@Composable
+private fun SmallWidget(modifier: Modifier, panel: Boolean, content: @Composable () -> Unit) {
+    val t = LocalNolxTheme.current
+    val shape = RoundedCornerShape(24.dp)
+    Box(
+        modifier.aspectRatio(1f).clip(shape)
+            .then(if (panel) Modifier.background(frostColor(t)).border(0.5.dp, Color.White.copy(alpha = if (t.isLight) 0.5f else 0.14f), shape) else Modifier),
+    ) { content() }
+}
+
+/** The next alarm today or tomorrow, as "7:00 AM", or null. */
+@Composable
+private fun rememberNextAlarm(now: Long): String? {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    return remember(now / 60_000) {
+        try {
+            val am = ctx.getSystemService(android.app.AlarmManager::class.java)
+            val next = am?.nextAlarmClock?.triggerTime ?: return@remember null
+            if (next - now > 24 * 3600_000L) null
+            else java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(next))
+        } catch (_: Exception) {
+            null
+        }
+    }
+}
+
+/** iOS Clock widget face: dark dial, white numerals, orange second hand. */
+@Composable
+private fun IosClockFace(h: Int, m: Int, s: Int) {
+    val t = LocalNolxTheme.current
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val dial = if (t.isLight) Color.White else Color(0xFF1C1C1E)
+    val ink = if (t.isLight) Color.Black else Color.White
+    val orange = Color(0xFFFF9F0A)
+    Canvas(Modifier.fillMaxSize().aspectRatio(1f)) {
+        val r = size.minDimension / 2f
+        val c = Offset(size.width / 2, size.height / 2)
+        drawCircle(dial, r, c)
+        for (i in 0 until 60) {
+            val a = Math.toRadians(i * 6.0 - 90)
+            val major = i % 5 == 0
+            if (major) continue
+            drawLine(ink.copy(alpha = 0.35f),
+                Offset(c.x + r * 0.9f * cos(a).toFloat(), c.y + r * 0.9f * sin(a).toFloat()),
+                Offset(c.x + r * 0.95f * cos(a).toFloat(), c.y + r * 0.95f * sin(a).toFloat()),
+                strokeWidth = 0.8.dp.toPx())
+        }
+        val style = TextStyle(color = ink, fontSize = (r * 0.2f / density).sp, fontFamily = t.bodyFont, fontWeight = FontWeight.SemiBold)
+        for (n in 1..12) {
+            val a = Math.toRadians(n * 30.0 - 90)
+            val layout = measurer.measure(n.toString(), style)
+            val p = Offset(c.x + r * 0.76f * cos(a).toFloat(), c.y + r * 0.76f * sin(a).toFloat())
+            drawText(layout, topLeft = Offset(p.x - layout.size.width / 2f, p.y - layout.size.height / 2f))
+        }
+        fun hand(angleDeg: Double, len: Float, w: Float, color: Color, back: Float = 0f) {
+            val a = Math.toRadians(angleDeg - 90)
+            val from = Offset(c.x - back * cos(a).toFloat(), c.y - back * sin(a).toFloat())
+            drawLine(color, from, Offset(c.x + len * cos(a).toFloat(), c.y + len * sin(a).toFloat()), strokeWidth = w, cap = StrokeCap.Round)
+        }
+        hand((h % 12) * 30.0 + m * 0.5, r * 0.5f, r * 0.075f, ink)
+        hand(m * 6.0 + s * 0.1, r * 0.78f, r * 0.055f, ink)
+        drawCircle(ink, r * 0.07f, c)
+        hand(s * 6.0, r * 0.86f, r * 0.022f, orange, back = r * 0.16f)
+        drawCircle(orange, r * 0.045f, c)
+        drawCircle(dial, r * 0.018f, c)
     }
 }
 

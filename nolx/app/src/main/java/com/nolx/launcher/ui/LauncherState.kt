@@ -49,6 +49,15 @@ class LauncherState(private val context: Context, val scope: CoroutineScope) {
     /** Set when an icon handled a long-press, so the home screen doesn't also open its menu. */
     var childLongPressAt = 0L
 
+    /** Bumped when Home is pressed while already home, so paged home screens go back to the main page. */
+    var homeTick by mutableIntStateOf(0)
+
+    /** True while a home page that scrolls vertically (App Library) is showing: swipe up then scrolls instead of opening the drawer. */
+    var verticalLocked = false
+
+    /** Blocks on the home page currently showing (null = all), so a long-press never hits a block on another page. */
+    var activeBlockIds: Set<String>? = null
+
     val isDrawerOpen: Boolean get() = drawer.targetValue > 0.5f
 
     fun haptic(type: Int = HapticFeedbackConstants.CONTEXT_CLICK) {
@@ -103,7 +112,9 @@ class LauncherState(private val context: Context, val scope: CoroutineScope) {
         categoryApp = null
         homeMenu = false
         blockMenu = null
-        if (drawer.value > 0f || drawer.targetValue > 0f) closeDrawer()
+        val drawerWasOpen = drawer.value > 0f || drawer.targetValue > 0f
+        if (drawerWasOpen) closeDrawer()
+        if (openFolder != null) openFolder = null else if (!drawerWasOpen) homeTick++
     }
 
     fun launch(app: AppEntry, bounds: Rect? = null) {

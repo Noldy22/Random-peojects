@@ -16,6 +16,9 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -145,10 +148,70 @@ class UiSmokeTest {
         }
     }
 
+    private fun swipePage(forward: Boolean) {
+        compose.onRoot().performTouchInput {
+            if (forward) swipeLeft(startX = width * 0.9f, endX = width * 0.1f, durationMillis = 200)
+            else swipeRight(startX = width * 0.1f, endX = width * 0.9f, durationMillis = 200)
+        }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun homePagesRender() {
+        installFakeApps()
+        val iphone = com.nolx.launcher.data.DesignStyles.byId("island")!!
+        configure(com.nolx.launcher.data.DesignStyles.apply(LauncherSettings(), iphone).copy(wallpaperId = iphone.wallpaper))
+        var sc = launchHome()
+        shot("pages_iphone_main", iphone.wallpaper)
+        swipePage(forward = true)
+        shot("pages_iphone_apps1", iphone.wallpaper)
+        swipePage(forward = true)
+        swipePage(forward = true)
+        shot("pages_iphone_library", iphone.wallpaper)
+        compose.onAllNodesWithText("Recently Added").onFirst() // exists
+        swipePage(forward = false)
+        swipePage(forward = false)
+        swipePage(forward = false)
+        swipePage(forward = false)
+        shot("pages_iphone_today", iphone.wallpaper)
+        sc.close()
+
+        // Dynamic Island: torch, then music (compact and expanded)
+        sc = launchHome()
+        com.nolx.launcher.system.Flashlight.on.value = true
+        compose.mainClock.advanceTimeBy(1200)
+        shot("island_torch", iphone.wallpaper)
+        com.nolx.launcher.system.Flashlight.on.value = false
+        com.nolx.launcher.system.NotificationState.media.value = com.nolx.launcher.system.MediaInfo(
+            "com.spotify.music", "Blinding Lights", "The Weeknd", null, true, 200_000, 50_000, 0, 1f,
+        )
+        compose.mainClock.advanceTimeBy(1200)
+        shot("island_music", iphone.wallpaper)
+        compose.onRoot().performTouchInput { click(androidx.compose.ui.geometry.Offset(width / 2f, 48f)) }
+        compose.mainClock.advanceTimeBy(1200)
+        shot("island_music_expanded", iphone.wallpaper)
+        com.nolx.launcher.system.NotificationState.media.value = null
+        sc.close()
+
+        val galaxy = com.nolx.launcher.data.DesignStyles.byId("oneui")!!
+        configure(com.nolx.launcher.data.DesignStyles.apply(LauncherSettings(), galaxy).copy(wallpaperId = galaxy.wallpaper))
+        sc = launchHome()
+        shot("pages_galaxy_main", galaxy.wallpaper)
+        swipePage(forward = true)
+        shot("pages_galaxy_apps1", galaxy.wallpaper)
+        compose.onRoot().performTouchInput { swipeUp(startY = bottom * 0.75f, endY = top + 50f, durationMillis = 250) }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("pages_galaxy_drawer", galaxy.wallpaper)
+        sc.close()
+    }
+
     @Test
     fun everyDrawerLayoutOpens() {
         installFakeApps()
-        for (layout in listOf("pages", "folders", "tabs", "alphabet", "grid", "list")) {
+        for (layout in listOf("pages", "folders", "tabs", "alphabet", "grid", "list", "library")) {
             val base = LauncherSettings()
             configure(base.copy(themeId = if (layout == "tabs" || layout == "list") "glass" else "neon", drawer = base.drawer.copy(layout = layout)))
             val sc = launchHome()
@@ -188,12 +251,12 @@ class UiSmokeTest {
     fun settingsScreensRender() {
         installFakeApps()
         configure(LauncherSettings(themeId = "neon"))
-        val routes = listOf("main", "styles", "wallpapers", "look", "home", "add_block", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
+        val routes = listOf("main", "styles", "wallpapers", "look", "home", "pages", "today", "add_block", "add_block:today", "drawer", "gestures", "icons", "apps", "permissions", "backup", "about")
         for (r in routes) {
             val i = Intent(app, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_ROUTE, r)
             val sc = ActivityScenario.launch<SettingsActivity>(i)
             compose.waitForIdle()
-            if (r in setOf("main", "styles", "wallpapers", "look", "home", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
+            if (r in setOf("main", "styles", "wallpapers", "look", "home", "pages", "today", "drawer", "icons", "permissions", "gestures")) shot("settings_$r")
             sc.close()
         }
         // every block editor

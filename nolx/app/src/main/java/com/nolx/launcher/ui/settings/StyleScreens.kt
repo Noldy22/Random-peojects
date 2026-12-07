@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -91,6 +92,8 @@ fun StylePreview(style: DesignStyle, theme: NolxTheme, modifier: Modifier = Modi
             Column(Modifier.fillMaxSize().padding(horizontal = 9.dp, vertical = 12.dp)) {
                 fun icon(i: Int): Modifier = when (style.iconStyle) {
                     "original" -> Modifier.clip(shape).background(brandish[i % brandish.size])
+                    "glass" -> Modifier.clip(shape).background(brandish[i % brandish.size]).border(0.8.dp, Color.White.copy(alpha = 0.7f), shape)
+                    "clear" -> Modifier.clip(shape).background(Color.White.copy(alpha = 0.25f)).border(0.8.dp, Color.White.copy(alpha = 0.7f), shape)
                     "mono" -> Modifier.clip(shape).background(Color.White.copy(alpha = if (theme.isLight) 0.0f else 0.16f))
                         .border(1.dp, theme.text.copy(alpha = 0.7f), shape)
                     "neon" -> Modifier.clip(shape).border(1.2.dp, theme.accent, shape)
@@ -99,21 +102,31 @@ fun StylePreview(style: DesignStyle, theme: NolxTheme, modifier: Modifier = Modi
                 val time = "9:41"
                 when (style.preset) {
                     "island" -> {
-                        NPanel(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(8.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text("MON", color = theme.accent2, fontSize = 6.sp, fontWeight = FontWeight.Bold, fontFamily = theme.bodyFont)
-                                    Text("7", color = theme.text, fontSize = 16.sp, fontFamily = theme.displayFont)
-                                }
-                                Text(time, color = theme.text, fontSize = 14.sp, fontWeight = FontWeight.Bold, fontFamily = theme.displayFont)
+                        // Dynamic Island, two small widgets, then the app grid.
+                        Box(Modifier.align(Alignment.CenterHorizontally).size(30.dp, 9.dp).clip(RoundedCornerShape(50)).background(Color.Black))
+                        Spacer(Modifier.height(6.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Column(Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(frostColor(theme)).padding(5.dp)) {
+                                Text("MON", color = theme.accent2, fontSize = 5.sp, fontWeight = FontWeight.Bold, fontFamily = theme.bodyFont)
+                                Text("7", color = theme.text, fontSize = 14.sp, lineHeight = 14.sp, fontFamily = theme.displayFont)
+                            }
+                            Box(Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(frostColor(theme)).padding(5.dp)) {
+                                Box(Modifier.fillMaxSize().clip(CircleShape).background(Color(0xFF1C1C1E)))
                             }
                         }
-                        Spacer(Modifier.height(10.dp))
-                        repeat(4) { r ->
+                        Spacer(Modifier.height(8.dp))
+                        repeat(3) { r ->
                             Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                                 repeat(4) { c -> Box(Modifier.size(16.dp).then(icon(r * 4 + c))) }
                             }
                         }
+                    }
+                    "oneui" -> {
+                        Spacer(Modifier.height(14.dp))
+                        Text(time, color = theme.text, fontSize = 22.sp, fontWeight = FontWeight.Light, fontFamily = theme.displayFont,
+                            modifier = Modifier.align(Alignment.CenterHorizontally))
+                        Text("Mon, 7 December", color = theme.text, fontSize = 7.sp, fontFamily = theme.bodyFont,
+                            modifier = Modifier.align(Alignment.CenterHorizontally))
                     }
                     "metro" -> {
                         Text(time, color = theme.text, fontSize = 16.sp, fontFamily = theme.displayFont)
@@ -165,6 +178,18 @@ fun StylePreview(style: DesignStyle, theme: NolxTheme, modifier: Modifier = Modi
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                         repeat(5) { c -> Box(Modifier.size(15.dp).then(icon(c + 3))) }
                     }
+                }
+                if (style.preset == "oneui") {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        repeat(4) { c -> Box(Modifier.size(16.dp).then(icon(c + 4))) }
+                    }
+                    Box(Modifier.fillMaxWidth().padding(vertical = 3.dp).height(13.dp).clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.85f)))
+                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.Center) {
+                        repeat(3) { i -> Box(Modifier.padding(horizontal = 2.dp).size(3.dp).clip(CircleShape).background(theme.text.copy(alpha = if (i == 0) 1f else 0.4f))) }
+                    }
+                }
+                if (style.preset == "island") {
+                    Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp).size(28.dp, 8.dp).clip(RoundedCornerShape(50)).background(frostColor(theme)))
                 }
                 if (style.preset != "metro") {
                     val dockMod = when (style.preset) {
@@ -251,9 +276,9 @@ fun StylesScreen(settings: LauncherSettings, nav: Nav) {
 fun applyStyle(ctx: android.content.Context, settings: LauncherSettings, style: DesignStyle, withWallpaper: Boolean) {
     val repo = ctx.nolx.settings
     repo.backupCurrent()
-    settings.homeBlocks.filter { it.type == BlockType.WIDGET }.forEach { Widgets.delete(ctx, it.widgetId) }
+    (settings.homeBlocks + settings.todayBlocks).filter { it.type == BlockType.WIDGET }.forEach { Widgets.delete(ctx, it.widgetId) }
     repo.update { DesignStyles.apply(it, style) }
-    if (withWallpaper) Wallpapers.apply(ctx, style.wallpaper, settings.wallpaperLock)
+    if (withWallpaper) Wallpapers.apply(ctx, style.wallpaper, Wallpapers.lockWanted(settings))
 }
 
 @Composable
@@ -267,7 +292,18 @@ fun WallpapersScreen(settings: LauncherSettings, nav: Nav) {
                 repo.update { it.copy(wallpaperAuto = on) }
             }
         }
-        item { SwitchRow("Lock screen too", "Also use NOLX wallpapers on the lock screen", settings.wallpaperLock) { on -> repo.update { it.copy(wallpaperLock = on) } } }
+        item {
+            SwitchRow(
+                "Lock screen matches", "Put the same wallpaper on the lock screen. The Pixel lock screen clock takes its colours from it",
+                Wallpapers.lockWanted(settings),
+            ) { on -> repo.update { it.copy(lockMatch = on, wallpaperLock = false) } }
+        }
+        val current = Wallpapers.byId(settings.wallpaperId)
+        if (current != null && settings.lockWallpaperId != current.id) item {
+            NavRow(Icons.Rounded.Lock, "Put ${current.name} on the lock screen now", "Your lock screen doesn't match the home screen yet") {
+                Wallpapers.apply(ctx, current.id, lockToo = true, home = false)
+            }
+        }
         item { NavRow(Icons.Rounded.Image, "Use my own picture", "Opens Android's wallpaper picker") { Actions.runSystem(ctx, "wallpaper") } }
         val order = listOf(settings.themeId) + Themes.ids.filter { it != settings.themeId }
         for (themeId in order) {
@@ -279,7 +315,7 @@ fun WallpapersScreen(settings: LauncherSettings, nav: Nav) {
                     for (wp in list) {
                         val thumb = rememberThumb(wp.id)
                         val selected = settings.wallpaperId == wp.id
-                        Column(Modifier.weight(1f).clickable { Wallpapers.apply(ctx, wp.id, settings.wallpaperLock) }) {
+                        Column(Modifier.weight(1f).clickable { Wallpapers.apply(ctx, wp.id, Wallpapers.lockWanted(settings)) }) {
                             Box(
                                 Modifier.fillMaxWidth().aspectRatio(9f / 20f).clip(RoundedCornerShape(16.dp))
                                     .border(if (selected) 3.dp else 1.dp, if (selected) t.accent else Color.White.copy(alpha = 0.15f), RoundedCornerShape(16.dp)),

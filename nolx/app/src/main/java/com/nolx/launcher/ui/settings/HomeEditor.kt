@@ -95,27 +95,33 @@ private fun blockSummary(b: HomeBlock): String {
 }
 
 @Composable
-fun HomeEditorScreen(settings: LauncherSettings, nav: Nav) {
+fun HomeEditorScreen(settings: LauncherSettings, nav: Nav, today: Boolean = false) {
     val ctx = LocalContext.current
     val t = LocalNolxTheme.current
     val repo = ctx.nolx.settings
     var presetDialog by remember { mutableStateOf(false) }
     SettingsScaffold(
-        "Home screen", nav.pop,
-        actions = { TextButton({ presetDialog = true }) { Text("Presets") } },
+        if (today) "Today page" else "Home screen", nav.pop,
+        actions = { if (!today) TextButton({ presetDialog = true }) { Text("Presets") } },
         floating = {
             ExtendedFloatingActionButton(
-                onClick = { nav.push("add_block") },
+                onClick = { nav.push(if (today) "add_block:today" else "add_block") },
                 icon = { Icon(Icons.Rounded.Add, null) },
                 text = { Text("Add block") },
             )
         },
     ) {
         item {
-            InfoText("Your home screen is a stack of blocks. Turn them on or off, move them, tap one to customise it. " +
-                "Flexible spacers push blocks apart, e.g. a clock at the top and the dock at the bottom. Tip: long-press any block on the home screen too.")
+            InfoText(
+                if (today) "The Today page sits left of your main home page, like the iPhone's Today view. Fill it with widgets and blocks."
+                else "Your home screen is a stack of blocks. Turn them on or off, move them, tap one to customise it. " +
+                    "Flexible spacers push blocks apart, e.g. a clock at the top and the dock at the bottom. Tip: long-press any block on the home screen too.",
+            )
         }
-        val list = settings.homeBlocks
+        if (!today) item {
+            NavRow(Icons.Rounded.ViewCarousel, "Home pages", if (settings.pages.enabled) "On · swipe sideways between pages" else "Off · one home page") { nav.push("pages") }
+        }
+        val list = if (today) settings.todayBlocks else settings.homeBlocks
         itemsIndexed(list, key = { _, b -> b.id }) { i, b ->
             Card(Modifier.alpha(if (b.enabled) 1f else 0.5f)) {
                 Row(
@@ -128,10 +134,10 @@ fun HomeEditorScreen(settings: LauncherSettings, nav: Nav) {
                         Text(b.type.label, color = t.text, fontFamily = t.bodyFont, fontSize = 15.sp)
                         Text(blockSummary(b), color = t.textDim, fontFamily = t.bodyFont, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    IconButton({ repo.update { BlockOps.moveTo(it, i, i - 1) } }, enabled = i > 0) {
+                    IconButton({ repo.update { BlockOps.moveTo(it, i, i - 1, today) } }, enabled = i > 0) {
                         Icon(Icons.Rounded.KeyboardArrowUp, "Move up", tint = if (i > 0) t.text else t.textDim.copy(alpha = 0.3f))
                     }
-                    IconButton({ repo.update { BlockOps.moveTo(it, i, i + 1) } }, enabled = i < list.size - 1) {
+                    IconButton({ repo.update { BlockOps.moveTo(it, i, i + 1, today) } }, enabled = i < list.size - 1) {
                         Icon(Icons.Rounded.KeyboardArrowDown, "Move down", tint = if (i < list.size - 1) t.text else t.textDim.copy(alpha = 0.3f))
                     }
                     Switch(b.enabled, { on -> repo.update { BlockOps.replace(it, b.copy(enabled = on)) } }, modifier = Modifier.padding(end = 6.dp))
@@ -166,17 +172,17 @@ fun HomeEditorScreen(settings: LauncherSettings, nav: Nav) {
 }
 
 @Composable
-fun AddBlockScreen(nav: Nav) {
+fun AddBlockScreen(nav: Nav, today: Boolean = false) {
     val ctx = LocalContext.current
     val repo = ctx.nolx.settings
     SettingsScaffold("Add a block", nav.pop) {
         items(BlockType.entries.filter { Edition.full || it != BlockType.MUSIC }) { type ->
             NavRow(blockIcon(type), type.label, type.description) {
                 if (type == BlockType.WIDGET) {
-                    nav.replace("widget:new")
+                    nav.replace(if (today) "widget:today" else "widget:new")
                 } else {
                     val b = BlockOps.newBlock(type)
-                    repo.update { BlockOps.add(it, b) }
+                    repo.update { BlockOps.add(it, b, today) }
                     nav.replace("block:${b.id}")
                 }
             }
@@ -188,12 +194,12 @@ fun AddBlockScreen(nav: Nav) {
 fun BlockEditorScreen(settings: LauncherSettings, id: String, nav: Nav) {
     val ctx = LocalContext.current
     val repo = ctx.nolx.settings
-    val b = settings.homeBlocks.firstOrNull { it.id == id }
+    val b = BlockOps.find(settings, id)
     if (b == null) {
         SettingsScaffold("Block", nav.pop) { item { InfoText("This block was removed.") } }
         return
     }
-    fun upd(f: (HomeBlock) -> HomeBlock) = repo.update { s -> s.homeBlocks.firstOrNull { it.id == id }?.let { BlockOps.replace(s, f(it)) } ?: s }
+    fun upd(f: (HomeBlock) -> HomeBlock) = repo.update { s -> BlockOps.find(s, id)?.let { BlockOps.replace(s, f(it)) } ?: s }
     var confirmRemove by remember { mutableStateOf(false) }
 
     SettingsScaffold(b.type.label, nav.pop) {
@@ -257,6 +263,9 @@ fun BlockEditorScreen(settings: LauncherSettings, id: String, nav: Nav) {
             }
             else -> Unit
         }
+        if (settings.pages.enabled && !BlockOps.isToday(settings, id)) item {
+            SwitchRow("Keep on every page", "With home pages on: stays at the bottom of every page, like the dock", b.pinned) { on -> upd { it.copy(pinned = on) } }
+        }
         section("Position")
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -301,7 +310,7 @@ fun TextFieldRow(label: String, value: String, singleLine: Boolean, onDone: (Str
 fun PickAppsScreen(settings: LauncherSettings, apps: List<AppEntry>, blockId: String, nav: Nav) {
     val ctx = LocalContext.current
     val t = LocalNolxTheme.current
-    val b = settings.homeBlocks.firstOrNull { it.id == blockId } ?: run { nav.pop(); return }
+    val b = BlockOps.find(settings, blockId) ?: run { nav.pop(); return }
     val initial = remember(blockId) {
         b.apps.ifEmpty { defaultApps(apps, if (b.type == BlockType.DOCK) b.columns else b.columns * 2).map { it.key } }
     }
@@ -355,7 +364,7 @@ fun PickAppsScreen(settings: LauncherSettings, apps: List<AppEntry>, blockId: St
 fun PickActionsScreen(settings: LauncherSettings, blockId: String, nav: Nav) {
     val ctx = LocalContext.current
     val t = LocalNolxTheme.current
-    val b = settings.homeBlocks.firstOrNull { it.id == blockId } ?: run { nav.pop(); return }
+    val b = BlockOps.find(settings, blockId) ?: run { nav.pop(); return }
     val chosen = remember(blockId) { mutableStateListOf<String>().apply { addAll(b.actions) } }
     SettingsScaffold(
         "Quick buttons", nav.pop,

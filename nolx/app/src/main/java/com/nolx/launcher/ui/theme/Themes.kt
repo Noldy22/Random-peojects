@@ -153,6 +153,13 @@ object Themes {
         displayFont = Fonts.inter, bodyFont = Fonts.inter, corner = 24.dp, panel = PanelStyle.FROST,
         glow = false, uppercaseLabels = false, defaultEffect = "none",
     )
+    val oneui = NolxTheme(
+        id = "oneui", name = "One UI", tagline = "Samsung style: big clock, soft frosted cards, blue accents",
+        background = Color(0xFF000000), surface = Color(0x40FFFFFF), accent = Color(0xFF3E91FF), accent2 = Color(0xFF4CD964),
+        text = Color(0xFFFFFFFF), textDim = Color(0xCCF2F2F2), isLight = false,
+        displayFont = FontFamily.SansSerif, bodyFont = FontFamily.SansSerif, corner = 26.dp, panel = PanelStyle.FROST,
+        glow = false, uppercaseLabels = false, defaultEffect = "none",
+    )
     val dot = NolxTheme(
         id = "dot", name = "Dot Matrix", tagline = "Black, white and one red dot. Pixel-dot type",
         background = Color(0xFF000000), surface = Color(0xFF0E0E0E), accent = Color(0xFFFF2B2B), accent2 = Color(0xFFFFFFFF),
@@ -188,11 +195,12 @@ object Themes {
         }
     }
 
-    val ids = listOf("neon", "island", "you", "dot", "metro", "tactical", "glass", "synth", "crimson", "mono", "paper")
+    val ids = listOf("neon", "island", "oneui", "you", "dot", "metro", "tactical", "glass", "synth", "crimson", "mono", "paper")
 
     fun byId(id: String, context: Context): NolxTheme = when (id) {
         "tactical" -> tactical
         "island" -> island
+        "oneui" -> oneui
         "dot" -> dot
         "metro" -> metro
         "glass" -> glass

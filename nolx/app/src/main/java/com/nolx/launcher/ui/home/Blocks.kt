@@ -10,6 +10,7 @@ import com.nolx.launcher.data.Edition
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -67,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nolx.launcher.data.Align
+import com.nolx.launcher.data.BlockType
 import com.nolx.launcher.data.AppEntry
 import com.nolx.launcher.data.HomeBlock
 import com.nolx.launcher.system.Actions
@@ -111,6 +113,30 @@ fun defaultApps(apps: List<AppEntry>, count: Int, skip: Set<String> = emptySet()
     return out
 }
 
+/** How many apps a favourites block shows. */
+fun favoritesCount(block: HomeBlock): Int {
+    val cols = block.columns.coerceIn(1, 7)
+    val rows = block.rows.coerceIn(1, 8)
+    return when (block.style) {
+        "list" -> 6
+        "metro" -> metroCount(rows)
+        "tiles" -> rows * 2
+        else -> cols * rows
+    }
+}
+
+/** Keys of the apps on the main home page (docks and favourites), resolved the same way the blocks do. */
+fun homeAppKeys(blocks: List<HomeBlock>, apps: List<AppEntry>): Set<String> {
+    val on = blocks.filter { it.enabled }
+    val dock = on.filter { it.type == BlockType.DOCK }.flatMap { d ->
+        if (d.apps.isEmpty()) defaultApps(apps, d.columns.coerceIn(2, 7)).map { it.key } else d.apps
+    }.toSet()
+    val fav = on.filter { it.type == BlockType.FAVORITES }.flatMap { f ->
+        if (f.apps.isEmpty()) defaultApps(apps, favoritesCount(f), dock).map { it.key } else f.apps
+    }
+    return dock + fav
+}
+
 @Composable
 fun resolveApps(block: HomeBlock, apps: List<AppEntry>, count: Int, skip: Set<String> = emptySet()): List<AppEntry> =
     remember(block.apps, apps, count, skip) {
@@ -145,14 +171,22 @@ fun SearchBlock(block: HomeBlock) {
             )
         }
         "island" -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            // Like iOS: the Search pill turns into page dots while you swipe between pages.
+            val pages = LocalHomePages.current
+            val dots = pages != null && pages.dotCount > 1 && pages.showDots
             Row(
                 Modifier.clip(RoundedCornerShape(50)).background(frostColor(t)).then(click)
+                    .animateContentSize()
                     .padding(horizontal = 16.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Rounded.Search, null, tint = t.text, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("Search", color = t.text, fontFamily = t.bodyFont, fontSize = (15 * block.scale).sp)
+                if (dots) {
+                    Box(Modifier.height((15 * block.scale).sp.value.dp + 4.dp), contentAlignment = Alignment.Center) { PageDotsRow(pages!!, small = true) }
+                } else {
+                    Icon(Icons.Rounded.Search, null, tint = t.text, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Search", color = t.text, fontFamily = t.bodyFont, fontSize = (15 * block.scale).sp)
+                }
             }
         }
         "material" -> Row(
@@ -393,13 +427,7 @@ fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp, skip: S
     val labels = LocalLabels.current
     val cols = block.columns.coerceIn(1, 7)
     val rows = block.rows.coerceIn(1, 8)
-    val count = when (block.style) {
-        "list" -> 6
-        "metro" -> metroCount(rows)
-        "tiles" -> rows * 2
-        else -> cols * rows
-    }
-    val list = resolveApps(block, apps, count, skip)
+    val list = resolveApps(block, apps, favoritesCount(block), skip)
     when (block.style) {
         "list" -> Column(Modifier.fillMaxWidth(), horizontalAlignment = block.align.horizontal(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             for (a in list) {

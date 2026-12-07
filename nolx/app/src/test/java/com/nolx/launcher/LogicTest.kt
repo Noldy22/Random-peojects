@@ -71,4 +71,39 @@ class LogicTest {
         assertTrue(s.homeBlocks.none { it.id == clock.id })
         for ((id, _) in Presets.names) assertTrue(Presets.byId(id).isNotEmpty())
     }
+
+    @Test
+    fun todayBlocksEditByIdAndStayApart() {
+        val s0 = LauncherSettings(homeBlocks = Presets.island(), todayBlocks = Presets.today())
+        val note = BlockOps.newBlock(BlockType.NOTE)
+        val s1 = BlockOps.add(s0, note, today = true)
+        assertTrue(s1.todayBlocks.any { it.id == note.id })
+        assertTrue(s1.homeBlocks.none { it.id == note.id })
+        assertTrue(BlockOps.isToday(s1, note.id))
+        val s2 = BlockOps.replace(s1, note.copy(text = "hi"))
+        assertEquals("hi", BlockOps.find(s2, note.id)?.text)
+        val s3 = BlockOps.remove(s2, note.id)
+        assertNull(BlockOps.find(s3, note.id))
+        // New main-page blocks go above the pinned footer when pages are on.
+        val paged = s0.copy(pages = s0.pages.copy(enabled = true))
+        val clock = BlockOps.newBlock(BlockType.CLOCK)
+        val s4 = BlockOps.add(paged, clock)
+        val firstPinned = s4.homeBlocks.indexOfFirst { it.pinned }
+        assertTrue(s4.homeBlocks.indexOfFirst { it.id == clock.id } < firstPinned)
+    }
+
+    @Test
+    fun oldSettingsGetPagesAndLockDefaults() {
+        // A v1.3 backup has none of the new fields.
+        val raw = """{"themeId":"island","wallpaperLock":false,"homeBlocks":[]}"""
+        val s = SettingsRepository.decode(raw)
+        assertNotNull(s)
+        assertTrue(s!!.lockMatch)
+        assertTrue(!s.pages.enabled)
+        assertTrue(s.todayBlocks.isNotEmpty())
+        val bad = SettingsRepository.decode("""{"pages":{"enabled":true,"columns":40,"rows":-3,"appPages":99}}""")!!
+        assertEquals(6, bad.pages.columns)
+        assertEquals(3, bad.pages.rows)
+        assertEquals(8, bad.pages.appPages)
+    }
 }

@@ -114,12 +114,18 @@ fun LauncherSettings.sanitized(): LauncherSettings = copy(
         rows = drawer.rows.coerceIn(3, 9),
         backgroundAlpha = drawer.backgroundAlpha.coerceIn(0f, 1f),
     ),
-    homeBlocks = homeBlocks.map {
-        it.copy(
-            columns = it.columns.coerceIn(1, 7),
-            rows = it.rows.coerceIn(1, 8),
-            scale = it.scale.coerceIn(0.5f, 2.5f),
-            heightDp = it.heightDp.coerceIn(0, 600),
-        )
-    }.distinctBy { it.id },
+    pages = pages.copy(
+        appPages = pages.appPages.coerceIn(0, 8),
+        columns = pages.columns.coerceIn(3, 6),
+        rows = pages.rows.coerceIn(3, 8),
+    ),
+    homeBlocks = homeBlocks.map { it.clamped() }.distinctBy { it.id },
+    todayBlocks = todayBlocks.map { it.clamped() }.distinctBy { it.id }.filter { b -> homeBlocks.none { it.id == b.id } },
+)
+
+private fun HomeBlock.clamped() = copy(
+    columns = columns.coerceIn(1, 7),
+    rows = rows.coerceIn(1, 8),
+    scale = scale.coerceIn(0.5f, 2.5f),
+    heightDp = heightDp.coerceIn(0, 600),
 )

@@ -90,6 +90,8 @@ class MainActivity : ComponentActivity() {
                 )
             }
             LaunchedEffect(allApps, gen) { app.icons.prewarm(allApps) }
+            // Older versions never touched the lock screen: match it to the home wallpaper once.
+            LaunchedEffect(Unit) { com.nolx.launcher.data.Wallpapers.syncLock(ctx) }
 
             LaunchedEffect(settings.showStatusBar, theme.isLight) { applySystemBars(settings, theme.isLight) }
             LaunchedEffect(settings.allowRotation) {
@@ -138,6 +140,7 @@ class MainActivity : ComponentActivity() {
             hidden = all.filter { it.key in s.hiddenApps },
             suggestions = suggestions,
             categoryOf = { a -> s.categoryOverrides[a.key] ?: a.category },
+            usage = usage,
         )
     }
 

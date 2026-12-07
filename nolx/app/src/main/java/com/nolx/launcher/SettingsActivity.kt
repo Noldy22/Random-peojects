@@ -45,6 +45,7 @@ import com.nolx.launcher.ui.settings.BlockEditorScreen
 import com.nolx.launcher.ui.settings.DrawerScreen
 import com.nolx.launcher.ui.settings.GesturesScreen
 import com.nolx.launcher.ui.settings.HomeEditorScreen
+import com.nolx.launcher.ui.settings.PagesScreen
 import com.nolx.launcher.ui.settings.IconsScreen
 import com.nolx.launcher.ui.settings.LookScreen
 import com.nolx.launcher.ui.settings.MainScreen
@@ -137,7 +138,9 @@ class SettingsActivity : ComponentActivity() {
                             "styles" -> StylesScreen(settings, nav)
                             "wallpapers" -> WallpapersScreen(settings, nav)
                             "home" -> HomeEditorScreen(settings, nav)
-                            "add_block" -> AddBlockScreen(nav)
+                            "today" -> HomeEditorScreen(settings, nav, today = true)
+                            "pages" -> PagesScreen(settings, nav)
+                            "add_block" -> AddBlockScreen(nav, today = arg == "today")
                             "block" -> BlockEditorScreen(settings, arg, nav)
                             "pick_apps" -> PickAppsScreen(settings, apps, arg, nav)
                             "pick_actions" -> PickActionsScreen(settings, arg, nav)
@@ -224,12 +227,12 @@ class SettingsActivity : ComponentActivity() {
         val height = Widgets.defaultHeightDp(this, id)
         val provider = Widgets.info(this, id)?.provider?.let { Widgets.providerKey(it) } ?: ""
         repo.update { s ->
-            val existing = s.homeBlocks.firstOrNull { it.id == target && it.type == BlockType.WIDGET }
+            val existing = BlockOps.find(s, target)?.takeIf { it.type == BlockType.WIDGET }
             if (existing != null) {
                 Widgets.delete(this, existing.widgetId)
                 BlockOps.replace(s, existing.copy(widgetId = id, widgetProvider = provider, heightDp = height))
             } else {
-                BlockOps.add(s, HomeBlock(type = BlockType.WIDGET, style = "plain", widgetId = id, widgetProvider = provider, heightDp = height))
+                BlockOps.add(s, HomeBlock(type = BlockType.WIDGET, style = "plain", widgetId = id, widgetProvider = provider, heightDp = height), today = target == "today")
             }
         }
         pendingWidgetId = -1

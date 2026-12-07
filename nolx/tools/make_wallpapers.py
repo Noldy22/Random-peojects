@@ -501,7 +501,55 @@ def paper_circle():
     return grain(img, 2.0)
 
 
+def petal(img, cx, cy, rx, ry, angle, color, fill=0.55, rim=0.45, light=(0.0, -1.0)):
+    """Translucent rotated ellipse with a lit gradient and a bright rim (One UI style 'bloom' petals)."""
+    a = math.radians(angle)
+    x = (U - cx) * W
+    y = (V - cy) * H
+    xr = (x * math.cos(a) + y * math.sin(a)) / (rx * W)
+    yr = (-x * math.sin(a) + y * math.cos(a)) / (ry * W)
+    d = np.sqrt(xr ** 2 + yr ** 2)
+    inside = np.clip((1 - d) / 0.04, 0, 1)
+    # light from one side, darker away from it
+    shade = np.clip(0.55 + 0.45 * (xr * light[0] + yr * light[1]), 0.15, 1.0)
+    alpha = (inside * fill * (0.55 + 0.45 * shade))[..., None]
+    col = hexc(color)
+    img = img * (1 - alpha) + (col * (0.6 + 0.6 * shade[..., None])) * alpha
+    img += (np.exp(-((d - 1) / 0.012) ** 2) * rim)[..., None] * (col * 0.5 + 128)
+    return img
+
+
+def oneui_bloom():
+    img = vgrad((0, "#050a24"), (0.55, "#0c1446"), (1, "#05061a"))
+    img = glow(img, 0.5, 0.62, 0.7, "#2b3cff", 0.35)
+    for (cx, cy, rx, ry, ang, col) in [
+        (0.30, 0.66, 0.62, 0.20, -28, "#3d6bff"), (0.72, 0.60, 0.58, 0.18, 34, "#8a4dff"),
+        (0.50, 0.76, 0.66, 0.17, 6, "#ff6fa8"), (0.42, 0.55, 0.40, 0.13, -62, "#4fd2ff"),
+        (0.62, 0.84, 0.48, 0.12, -14, "#ffb36b"),
+    ]:
+        img = petal(img, cx, cy, rx, ry, ang, col)
+    img = glow(img, 0.5, 0.68, 0.18, "#ffffff", 0.18)
+    return vignette(grain(img, 1.3), 0.35)
+
+
+def oneui_wave():
+    img = vgrad((0, "#06223f"), (0.5, "#0a4a7a"), (1, "#03111f"))
+    for k, (col, y0, amp, ph) in enumerate([
+        ("#38c6ff", 0.58, 0.07, 0.3), ("#2a7bff", 0.66, 0.08, 1.7), ("#7af0e0", 0.74, 0.06, 3.1), ("#1f4fd8", 0.82, 0.07, 4.4),
+    ]):
+        edge = y0 + amp * np.sin(U * math.pi * 1.3 + ph) + 0.02 * np.sin(U * math.pi * 4.2 + ph)
+        below = np.clip((V - edge) / 0.006, 0, 1)
+        depth = np.clip((V - edge) / 0.25, 0, 1)
+        sheet = hexc(col) * (1 - 0.65 * depth[..., None])
+        a = (below * 0.78)[..., None]
+        img = img * (1 - a) + sheet * a
+        img += (np.exp(-((V - edge) / 0.004) ** 2) * 0.55)[..., None] * 255
+    img = glow(img, 0.75, 0.2, 0.5, "#4fb6ff", 0.25)
+    return vignette(grain(img, 1.2), 0.3)
+
+
 ALL = {
+    "oneui_bloom": oneui_bloom, "oneui_wave": oneui_wave,
     "neon_grid": neon_grid, "neon_rings": neon_rings,
     "island_flow": island_flow, "island_dusk": island_dusk, "island_ocean": island_ocean,
     "you_sage": you_sage, "you_coral": you_coral,

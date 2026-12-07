@@ -54,8 +54,9 @@ Complete looks that switch the theme, home layout, icons, app drawer and wallpap
 | Style | Look |
 |---|---|
 | Neon HUD | Cyberpunk dashboard with live system stats |
-| Island | iPhone style: date/time widget card, 4×4 app grid, small search pill, frosted glass dock, App Library-style folders |
-| Pixel | Material You: date at a glance, app row, dock, search bar with mic |
+| iPhone | Dynamic Island around the camera, Calendar and Clock widgets, 4-wide app grid with Liquid Glass icons, sideways pages (Today view on the left, pages of apps, App Library on the right), a Search pill that turns into page dots while you swipe, and a frosted dock |
+| Galaxy | Samsung One UI: big light clock and date, a row of apps, Google-style search bar, page dots, a dock on every page, sideways app pages, and a frosted app drawer with search at the bottom |
+| Pixel | Material You: date at a glance, app row, dock, search bar with mic, sideways pages |
 | Dot Matrix | Black and white, dot-matrix clock, text app list, one red dot |
 | Metro | Flat colour tiles in big and small sizes |
 | Tactical | Amber military display with brackets |
@@ -66,19 +67,31 @@ Complete looks that switch the theme, home layout, icons, app drawer and wallpap
 | Light | Bright paper look with black type |
 
 **Wallpapers** (NOLX settings, then **Wallpapers**)
-- 23 wallpapers drawn for NOLX, two or three for each theme, at the Pixel 9 Pro's full resolution.
+- 25 wallpapers drawn for NOLX, two or three for each theme, at the Pixel 9 Pro's full resolution.
 - With **Match wallpaper to theme** on (the default), changing the theme or style also changes the wallpaper. Turn it off to keep your own.
-- Optionally set them on the lock screen too, or use your own picture.
+- **Lock screen matches** (on by default) puts the same wallpaper on the lock screen. The Pixel's lock screen clock then takes its colours from it. Android doesn't let any app change the lock screen clock or layout itself, so the wallpaper is the part a launcher can match.
+- After updating from v1.3, NOLX copies your current NOLX wallpaper to the lock screen once by itself.
+
+**Home pages** (NOLX settings, then **Home pages**)
+- Swipe sideways between home pages before swiping up for all apps. On by default in the iPhone, Galaxy and Pixel styles, and available in every style.
+- Pages: an optional **Today** page on the left for widgets, your main page, up to 8 pages filled with the rest of your apps (most used, A–Z or newest first), and an optional iPhone-style **App Library** at the end.
+- Any block can be kept on every page (like the dock or search pill) with **Keep on every page**.
+- Long-press an app on a page and choose **Remove from home pages** to keep it in the drawer only.
+- Pressing Home takes you back to the main page.
+
+**Dynamic Island** (NOLX settings, then **Look**)
+- A black pill around the front camera, like the iPhone's. It grows to show music with album art and sound bars (Full), "Charging" with the battery level when you plug in, and the torch. Tap it to expand: music gets play, pause and skip.
+- It shows on the home screen and in the app drawer. Showing it over other apps would need the accessibility permission, which Play Protect blocks for sideloaded apps.
 
 
 **Look**
-- 8 themes: Neon Cyberpunk, Tactical HUD, Frosted Glass, Retro Wave, Crimson Carbon, Minimal Mono, Minimal Light, and Material You (colours from your wallpaper).
+- 12 themes: Neon Cyberpunk, Island (iPhone), One UI (Samsung), Dot Matrix, Metro Tiles, Tactical HUD, Frosted Glass, Retro Wave, Crimson Carbon, Minimal Mono, Minimal Light, and Material You (colours from your wallpaper).
 - Any accent colour, a choice of fonts, wallpaper dimming, and animated backgrounds: scanlines, grid, aurora, particles, rain.
 - UI scale and screen margins.
 
 **Home screen**
-- Built from blocks you can add, remove, reorder and style: clock (7 styles, including analog, words and 7-segment), date, greeting, search bar, system stats, music (Full), favourites, quick actions, note, any Android widget, dock, and spacers.
-- 5 starting presets: HUD, Minimal, Classic, Focus, Music.
+- Built from blocks you can add, remove, reorder and style: clock (10 styles, including analog, words, 7-segment, iPhone Calendar + Clock widgets and the Samsung big clock), date, greeting, search bar, system stats, music (Full), favourites, quick actions, note, any Android widget, dock, and spacers.
+- Starting presets: HUD, Minimal, Classic, Focus, Music, Island (iPhone), One UI (Samsung), Pixel, Dot matrix, Metro and Race.
 - Long-press empty space to edit the home screen. Long-press a block to change or move it.
 
 **App drawer**
@@ -87,6 +100,7 @@ There's no endless vertical list unless you want one:
 - **Category folders**: smart folders such as Social, Games and Media.
 - **Category tabs**: one swipeable page per category.
 - **A–Z columns**: alphabetical, scrolling sideways.
+- **App Library**: iPhone-style smart groups. Tap a big icon to open the app, or the small ones to see the whole group.
 - **Vertical grid** and **Text list**, if you want those after all.
 
 Every layout has fuzzy search (type initials like `ig` for Instagram), a calculator (`12*8`), web and Play Store search, and suggested apps.
@@ -96,7 +110,7 @@ Every layout has fuzzy search (type initials like `ig` for Instagram), a calcula
 - Hidden apps can be shown again in NOLX settings under **Hidden & renamed apps**.
 
 **Icons**
-- Styles: original, themed (tinted), neon outline, mono.
+- Styles: original, themed (tinted), neon outline, mono, and iPhone-style Liquid Glass and Clear glass.
 - Shapes: system, squircle, circle, rounded, square, hexagon, teardrop.
 - Adjustable size, notification dots (Full), and support for icon packs from the Play Store.
 

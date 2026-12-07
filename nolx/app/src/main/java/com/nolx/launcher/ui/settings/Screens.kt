@@ -141,6 +141,7 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
         item { NavRow(Icons.Rounded.Palette, "Look & themes", Themes.byId(settings.themeId, ctx).name) { nav.push("look") } }
         item { NavRow(Icons.Rounded.Wallpaper, "Wallpapers", com.nolx.launcher.data.Wallpapers.byId(settings.wallpaperId)?.name ?: "Bundled wallpapers for every theme") { nav.push("wallpapers") } }
         item { NavRow(Icons.Rounded.DashboardCustomize, "Home screen", "${settings.homeBlocks.count { it.enabled }} blocks · presets") { nav.push("home") } }
+        item { NavRow(Icons.Rounded.ViewCarousel, "Home pages", if (settings.pages.enabled) "On · Today, app pages, App Library" else "Off · swipe sideways between pages") { nav.push("pages") } }
         item { NavRow(Icons.Rounded.Apps, "App drawer", DrawerLayouts.all.firstOrNull { it.first == settings.drawer.layout }?.second) { nav.push("drawer") } }
         item { NavRow(Icons.Rounded.Gesture, "Gestures", "Swipes and double-tap") { nav.push("gestures") } }
         item { NavRow(Icons.Rounded.Category, "Icons", IconStyles.all.firstOrNull { it.first == settings.iconStyle }?.second) { nav.push("icons") } }
@@ -252,6 +253,12 @@ fun LookScreen(settings: LauncherSettings, nav: Nav) {
         item { SliderRow("Interface scale", settings.uiScale, 0.8f..1.25f, label = { "${(it * 100).toInt()}%" }) { v -> repo.update { it.copy(uiScale = (v * 20).toInt() / 20f) } } }
         item { SliderRow("Home side margin", settings.homePaddingDp.toFloat(), 0f..40f, label = { "${it.toInt()} dp" }) { v -> repo.update { it.copy(homePaddingDp = v.toInt()) } } }
         item { SwitchRow("Show status bar", "Hide it for a cleaner home screen (swipe down still works)", settings.showStatusBar) { on -> repo.update { it.copy(showStatusBar = on) } } }
+        item {
+            SwitchRow(
+                "Dynamic Island", "Black pill around the front camera that shows music, charging and the torch. Tap it to expand. Shows on the home screen and app drawer",
+                settings.dynamicIsland,
+            ) { on -> repo.update { it.copy(dynamicIsland = on) } }
+        }
         item { SwitchRow("Allow rotation", null, settings.allowRotation) { on -> repo.update { it.copy(allowRotation = on) } } }
         item { SwitchRow("Vibration feedback", null, settings.haptics) { on -> repo.update { it.copy(haptics = on) } } }
     }
