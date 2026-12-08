@@ -149,7 +149,7 @@ fun MainScreen(settings: LauncherSettings, nav: Nav, onExit: () -> Unit) {
                 if (settings.overlays.edgePanel) add("Edge panel")
                 if (settings.overlays.edgeLighting) add("Edge lighting")
             }
-            NavRow(Icons.Rounded.Layers, "Show in other apps", if (names.isEmpty()) "Island, edge panel, camera ring, edge lighting" else names.joinToString(" · ")) { nav.push("overlays") }
+            NavRow(Icons.Rounded.Layers, "Show in other apps", if (names.isEmpty()) "Control panel, island, edge panel, camera ring, edge lighting" else names.joinToString(" · ")) { nav.push("overlays") }
         }
         item { NavRow(Icons.Rounded.Apps, "App drawer", DrawerLayouts.all.firstOrNull { it.first == settings.drawer.layout }?.second) { nav.push("drawer") } }
         item { NavRow(Icons.Rounded.Gesture, "Gestures", "Swipes and double-tap") { nav.push("gestures") } }
@@ -268,7 +268,7 @@ fun LookScreen(settings: LauncherSettings, nav: Nav) {
                 settings.dynamicIsland,
             ) { on -> repo.update { it.copy(dynamicIsland = on) } }
         }
-        item { NavRow(Icons.Rounded.Layers, "Show in other apps", "Keep the island, edge panel, camera ring or edge lighting in every app") { nav.push("overlays") } }
+        item { NavRow(Icons.Rounded.Layers, "Show in other apps", "Control panel, island, edge panel, camera ring or edge lighting") { nav.push("overlays") } }
         item { SwitchRow("Allow rotation", null, settings.allowRotation) { on -> repo.update { it.copy(allowRotation = on) } } }
         item { SwitchRow("Vibration feedback", null, settings.haptics) { on -> repo.update { it.copy(haptics = on) } } }
     }

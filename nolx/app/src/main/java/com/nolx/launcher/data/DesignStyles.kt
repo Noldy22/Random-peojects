@@ -39,10 +39,10 @@ object DesignStyles {
         DesignStyle("island", "iPhone", "Dynamic Island, swipe-able pages, Today view, App Library, glass dock", "island", "island",
             "glass", "ios", 70, "library", 4, false, 0f, "none", "island_flow", drawerAlpha = 0.45f, blurDrawer = true,
             pages = PagesConfig(enabled = true, today = true, library = true, appPages = 2, columns = 4, rows = 6, indicator = "auto"),
-            dynamicIsland = true, overlays = OverlayConfig(island = true), phoneGrid = "iphone"),
+            dynamicIsland = true, overlays = OverlayConfig(island = true, controlPanel = "ios"), phoneGrid = "iphone"),
         DesignStyle("oneui", "Galaxy", "Samsung One UI: big clock, home pages, dock and page dots", "oneui", "oneui",
             "original", "oneui", 70, "pages", 4, true, 0.05f, "none", "oneui_bloom", drawerAlpha = 0.55f, blurDrawer = true,
-            pages = PagesConfig(enabled = true, today = false, library = false, appPages = 2, columns = 4, rows = 6, indicator = "dots"), overlays = OverlayConfig(edgePanel = true, edgeLighting = true), phoneGrid = "galaxy"),
+            pages = PagesConfig(enabled = true, today = false, library = false, appPages = 2, columns = 4, rows = 6, indicator = "dots"), overlays = OverlayConfig(edgePanel = true, edgeLighting = true, controlPanel = "oneui"), phoneGrid = "galaxy"),
         DesignStyle("pixel", "Pixel", "Clean Material You, colours from the wallpaper", "you", "pixel",
             "original", "circle", 56, "pages", 5, false, 0.05f, "none", "you_sage",
             pages = PagesConfig(enabled = true, today = true, library = false, appPages = 1, columns = 5, rows = 5, indicator = "dots")),
@@ -72,6 +72,8 @@ object DesignStyles {
         if (style.overlays.ring) add("camera ring")
         if (style.overlays.edgePanel) add("edge panel")
         if (style.overlays.edgeLighting) add("edge lighting")
+        if (style.overlays.controlPanel == "ios") add("Control Center")
+        if (style.overlays.controlPanel == "oneui") add("Quick panel")
     }
 
     /** Settings with [style] applied. Hidden/renamed apps, gestures and other personal choices are kept. */
@@ -92,9 +94,12 @@ object DesignStyles {
             phoneGrid = style.phoneGrid,
             overlays = if (everywhere) {
                 s.overlays.copy(island = style.overlays.island, ring = style.overlays.ring,
-                    edgePanel = style.overlays.edgePanel, edgeLighting = style.overlays.edgeLighting)
+                    edgePanel = style.overlays.edgePanel, edgeLighting = style.overlays.edgeLighting,
+                    controlPanel = style.overlays.controlPanel, panelFromApps = true)
             } else {
-                s.overlays.copy(island = false, ring = false, edgePanel = false, edgeLighting = false)
+                // The panel still opens on the home screen; just not over other apps.
+                s.overlays.copy(island = false, ring = false, edgePanel = false, edgeLighting = false,
+                    controlPanel = style.overlays.controlPanel, panelFromApps = false)
             },
             drawer = s.drawer.copy(
                 layout = style.drawerLayout, columns = style.drawerColumns, rows = style.drawerRows,

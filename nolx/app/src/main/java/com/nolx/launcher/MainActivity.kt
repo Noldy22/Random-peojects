@@ -43,6 +43,8 @@ import com.nolx.launcher.ui.theme.NolxThemeProvider
 import com.nolx.launcher.ui.theme.Themes
 import com.nolx.launcher.ui.theme.opaqueSurface
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
     private var launcherState: LauncherState? = null
@@ -108,7 +110,13 @@ class MainActivity : ComponentActivity() {
                 else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             }
             val drawerOpen = state.drawer.value > 0.5f
-            LaunchedEffect(drawerOpen, settings.blurDrawer) { setBlur(drawerOpen && settings.blurDrawer) }
+            val panel = com.nolx.launcher.ui.panel.PhonePanels.home
+            LaunchedEffect(drawerOpen, settings.blurDrawer, panel) { setBlur((drawerOpen && settings.blurDrawer) || panel != null) }
+            // The panel draws its own status icons, like the real phones.
+            LaunchedEffect(panel != null) {
+                if (panel != null) WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.statusBars())
+                else applySystemBars(settings, theme.isLight)
+            }
 
             val labels: (AppEntry) -> String = remember(settings.renamedApps) { { a -> settings.renamedApps[a.key] ?: a.label } }
             val drawerData = remember(allApps, settings.hiddenApps, settings.renamedApps, settings.categoryOverrides, settings.drawer.sort, usage) {
@@ -126,7 +134,21 @@ class MainActivity : ComponentActivity() {
                 com.nolx.launcher.ui.components.LocalPhoneGrid provides gridMetrics,
             ) {
                 NolxThemeProvider(theme) {
-                    HomeScreen(settings, allApps, drawerData, isDefault, app.recoveredFromCrash)
+                    val blur = if (panel != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        androidx.compose.ui.Modifier.blur(24.dp)
+                    } else androidx.compose.ui.Modifier
+                    androidx.compose.foundation.layout.Box(blur) {
+                        HomeScreen(settings, allApps, drawerData, isDefault, app.recoveredFromCrash)
+                    }
+                }
+                if (panel != null) {
+                    // Drawn at normal size (not the launcher's UI scale), like the real panel.
+                    CompositionLocalProvider(LocalDensity provides density) {
+                        androidx.activity.compose.BackHandler { panel.close() }
+                        com.nolx.launcher.ui.panel.PhonePanel(panel, overApps = false) {
+                            if (com.nolx.launcher.ui.panel.PhonePanels.home === panel) com.nolx.launcher.ui.panel.PhonePanels.home = null
+                        }
+                    }
                 }
             }
         }
@@ -191,6 +213,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        com.nolx.launcher.ui.panel.PhonePanels.home = null
         Widgets.stopListening(this)
     }
 
@@ -199,6 +222,8 @@ class MainActivity : ComponentActivity() {
         // Home button pressed while already home: close whatever is open.
         if (intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME)) {
             launcherState?.closeAll()
+            com.nolx.launcher.ui.panel.PhonePanels.closeHome()
+            com.nolx.launcher.system.SystemOverlays.closeControlPanel()
         }
     }
 }

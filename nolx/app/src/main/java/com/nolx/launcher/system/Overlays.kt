@@ -41,6 +41,11 @@ import com.nolx.launcher.ui.overlay.EdgeHandleContent
 import com.nolx.launcher.ui.overlay.EdgeLightContent
 import com.nolx.launcher.ui.overlay.EdgePanelContent
 import com.nolx.launcher.ui.overlay.IslandWindowContent
+import com.nolx.launcher.ui.overlay.OverlayTheme
+import com.nolx.launcher.ui.panel.PanelController
+import com.nolx.launcher.ui.panel.PanelPage
+import com.nolx.launcher.ui.panel.PanelStripContent
+import com.nolx.launcher.ui.panel.PhonePanel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -207,14 +212,25 @@ object SystemOverlays {
         }, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         // Screen locked / unlocked: no edge panel on the lock screen.
         com.nolx.launcher.ui.home.registerSystemReceiver(app, object : BroadcastReceiver() {
-            override fun onReceive(c: Context?, i: Intent?) = sync(app)
+            override fun onReceive(c: Context?, i: Intent?) {
+                if (i?.action == Intent.ACTION_SCREEN_OFF) closeControlPanelNow()
+                sync(app)
+            }
         }, IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_USER_PRESENT)
         })
+        // Home or recents pressed: close the control panel, as the system's own does.
+        com.nolx.launcher.ui.home.registerSystemReceiver(app, object : BroadcastReceiver() {
+            override fun onReceive(c: Context?, i: Intent?) {
+                val reason = i?.getStringExtra("reason")
+                if (reason == "homekey" || reason == "recentapps" || reason == "gestureNav") closeControlPanel()
+            }
+        }, IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
         // Rotation moves the camera: rebuild windows that are placed around it.
         app.registerComponentCallbacks(object : ComponentCallbacks {
             override fun onConfigurationChanged(newConfig: Configuration) {
                 remove("island"); remove("ring"); remove("handle"); remove("panel")
+                remove("strip_l"); remove("strip_r"); closeControlPanelNow()
                 sync(app)
             }
 
@@ -258,8 +274,22 @@ object SystemOverlays {
             val (x, y) = handlePosition(ctx, cfg)
             if (w.params.x != x || w.params.y != y) w.update { it.x = x; it.y = y }
         }
+        // NOLX's control panel from the top of the screen: only above the status bar (accessibility windows).
+        val panelStyle = cfg.controlPanel
+        val strips = panelStyle.isNotEmpty() && cfg.panelFromApps &&
+            type == WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY && !locked
+        val stripKey = panelStyle + ":" + cfg.island
+        if (stripKey != stripsFor) {
+            remove("strip_l"); remove("strip_r")
+            stripsFor = stripKey
+        }
+        want("strip_l", strips) { stripWindow(ctx, type, cfg, left = true) }
+        want("strip_r", strips) { stripWindow(ctx, type, cfg, left = false) }
+        if (locked || panelStyle.isEmpty()) closeControlPanelNow()
         islandActive = windows.containsKey("island")
     }
+
+    private var stripsFor = ""
 
     private fun want(key: String, on: Boolean, make: () -> OverlayWindow?) {
         if (!on) {
@@ -369,6 +399,77 @@ object SystemOverlays {
 
     fun closePanel() {
         main.post { remove("panel") }
+    }
+
+    // ------------------------------------------------------------------ control panel
+
+    private fun statusBarHeight(ctx: Context): Int {
+        val d = ctx.resources.displayMetrics.density
+        val h = try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                ctx.getSystemService(WindowManager::class.java).maximumWindowMetrics.windowInsets
+                    .getInsetsIgnoringVisibility(android.view.WindowInsets.Type.statusBars()).top
+            } else 0
+        } catch (_: Exception) { 0 }
+        return h.coerceAtLeast((24 * d).toInt())
+    }
+
+    /**
+     * The status bar is split around the camera (and the island, if it's on), so the island stays
+     * tappable and a swipe right at the camera still opens Android's own panel.
+     */
+    private fun stripWindow(ctx: Context, type: Int, cfg: OverlayConfig, left: Boolean): OverlayWindow? {
+        val s = screen(ctx)
+        val w = s.width()
+        val d = ctx.resources.displayMetrics.density
+        val cam = cameraRect(ctx)
+        val camX = cam?.centerX() ?: (w / 2)
+        val halfGap = if (cfg.island) (w * 0.17f).toInt() else ((cam?.width() ?: 0) / 2 + (14 * d).toInt())
+        val x0 = if (left) 0 else (camX + halfGap).coerceAtMost(w)
+        val x1 = if (left) (camX - halfGap).coerceAtLeast(0) else w
+        if (x1 - x0 < (24 * d).toInt()) return null
+        // Invisible anyway; below 0.8 opacity Android always lets touches through while it steps aside.
+        val p = base(type, x1 - x0, statusBarHeight(ctx), touchable = true).apply { x = x0; alpha = 0.8f }
+        return OverlayWindow(ctx, p) { win -> PanelStripContent(win, x0, w, cfg.controlPanel) }
+    }
+
+    private var panelCtrl: PanelController? = null
+
+    /** Opens NOLX's control panel (or notifications) over whatever is on screen. */
+    fun openControlPanel(page: PanelPage) {
+        main.post {
+            val ctx = host ?: return@post
+            val app = ctx.applicationContext as? NolxApp ?: return@post
+            val style = app.settings.current.overlays.controlPanel
+            if (style.isEmpty() || windows.containsKey("cpanel")) return@post
+            val s = screen(ctx)
+            val p = base(hostType, s.width(), s.height(), touchable = true, focusable = true)
+            if (Build.VERSION.SDK_INT >= 31) {
+                try {
+                    if (ctx.getSystemService(WindowManager::class.java).isCrossWindowBlurEnabled) {
+                        p.flags = p.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+                        p.blurBehindRadius = (40 * ctx.resources.displayMetrics.density).toInt()
+                    }
+                } catch (_: Exception) { }
+            }
+            val ctrl = PanelController(style, page)
+            val w = OverlayWindow(ctx, p) { OverlayTheme { PhonePanel(ctrl, overApps = true) { closeControlPanelNow() } } }
+            w.onBack = { ctrl.close() }
+            panelCtrl = ctrl
+            if (w.add()) windows["cpanel"] = w else { w.remove(); panelCtrl = null }
+        }
+    }
+
+    /** Closes it with its animation. */
+    fun closeControlPanel() {
+        main.post { panelCtrl?.close() }
+    }
+
+    private fun closeControlPanelNow() {
+        main.post {
+            remove("cpanel")
+            panelCtrl = null
+        }
     }
 
     /** Edge lighting: a glow runs around the screen edges once. */

@@ -83,6 +83,21 @@ Complete looks that switch the theme, home layout, icons, app drawer and wallpap
 **Dynamic Island** (NOLX settings, then **Look**)
 - A black pill around the front camera, like the iPhone's. It grows for music (album art and sound bars in Full, a "playing" pill in Standard), "Charging" when you plug in, low battery, silent/vibrate/ring changes, headphones connecting, and the torch. Tap it to expand: music gets play, pause and skip. A new song opens it for a few seconds.
 
+**Control panel** (NOLX settings, then **Show in other apps**)
+
+The iPhone and Galaxy styles replace Android's pull-down panel with their own, drawn like the real phones and sized from them:
+
+| | iPhone | Galaxy |
+|---|---|---|
+| Swipe down near the top-right corner | **Control Center**: connectivity group, Now Playing, rotation lock, silent mode, tall brightness and volume sliders, Focus, flashlight, timer, calculator, camera, screen mirroring | **Quick panel**: Wi-Fi and Bluetooth buttons, 8 round toggles, brightness and volume sliders, media, Nearby devices, Home, Smart View, Modes |
+| Swipe down anywhere else | **Notification Center**: date, big clock, your notifications, flashlight and camera | **Notifications**: time and date, your notifications, Clear (swipe sideways to switch to the Quick panel) |
+
+- On the home screen it works in both editions. In other apps it needs NOLX Full with NOLX gestures (accessibility) on, because only that can draw over the status bar. A swipe right at the camera still opens Android's own panel.
+- Tap a notification to open it, swipe it sideways to clear it. Listing notifications needs notification access (Full); Standard shows a button to Android's notifications instead.
+- Flashlight, volume, silent mode and media controls work straight away. Brightness and rotation ask once for **Modify system settings**, and Do Not Disturb asks for its own access.
+- Android only lets the system switch Wi-Fi, Bluetooth, mobile data, airplane mode and location, so those buttons show their state and open Android's small panel for them.
+- Pick **Android's own** to keep the normal Pixel panel.
+
 **Show in other apps** (NOLX settings, then **Show in other apps**)
 
 Your theme keeps going after you open an app. Each style switches on its own features, in its theme's colours. You can turn each one on or off:

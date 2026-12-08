@@ -27,9 +27,37 @@ data class MediaInfo(
     val speed: Float,
 )
 
+/** One notification as NOLX's notification panels show it. */
+data class NotifItem(
+    val key: String,
+    val packageName: String,
+    val title: String,
+    val text: String,
+    val postTime: Long,
+    val clearable: Boolean,
+    val autoCancel: Boolean,
+    val intent: android.app.PendingIntent?,
+    val picture: Bitmap?,
+)
+
 /** Shared state from the notification listener: what's playing and which apps have notifications. */
 object NotificationState {
     val media = MutableStateFlow<MediaInfo?>(null)
+
+    /** Notifications to list, newest first (Full edition, once notification access is on). */
+    val items = MutableStateFlow<List<NotifItem>>(emptyList())
+
+    fun open(item: NotifItem): Boolean {
+        val sent = PanelControls.send(item.intent)
+        if (sent && item.autoCancel) dismiss(item)
+        return sent
+    }
+
+    fun dismiss(item: NotifItem) = tryRun {
+        if (item.clearable) NotificationService.instance?.cancelNotification(item.key)
+    }
+
+    fun clearAll() = tryRun { NotificationService.instance?.cancelAllNotifications() }
     val badges = MutableStateFlow<Map<String, Int>>(emptyMap())
     val connected = MutableStateFlow(false)
 
@@ -52,7 +80,7 @@ object NotificationState {
         val c = controller ?: return@tryRun
         val pi = c.sessionActivity
         if (pi != null) {
-            pi.send()
+            PanelControls.send(pi)
         } else {
             context.packageManager.getLaunchIntentForPackage(c.packageName)?.let {
                 it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -89,6 +117,7 @@ class NotificationService : NotificationListenerService() {
 
     override fun onListenerConnected() {
         super.onListenerConnected()
+        instance = this
         NotificationState.connected.value = true
         try {
             sessionManager = getSystemService(MediaSessionManager::class.java)
@@ -100,7 +129,9 @@ class NotificationService : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        if (instance === this) instance = null
         NotificationState.connected.value = false
+        NotificationState.items.value = emptyList()
         try { sessionManager?.removeOnActiveSessionsChangedListener(sessionsListener) } catch (_: Exception) { }
         try { current?.unregisterCallback(controllerCallback) } catch (_: Exception) { }
         current = null
@@ -124,9 +155,10 @@ class NotificationService : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification?) = refreshBadges()
 
     private fun refreshBadges() {
+        val all = try { activeNotifications ?: emptyArray() } catch (_: Exception) { emptyArray() }
         try {
             val map = HashMap<String, Int>()
-            for (n in activeNotifications ?: emptyArray()) {
+            for (n in all) {
                 if (n.isOngoing) continue
                 if (n.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY != 0) continue
                 map[n.packageName] = (map[n.packageName] ?: 0) + 1
@@ -134,6 +166,68 @@ class NotificationService : NotificationListenerService() {
             NotificationState.badges.value = map
         } catch (_: Exception) {
         }
+        refreshItems(all)
+    }
+
+    private val pictures = HashMap<String, Bitmap?>()
+
+    private fun refreshItems(all: Array<StatusBarNotification>) {
+        try {
+            val summaryOnly = all.filter { it.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY != 0 }
+            val children = all.filter { it.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY == 0 }.map { it.groupKey }.toSet()
+            val list = all.filter { n ->
+                val extras = n.notification.extras
+                val isMedia = extras?.getString(android.app.Notification.EXTRA_TEMPLATE)?.contains("MediaStyle") == true
+                val emptySummary = n in summaryOnly && n.groupKey in children
+                n.packageName != packageName && !isMedia && !emptySummary
+            }.mapNotNull { n -> toItem(n) }.sortedByDescending { it.postTime }
+            pictures.keys.retainAll(list.map { it.key + it.postTime }.toSet())
+            NotificationState.items.value = list
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun toItem(n: StatusBarNotification): NotifItem? = try {
+        val no = n.notification
+        val ex = no.extras
+        val title = ex?.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString()
+            ?: ex?.getCharSequence(android.app.Notification.EXTRA_CONVERSATION_TITLE)?.toString() ?: ""
+        val text = (ex?.getCharSequence(android.app.Notification.EXTRA_TEXT)
+            ?: ex?.getCharSequence(android.app.Notification.EXTRA_BIG_TEXT)
+            ?: ex?.getCharSequence(android.app.Notification.EXTRA_SUB_TEXT))?.toString() ?: ""
+        if (title.isBlank() && text.isBlank()) null
+        else {
+            val picKey = n.key + n.postTime
+            val pic = pictures.getOrPut(picKey) { loadPicture(no) }
+            NotifItem(
+                key = n.key,
+                packageName = n.packageName,
+                title = title,
+                text = text,
+                postTime = n.postTime,
+                clearable = n.isClearable,
+                autoCancel = no.flags and android.app.Notification.FLAG_AUTO_CANCEL != 0,
+                intent = no.contentIntent,
+                picture = pic,
+            )
+        }
+    } catch (_: Exception) {
+        null
+    }
+
+    /** The sender's photo or picture, small. */
+    private fun loadPicture(no: android.app.Notification): Bitmap? = try {
+        val d = no.getLargeIcon()?.loadDrawable(this)
+        if (d == null) null else {
+            val size = 128
+            val b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val c = android.graphics.Canvas(b)
+            d.setBounds(0, 0, size, size)
+            d.draw(c)
+            b
+        }
+    } catch (_: Throwable) {
+        null
     }
 
     private fun refreshSessions() {
@@ -212,6 +306,10 @@ class NotificationService : NotificationListenerService() {
     }
 
     companion object {
+        @Volatile
+        var instance: NotificationService? = null
+            private set
+
         fun isEnabled(context: Context): Boolean = try {
             val flat = android.provider.Settings.Secure.getString(context.contentResolver, "enabled_notification_listeners") ?: ""
             flat.contains(ComponentName(context, NotificationService::class.java).flattenToString()) ||

@@ -99,8 +99,15 @@ class SettingsRepository(context: Context) {
         fun decode(raw: String): LauncherSettings? = try {
             val s = json.decodeFromString(LauncherSettings.serializer(), raw)
             // Settings saved by v1.6 or older have no phoneGridMigrated key yet.
-            val legacy = !json.parseToJsonElement(raw).jsonObject.containsKey("phoneGridMigrated")
-            (if (legacy) s.copy(phoneGridMigrated = false) else s).sanitized()
+            val obj = json.parseToJsonElement(raw).jsonObject
+            val legacy = !obj.containsKey("phoneGridMigrated")
+            // Saved by v1.7 or older: the iPhone and Galaxy styles get their own control panel once.
+            val noPanelYet = (obj["overlays"] as? kotlinx.serialization.json.JsonObject)?.containsKey("controlPanel") != true
+            var out = if (legacy) s.copy(phoneGridMigrated = false) else s
+            if (noPanelYet) out = out.copy(overlays = out.overlays.copy(controlPanel = when (out.styleId) {
+                "island" -> "ios"; "oneui" -> "oneui"; else -> out.overlays.controlPanel
+            }))
+            out.sanitized()
         } catch (_: Exception) {
             null
         }
@@ -118,7 +125,10 @@ fun LauncherSettings.sanitized(): LauncherSettings = copy(
         rows = drawer.rows.coerceIn(3, 9),
         backgroundAlpha = drawer.backgroundAlpha.coerceIn(0f, 1f),
     ),
-    overlays = overlays.copy(panelY = overlays.panelY.coerceIn(0.05f, 0.85f)),
+    overlays = overlays.copy(
+        panelY = overlays.panelY.coerceIn(0.05f, 0.85f),
+        controlPanel = overlays.controlPanel.takeIf { it in ControlPanelStyles.ids } ?: "",
+    ),
     phoneGrid = (if (!phoneGridMigrated) {
         // v1.6 and older: the iPhone and Galaxy styles had no measured grid yet.
         when (styleId) { "island" -> "iphone"; "oneui" -> "galaxy"; else -> phoneGrid }

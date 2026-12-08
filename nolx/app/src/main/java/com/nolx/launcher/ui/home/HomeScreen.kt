@@ -164,12 +164,12 @@ private fun Modifier.homeGestures(
                     val dist = if (vert) abs(total.y) else abs(total.x)
                     val vel = if (vert) abs(v.y) else abs(v.x)
                     if (dist > minSwipe || (dist > slop * 2 && vel > 900f)) {
-                        val action = if (vert) {
-                            if (total.y < 0) gestures.swipeUp else gestures.swipeDown
+                        if (vert && total.y > 0) {
+                            state.swipeDown(gestures.swipeDown, start.x / size.width.coerceAtLeast(1))
                         } else {
-                            if (total.x < 0) gestures.swipeLeft else gestures.swipeRight
+                            val action = if (vert) gestures.swipeUp else if (total.x < 0) gestures.swipeLeft else gestures.swipeRight
+                            state.runAction(action)
                         }
-                        state.runAction(action)
                     }
                 }
             }

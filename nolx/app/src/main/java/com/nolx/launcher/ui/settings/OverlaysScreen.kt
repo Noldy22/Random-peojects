@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.nolx.launcher.data.ControlPanelStyles
 import com.nolx.launcher.data.DesignStyles
 import com.nolx.launcher.data.Edition
 import com.nolx.launcher.data.LauncherSettings
@@ -60,6 +61,39 @@ fun OverlaysScreen(settings: LauncherSettings, nav: Nav) {
             )
         }
         if (!ready) item { NavRow(Icons.Rounded.Info, "Open NOLX app info", null) { Actions.openAppInfoForSelf(ctx) } }
+
+        section("Control panel")
+        item {
+            ChipsRow("Swipe down opens", ControlPanelStyles.all, o.controlPanel) { v -> upd { it.copy(controlPanel = v) } }
+        }
+        if (o.controlPanel.isNotEmpty()) {
+            val ios = o.controlPanel == "ios"
+            item {
+                InfoText(
+                    (if (ios) "iPhone Control Center and Notification Center. Swipe down near the top-right corner for Control Center, anywhere else for notifications."
+                    else "Galaxy Quick panel and notifications. Swipe down near the top-right corner for the Quick panel, anywhere else for notifications; swipe sideways to switch.") +
+                        " Brightness and rotation ask for \"Modify system settings\" the first time, and Do Not Disturb asks for its own access. " +
+                        "Wi-Fi, Bluetooth, mobile data, airplane mode and location can only be switched by Android, so those open its small panel.",
+                )
+            }
+            if (settings.gestures.swipeDown != "notifications" && settings.gestures.swipeDown != "quick_settings") item {
+                InfoText("Your home screen swipe down is set to something else, so the panel won't open there. Set it to Notifications in Gestures.")
+            }
+            item {
+                SwitchRow(
+                    "Open from any app",
+                    when {
+                        !Edition.full -> "Needs NOLX Full: only NOLX gestures (accessibility) can draw over the status bar. On the home screen it works now"
+                        !a11y -> "Turn on NOLX gestures in Permissions & setup. Until then it opens from the home screen"
+                        else -> "Swipe down from the status bar in any app. A swipe right at the camera still opens Android's own panel"
+                    },
+                    o.panelFromApps,
+                ) { on -> upd { it.copy(panelFromApps = on) } }
+            }
+            if (!Edition.full || !a11y) item {
+                NavRow(Icons.Rounded.Info, "Permissions & setup", null) { nav.push("permissions") }
+            }
+        }
 
         section("Features")
         item {
@@ -112,4 +146,4 @@ fun OverlaysScreen(settings: LauncherSettings, nav: Nav) {
 }
 
 /** Opens the permission screen if overlays are wanted but can't be drawn yet. */
-fun needsOverlayPermission(ctx: android.content.Context, s: LauncherSettings): Boolean = s.overlays.any && !SystemOverlays.available(ctx)
+fun needsOverlayPermission(ctx: android.content.Context, s: LauncherSettings): Boolean = s.overlays.drawn && !SystemOverlays.available(ctx)

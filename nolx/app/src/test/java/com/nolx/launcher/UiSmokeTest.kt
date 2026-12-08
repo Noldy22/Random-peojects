@@ -226,6 +226,58 @@ class UiSmokeTest {
         sc.close()
     }
 
+    /** Swipe down on the home screen: right side opens the controls, left side the notifications. */
+    @Test
+    fun controlPanelsRender() {
+        installFakeApps()
+        val ns = com.nolx.launcher.system.NotificationState
+        val now = System.currentTimeMillis()
+        ns.connected.value = true
+        ns.items.value = listOf(
+            com.nolx.launcher.system.NotifItem("a", "com.whatsapp", "Mum", "Dinner at 7? Bring the charger you borrowed", now - 2 * 60_000, true, true, null, null),
+            com.nolx.launcher.system.NotifItem("b", "com.google.android.gm", "Pixel Store", "Your order has shipped and arrives Thursday", now - 40 * 60_000, true, true, null, null),
+            com.nolx.launcher.system.NotifItem("c", "com.spotify.music", "New release", "Fresh tracks from artists you follow", now - 3 * 3_600_000, true, true, null, null),
+        )
+        for (style in listOf("island", "oneui")) {
+            val st = com.nolx.launcher.data.DesignStyles.byId(style)!!
+            configure(com.nolx.launcher.data.DesignStyles.apply(LauncherSettings(), st).copy(wallpaperId = st.wallpaper))
+            org.junit.Assert.assertEquals(if (style == "island") "ios" else "oneui", app.settings.current.overlays.controlPanel)
+            val sc = launchHome()
+            // Controls: swipe down near the right edge.
+            compose.onRoot().performTouchInput {
+                down(androidx.compose.ui.geometry.Offset(width * 0.88f, height * 0.3f))
+                repeat(10) { moveBy(androidx.compose.ui.geometry.Offset(0f, height * 0.03f)) }
+                up()
+            }
+            compose.mainClock.advanceTimeBy(800)
+            compose.waitForIdle()
+            org.junit.Assert.assertNotNull(com.nolx.launcher.ui.panel.PhonePanels.home)
+            org.junit.Assert.assertEquals(com.nolx.launcher.ui.panel.PanelPage.CONTROLS, com.nolx.launcher.ui.panel.PhonePanels.home?.page)
+            shot("panel_${style}_controls", st.wallpaper)
+            // Tap on an empty spot closes it.
+            com.nolx.launcher.ui.panel.PhonePanels.closeHome()
+            compose.mainClock.advanceTimeBy(800)
+            compose.waitForIdle()
+            org.junit.Assert.assertNull(com.nolx.launcher.ui.panel.PhonePanels.home)
+            // Notifications: swipe down on the left.
+            compose.onRoot().performTouchInput {
+                down(androidx.compose.ui.geometry.Offset(width * 0.25f, height * 0.3f))
+                repeat(10) { moveBy(androidx.compose.ui.geometry.Offset(0f, height * 0.03f)) }
+                up()
+            }
+            compose.mainClock.advanceTimeBy(800)
+            compose.waitForIdle()
+            org.junit.Assert.assertEquals(com.nolx.launcher.ui.panel.PanelPage.NOTIFICATIONS, com.nolx.launcher.ui.panel.PhonePanels.home?.page)
+            compose.onAllNodesWithText("Mum").onFirst() // listed
+            shot("panel_${style}_notifications", st.wallpaper)
+            com.nolx.launcher.ui.panel.PhonePanels.home = null
+            compose.waitForIdle()
+            sc.close()
+        }
+        ns.items.value = emptyList()
+        ns.connected.value = false
+    }
+
     @Test
     fun everyDrawerLayoutOpens() {
         installFakeApps()
@@ -370,6 +422,14 @@ class UiSmokeTest {
         shadowOf(android.os.Looper.getMainLooper()).idle()
         compose.waitForIdle()
         o.closePanel()
+        // NOLX's own control panel as a window over other apps.
+        app.settings.update { it.copy(overlays = it.overlays.copy(controlPanel = "oneui")) }
+        o.openControlPanel(com.nolx.launcher.ui.panel.PanelPage.CONTROLS)
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+        o.closeControlPanel()
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        compose.mainClock.advanceTimeBy(600)
         app.settings.update { it.copy(overlays = it.overlays.copy(island = false, ring = false, edgePanel = false, edgeLighting = false)) }
         o.sync(app)
         shadowOf(android.os.Looper.getMainLooper()).idle()

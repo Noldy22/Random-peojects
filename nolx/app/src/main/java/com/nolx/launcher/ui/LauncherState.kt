@@ -141,9 +141,39 @@ class LauncherState(private val context: Context, val scope: CoroutineScope) {
         blockMenu = null
     }
 
+    /** The style's own control panel ("ios" / "oneui"), or "" for Android's. */
+    private val panelStyle: String
+        get() = try { context.nolx.settings.current.overlays.controlPanel } catch (_: Exception) { "" }
+
+    /**
+     * A swipe down on the home screen. With an iPhone or Galaxy panel, starting near the right edge
+     * opens the controls and anywhere else the notifications, like on those phones.
+     */
+    fun swipeDown(action: String, xFraction: Float) {
+        val style = panelStyle
+        if (style.isNotEmpty() && (action == "notifications" || action == "quick_settings")) {
+            haptic()
+            val controls = xFraction >= 1f - com.nolx.launcher.data.ControlPanelStyles.controlsZone(style)
+            com.nolx.launcher.ui.panel.PhonePanels.openOnHome(
+                style,
+                if (controls) com.nolx.launcher.ui.panel.PanelPage.CONTROLS else com.nolx.launcher.ui.panel.PanelPage.NOTIFICATIONS,
+            )
+        } else {
+            runAction(action)
+        }
+    }
+
     fun runAction(id: String) {
         if (id == "none" || id.isBlank()) return
         haptic()
+        val style = panelStyle
+        if (style.isNotEmpty() && (id == "notifications" || id == "quick_settings")) {
+            com.nolx.launcher.ui.panel.PhonePanels.openOnHome(
+                style,
+                if (id == "quick_settings") com.nolx.launcher.ui.panel.PanelPage.CONTROLS else com.nolx.launcher.ui.panel.PanelPage.NOTIFICATIONS,
+            )
+            return
+        }
         when {
             id == "drawer" -> openDrawer()
             id == "search" -> openDrawer(search = true)

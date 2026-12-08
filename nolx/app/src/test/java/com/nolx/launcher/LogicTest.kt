@@ -7,6 +7,7 @@ import com.nolx.launcher.data.Calc
 import com.nolx.launcher.data.LauncherSettings
 import com.nolx.launcher.data.Presets
 import com.nolx.launcher.data.SettingsRepository
+import com.nolx.launcher.data.sanitized
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -70,6 +71,33 @@ class LogicTest {
         val off = legacy.copy(phoneGrid = "")
         val again = SettingsRepository.decode(SettingsRepository.json.encodeToString(LauncherSettings.serializer(), off))!!
         assertEquals("", again.phoneGrid)
+    }
+
+    @Test
+    fun brightnessCurveRoundTrips() {
+        val pc = com.nolx.launcher.system.PanelControls
+        for (i in 0..20) {
+            val lin = i / 20f
+            assertEquals(lin, pc.sliderToLinear(pc.linearToSlider(lin)), 0.01f)
+        }
+        // Android's curve: half way on the slider is far below half brightness.
+        assertTrue(pc.sliderToLinear(0.5f) < 0.15f)
+        assertEquals(1f, pc.linearToSlider(1f), 0.01f)
+    }
+
+    @Test
+    fun controlPanelMigration() {
+        val old = LauncherSettings(styleId = "oneui", homeBlocks = Presets.music())
+        val enc = SettingsRepository.json.encodeToString(LauncherSettings.serializer(), old)
+        // v1.7 files have no controlPanel key: the Galaxy style gets its Quick panel.
+        val legacy = SettingsRepository.decode(enc.replace("\"controlPanel\":\"\",", ""))!!
+        assertTrue(enc.contains("\"controlPanel\":\"\","))
+        assertEquals("oneui", legacy.overlays.controlPanel)
+        // Turned off later, it stays off.
+        val again = SettingsRepository.decode(SettingsRepository.json.encodeToString(LauncherSettings.serializer(), legacy.copy(overlays = legacy.overlays.copy(controlPanel = ""))))!!
+        assertEquals("", again.overlays.controlPanel)
+        // Unknown values are dropped.
+        assertEquals("", LauncherSettings(overlays = com.nolx.launcher.data.OverlayConfig(controlPanel = "zzz")).sanitized().overlays.controlPanel)
     }
 
     @Test

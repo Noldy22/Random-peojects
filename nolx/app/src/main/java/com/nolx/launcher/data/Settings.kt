@@ -114,8 +114,19 @@ data class OverlayConfig(
     val panelY: Float = 0.3f,
     /** Apps in the edge panel; empty = most used. */
     val panelApps: List<String> = emptyList(),
+    /**
+     * NOLX's own control panel and notifications, drawn like the phone the style copies:
+     * "ios" (Control Center + Notification Center) or "oneui" (Quick panel + notifications). "" = Android's own.
+     */
+    val controlPanel: String = "",
+    /** Also open it from the top of the screen in other apps (needs NOLX Gestures, Full edition). */
+    val panelFromApps: Boolean = true,
 ) {
-    val any get() = island || ring || edgePanel || edgeLighting
+    /** Features drawn with "Display over other apps". */
+    val drawn get() = island || ring || edgePanel || edgeLighting
+
+    /** Anything at all over other apps (the panel's swipe strips need NOLX gestures). */
+    val any get() = drawn || (controlPanel.isNotEmpty() && panelFromApps)
 }
 
 /** Sideways home pages. The main page holds your blocks; pages of apps, Today and App Library sit around it. */
@@ -420,4 +431,13 @@ object DrawerLayouts {
 
 object SortModes {
     val all = listOf("name" to "A–Z", "usage" to "Most used", "recent" to "Recently installed")
+}
+
+/** The phone control panels NOLX can draw. */
+object ControlPanelStyles {
+    val all = listOf("" to "Android's own", "ios" to "iPhone", "oneui" to "Galaxy")
+    val ids = all.map { it.first }.toSet()
+
+    /** Share of the screen width, from the right edge, where a swipe down opens the controls instead of notifications. */
+    fun controlsZone(style: String): Float = if (style == "oneui") 0.25f else 0.38f
 }
