@@ -73,6 +73,7 @@ private fun iconShapeFor(style: DesignStyle): Shape = when (style.iconShape) {
     "square" -> RoundedCornerShape(0.dp)
     "rounded" -> RoundedCornerShape(5.dp)
     "teardrop" -> RoundedCornerShape(topStart = 50.dp, topEnd = 50.dp, bottomStart = 50.dp, bottomEnd = 3.dp)
+    "ios", "oneui", "squircle" -> com.nolx.launcher.ui.components.IconOutline(style.iconShape)
     else -> RoundedCornerShape(7.dp)
 }
 

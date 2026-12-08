@@ -1,5 +1,6 @@
 package com.nolx.launcher.ui.home
 
+import com.nolx.launcher.ui.components.bleed
 import com.nolx.launcher.ui.components.frostColor
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -174,23 +175,26 @@ fun SearchBlock(block: HomeBlock) {
             // Like iOS: the Search pill turns into page dots while you swipe between pages.
             val pages = LocalHomePages.current
             val dots = pages != null && pages.dotCount > 1 && pages.showDots
+            // iOS 26 measures 20% × 6.7% of the screen width; without a phone grid it's a little bigger.
+            val ios = com.nolx.launcher.ui.components.LocalPhoneGrid.current?.grid?.id == "iphone"
+            val textSp = if (ios) 13f else 15f
             Row(
                 Modifier.clip(RoundedCornerShape(50)).background(frostColor(t)).then(click)
                     .animateContentSize()
-                    .padding(horizontal = 16.dp, vertical = 7.dp),
+                    .padding(horizontal = if (ios) 12.dp else 16.dp, vertical = if (ios) 5.dp else 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (dots) {
-                    Box(Modifier.height((15 * block.scale).sp.value.dp + 4.dp), contentAlignment = Alignment.Center) { PageDotsRow(pages!!, small = true) }
+                    Box(Modifier.height((textSp * block.scale).sp.value.dp + 4.dp), contentAlignment = Alignment.Center) { PageDotsRow(pages!!, small = true) }
                 } else {
-                    Icon(Icons.Rounded.Search, null, tint = t.text, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Search", color = t.text, fontFamily = t.bodyFont, fontSize = (15 * block.scale).sp)
+                    Icon(Icons.Rounded.Search, null, tint = t.text, modifier = Modifier.size(if (ios) 14.dp else 16.dp))
+                    Spacer(Modifier.width(if (ios) 5.dp else 6.dp))
+                    Text("Search", color = t.text, fontFamily = t.bodyFont, fontSize = (textSp * block.scale).sp)
                 }
             }
         }
         "material" -> Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(t.opaqueSurface()).then(click)
+            Modifier.then(materialSearchFrame()).fillMaxWidth().clip(RoundedCornerShape(50)).background(t.opaqueSurface()).then(click)
                 .padding(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -423,6 +427,7 @@ private fun RoundBtn(icon: ImageVector, size: Dp, tint: Color, bg: Color, onClic
 @Composable
 fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp, skip: Set<String> = emptySet()) {
     val t = LocalNolxTheme.current
+    val grid = com.nolx.launcher.ui.components.LocalPhoneGrid.current
     val state = LocalLauncher.current
     val labels = LocalLabels.current
     val cols = block.columns.coerceIn(1, 7)
@@ -462,11 +467,12 @@ fun FavoritesBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp, skip: S
                 }
             }
         }
-        else -> NPanel(Modifier.fillMaxWidth(), enabled = block.panel, padding = androidx.compose.foundation.layout.PaddingValues(6.dp)) {
+        else -> NPanel(Modifier.fillMaxWidth(), enabled = block.panel, padding = androidx.compose.foundation.layout.PaddingValues(if (grid != null && !block.panel) 0.dp else 6.dp)) {
             Column {
                 for (rowApps in list.chunked(cols)) {
-                    Row(Modifier.fillMaxWidth()) {
-                        for (a in rowApps) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    // Real phone grid: rows exactly the phone's distance apart.
+                    Row(if (grid != null && !block.panel) Modifier.fillMaxWidth().height(grid.rowPitch) else Modifier.fillMaxWidth()) {
+                        for (a in rowApps) Box(Modifier.weight(1f), contentAlignment = if (grid != null) Alignment.TopCenter else Alignment.Center) {
                             AppIcon(a, size = iconSize * block.scale, showLabel = block.showLabels)
                         }
                         repeat(cols - rowApps.size) { Spacer(Modifier.weight(1f)) }
@@ -486,6 +492,33 @@ fun DockBlock(block: HomeBlock, apps: List<AppEntry>, iconSize: Dp) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             for (a in list.take(cols)) AppIcon(a, size = iconSize * block.scale, showLabel = block.showLabels, labelSize = 11.sp)
         }
+    }
+    val grid = com.nolx.launcher.ui.components.LocalPhoneGrid.current
+    if (grid != null && grid.hasDockPlatter && block.style == "glass") {
+        // iPhone (iOS 26): a glass platter close to the screen edges, icons a fixed distance apart in the middle.
+        val shape = com.nolx.launcher.ui.components.ContinuousShape(grid.dockRadius)
+        Box(
+            Modifier.bleed((grid.edge - grid.dockSide).coerceAtLeast(0.dp)).fillMaxWidth().height(grid.dockHeight)
+                .clip(shape).background(frostColor(t))
+                .border(0.5.dp, Color.White.copy(alpha = if (t.isLight) 0.6f else 0.18f), shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                for (a in list.take(cols)) Box(Modifier.width(grid.dockPitch), contentAlignment = Alignment.Center) {
+                    AppIcon(a, size = iconSize * block.scale, showLabel = block.showLabels, labelSize = 11.sp)
+                }
+            }
+        }
+        return
+    }
+    if (grid != null && block.style == "flat") {
+        // Galaxy: no background, icons spread over equal slots across the screen.
+        Row(Modifier.bleed((grid.edge - grid.dockSide).coerceAtLeast(0.dp)).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            for (a in list.take(cols)) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                AppIcon(a, size = iconSize * block.scale, showLabel = block.showLabels, labelSize = 11.sp)
+            }
+        }
+        return
     }
     when (block.style) {
         "flat" -> row()
@@ -737,4 +770,15 @@ private fun tileColor(bmp: androidx.compose.ui.graphics.ImageBitmap?, accent: Co
     } catch (_: Exception) {
         fallback
     }
+}
+
+/** Galaxy (One UI): the search bar lines up with the outer edges of the icons, as on a Samsung phone. */
+@Composable
+private fun materialSearchFrame(): Modifier {
+    val g = com.nolx.launcher.ui.components.LocalPhoneGrid.current ?: return Modifier
+    if (g.grid.id != "galaxy") return Modifier
+    // The page already has the grid's edge padding; add the space between a cell's edge and its icon.
+    val cell = (1f - 2f * g.grid.edge) / 4f
+    val inset = ((cell - g.grid.icon) / 2f * g.widthDp).dp
+    return Modifier.padding(horizontal = inset.coerceAtLeast(0.dp))
 }

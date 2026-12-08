@@ -496,7 +496,21 @@ fun IconsScreen(settings: LauncherSettings, apps: List<AppEntry>, nav: Nav) {
             }
         }
         section(if (Edition.full) "Size & badges" else "Size")
-        item { SliderRow("Icon size", settings.iconSize.toFloat(), 36f..76f, label = { "${it.toInt()} dp" }) { v -> repo.update { it.copy(iconSize = v.toInt()) } } }
+        item {
+            ChipsRow("Real phone proportions", com.nolx.launcher.data.PhoneGrids.all, settings.phoneGrid) { v -> repo.update { it.copy(phoneGrid = v) } }
+        }
+        if (settings.phoneGrid.isNotEmpty()) {
+            item {
+                InfoText(
+                    "Icon size, spacing, app names and the dock are measured from a real " +
+                        (if (settings.phoneGrid == "iphone") "iPhone (iOS 26): icons are 16% of the screen width, 4 columns, a glass dock near the edges."
+                        else "Galaxy (One UI): icons are 16% of the screen width, 4 columns, small names, and a dock with no background.") +
+                        " Choose Off to set the icon size yourself.",
+                )
+            }
+        } else {
+            item { SliderRow("Icon size", settings.iconSize.toFloat(), 36f..76f, label = { "${it.toInt()} dp" }) { v -> repo.update { it.copy(iconSize = v.toInt()) } } }
+        }
         if (Edition.full) item { SwitchRow("Notification badges", "Count bubbles on apps with notifications (needs notification access)", settings.showBadges) { on -> repo.update { it.copy(showBadges = on) } } }
         section("Icon pack")
         item {

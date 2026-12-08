@@ -50,6 +50,10 @@ data class LauncherSettings(
     val todayBlocks: List<HomeBlock> = Presets.today(),
     /** Features that also show over other apps (island, camera ring, edge panel, edge lighting). */
     val overlays: OverlayConfig = OverlayConfig(),
+    /** "iphone" or "galaxy": icon size, grid, labels and dock measured from that phone ("" = free layout). */
+    val phoneGrid: String = "",
+    /** Set once older iPhone/Galaxy setups have been moved to the measured proportions. */
+    val phoneGridMigrated: Boolean = true,
     // ---- Drawer ----
     val drawer: DrawerConfig = DrawerConfig(),
     // ---- Gestures ----
@@ -293,7 +297,7 @@ object Presets {
     fun island() = listOf(
         b(BlockType.SPACER) { copy(heightDp = 10) },
         b(BlockType.CLOCK, "pair"),
-        b(BlockType.SPACER) { copy(heightDp = 18) },
+        b(BlockType.SPACER) { copy(heightDp = 0) },
         b(BlockType.FAVORITES, "grid") { copy(columns = 4, rows = 4, panel = false) },
         b(BlockType.SPACER) { copy(heightDp = 0) },
         b(BlockType.SEARCH, "island") { copy(align = Align.CENTER, pinned = true) },

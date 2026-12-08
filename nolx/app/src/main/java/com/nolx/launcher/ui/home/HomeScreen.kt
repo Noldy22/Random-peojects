@@ -235,7 +235,7 @@ fun HomeScreen(
             } else {
                 Column(
                     Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)
-                        .padding(horizontal = settings.homePaddingDp.dp, vertical = 8.dp),
+                        .padding(horizontal = com.nolx.launcher.ui.components.LocalPhoneGrid.current?.edge ?: settings.homePaddingDp.dp, vertical = 8.dp),
                 ) {
                     banners()
                     BlockList(settings.homeBlocks.filter { it.enabled && (Edition.full || it.type != BlockType.MUSIC) }, apps, settings)

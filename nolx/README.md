@@ -128,8 +128,19 @@ Every layout has fuzzy search (type initials like `ig` for Instagram), a calcula
 
 **Icons**
 - Styles: original, themed (tinted), neon outline, mono, and iPhone-style Liquid Glass and Clear glass.
-- Shapes: system, squircle, circle, rounded, square, hexagon, teardrop.
+- Shapes: system, iPhone, Galaxy, squircle, circle, rounded, square, hexagon, teardrop.
+  - **iPhone** is Apple's smooth "continuous" corner, with the corner taking up 26.2% of the icon, as on iOS 26.
+  - **Galaxy** is Samsung's One UI rounded square (a superellipse with exponent 2.71).
 - Adjustable size, notification dots (Full), and support for icon packs from the Play Store.
+- **Real phone proportions** (Settings → Icons): the iPhone and Galaxy styles size and space everything as a share of your screen width, using measurements from real phones. You can turn it off to set the size yourself.
+
+  | | iPhone (iOS 26) | Galaxy (One UI 8.5) |
+  |---|---|---|
+  | Icon width | 15.9% of the screen | 16% of the screen |
+  | Grid | 4 columns, 25.2% row spacing | 4 columns, 26% row spacing |
+  | Labels | 12 sp | 11.5 sp |
+  | Widgets | Two small square widgets, each 2 rows tall, names underneath | Big clock and date |
+  | Dock | Frosted panel, 27.8% tall, rounded corners | No panel, icons in line with the grid |
 
 **Gestures**
 Swipe up, down, left, right, and double-tap can each do any of these: open the drawer, search, notifications, quick settings, flashlight, camera, assistant, any app, and more. The Full edition adds lock, recents, screenshot and power menu.

@@ -49,6 +49,8 @@ data class IconSpec(
 object IconShapes {
     val all = listOf(
         "system" to "System",
+        "ios" to "iPhone",
+        "oneui" to "Galaxy",
         "squircle" to "Squircle",
         "circle" to "Circle",
         "rounded" to "Rounded square",
@@ -62,6 +64,8 @@ object IconShapes {
         val r = RectF(0f, 0f, size, size)
         when (shape) {
             "circle" -> p.addOval(r, Path.Direction.CW)
+            "ios" -> PhoneShapes.continuous(p, 0f, 0f, size, size, size * PhoneShapes.IOS26_RADIUS)
+            "oneui" -> PhoneShapes.superellipse(p, size, PhoneShapes.ONEUI_EXPONENT)
             "rounded" -> p.addRoundRect(r, size * 0.24f, size * 0.24f, Path.Direction.CW)
             "square" -> p.addRoundRect(r, size * 0.06f, size * 0.06f, Path.Direction.CW)
             "teardrop" -> {

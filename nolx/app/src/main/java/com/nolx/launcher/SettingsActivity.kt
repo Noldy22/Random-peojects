@@ -98,11 +98,13 @@ class SettingsActivity : ComponentActivity() {
             val density = LocalDensity.current
 
             // Keep icon style in sync even if the home screen isn't running.
-            LaunchedEffect(settings.iconStyle, settings.iconShape, settings.iconPack, settings.iconSize, theme) {
+            val widthDp = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / settings.uiScale.coerceAtLeast(0.5f)
+            val iconDp = com.nolx.launcher.data.PhoneGrids.effectiveIconSize(settings, widthDp)
+            LaunchedEffect(settings.iconStyle, settings.iconShape, settings.iconPack, iconDp, theme) {
                 app.icons.setSpec(
                     IconSpec(
                         style = settings.iconStyle, shape = settings.iconShape,
-                        sizePx = (settings.iconSize * density.density * settings.uiScale).toInt().coerceIn(64, 256),
+                        sizePx = (iconDp * density.density * settings.uiScale).toInt().coerceIn(64, 256),
                         accent = theme.accent.toArgb(), surface = theme.opaqueSurface().toArgb(), pack = settings.iconPack,
                     ),
                 )

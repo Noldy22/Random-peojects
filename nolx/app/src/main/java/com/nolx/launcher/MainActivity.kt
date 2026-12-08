@@ -63,7 +63,16 @@ class MainActivity : ComponentActivity() {
         val app = nolx
 
         setContent {
-            val settings by app.settings.settings.collectAsStateWithLifecycle()
+            val stored by app.settings.settings.collectAsStateWithLifecycle()
+            // iPhone / Galaxy styles: icon size and grid measured from the real phone, for this screen's width.
+            val widthDp = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / stored.uiScale.coerceAtLeast(0.5f)
+            val phoneGrid = com.nolx.launcher.data.PhoneGrids.of(stored.phoneGrid)
+            val settings = remember(stored, widthDp) {
+                if (phoneGrid == null) stored else stored.copy(iconSize = com.nolx.launcher.data.PhoneGrids.iconSizeDp(phoneGrid, widthDp))
+            }
+            val gridMetrics = remember(phoneGrid, widthDp, settings.iconSize) {
+                phoneGrid?.let { com.nolx.launcher.ui.components.PhoneGridMetrics(it, widthDp, settings.iconSize) }
+            }
             val allApps by app.apps.apps.collectAsStateWithLifecycle()
             val usage by app.settings.usage.collectAsStateWithLifecycle()
             val badges by NotificationState.badges.collectAsStateWithLifecycle()
@@ -114,6 +123,7 @@ class MainActivity : ComponentActivity() {
                 LocalIconGeneration provides gen,
                 LocalBadges provides if (settings.showBadges) badges else emptyMap(),
                 LocalLabels provides labels,
+                com.nolx.launcher.ui.components.LocalPhoneGrid provides gridMetrics,
             ) {
                 NolxThemeProvider(theme) {
                     HomeScreen(settings, allApps, drawerData, isDefault, app.recoveredFromCrash)

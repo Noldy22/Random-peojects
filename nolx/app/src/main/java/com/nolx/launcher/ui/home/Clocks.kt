@@ -193,8 +193,15 @@ fun ClockBlock(block: HomeBlock) {
             // iPhone home screen: a small Calendar widget and a small Clock widget side by side.
             val loc = java.util.Locale.getDefault()
             val alarm = rememberNextAlarm(now)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-                SmallWidget(Modifier.weight(1f), block.panel) {
+            val grid = com.nolx.launcher.ui.components.LocalPhoneGrid.current
+            // iPhone: two small widgets, each 41% of the screen width, lined up with the icon grid.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = grid?.let { (it.widgetSide - it.edge).coerceAtLeast(0.dp) } ?: 0.dp)
+                    // On iOS a widget takes exactly two rows of icons, its name included.
+                    .then(if (grid != null) Modifier.height(grid.rowPitch * 2) else Modifier),
+                horizontalArrangement = Arrangement.spacedBy(grid?.widgetGap ?: 22.dp),
+            ) {
+                SmallWidget(Modifier.weight(1f), block.panel, if (grid != null) "Calendar" else null) {
                     Column(Modifier.fillMaxSize().padding(16.dp)) {
                         Text(java.text.SimpleDateFormat("EEEE", loc).format(cal.time).uppercase(), color = Color(0xFFFF453A),
                             fontFamily = t.bodyFont, fontWeight = FontWeight.SemiBold, fontSize = (12 * sc).sp, letterSpacing = 0.3.sp)
@@ -206,7 +213,7 @@ fun ClockBlock(block: HomeBlock) {
                         if (alarm != null) Text(alarm, color = t.text, fontFamily = t.bodyFont, fontWeight = FontWeight.SemiBold, fontSize = (13 * sc).sp)
                     }
                 }
-                SmallWidget(Modifier.weight(1f), block.panel) {
+                SmallWidget(Modifier.weight(1f), block.panel, if (grid != null) "Clock" else null) {
                     Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) { IosClockFace(h24, m, s) }
                 }
             }
@@ -257,13 +264,24 @@ fun ClockBlock(block: HomeBlock) {
 
 /** Square card like an iOS small widget (frosted, 22dp corners). */
 @Composable
-private fun SmallWidget(modifier: Modifier, panel: Boolean, content: @Composable () -> Unit) {
+private fun SmallWidget(modifier: Modifier, panel: Boolean, name: String? = null, content: @Composable () -> Unit) {
     val t = LocalNolxTheme.current
-    val shape = RoundedCornerShape(24.dp)
-    Box(
-        modifier.aspectRatio(1f).clip(shape)
-            .then(if (panel) Modifier.background(frostColor(t)).border(0.5.dp, Color.White.copy(alpha = if (t.isLight) 0.5f else 0.14f), shape) else Modifier),
-    ) { content() }
+    val grid = com.nolx.launcher.ui.components.LocalPhoneGrid.current
+    val shape = if (grid != null) com.nolx.launcher.ui.components.ContinuousShape(grid.widgetRadius) else RoundedCornerShape(24.dp)
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(1f).clip(shape)
+                .then(if (panel) Modifier.background(frostColor(t)).border(0.5.dp, Color.White.copy(alpha = if (t.isLight) 0.5f else 0.14f), shape) else Modifier),
+        ) { content() }
+        if (name != null) {
+            // The widget's name underneath, like an app name.
+            Spacer(Modifier.height(grid?.labelGap?.plus(3.dp) ?: 8.dp))
+            Text(
+                name, color = t.text, fontFamily = t.bodyFont, fontSize = grid?.label ?: 12.sp, maxLines = 1,
+                style = androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = if (t.isLight) 0f else 0.6f), androidx.compose.ui.geometry.Offset(0f, 1f), 4f)),
+            )
+        }
+    }
 }
 
 /** The next alarm today or tomorrow, as "7:00 AM", or null. */

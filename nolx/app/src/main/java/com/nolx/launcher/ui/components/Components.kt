@@ -260,12 +260,13 @@ fun AppIcon(
             }
         }
         if (showLabel) {
-            Spacer(Modifier.height(5.dp))
+            val grid = LocalPhoneGrid.current
+            Spacer(Modifier.height(grid?.labelGap ?: 5.dp))
             Text(
                 text = if (t.uppercaseLabels) label.uppercase() else label,
                 color = labelColor ?: t.text,
                 fontFamily = t.bodyFont,
-                fontSize = labelSize,
+                fontSize = grid?.label ?: labelSize,
                 letterSpacing = if (t.uppercaseLabels) 0.6.sp else 0.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

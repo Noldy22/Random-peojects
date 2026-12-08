@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 
 class SettingsRepository(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("nolx_settings", Context.MODE_PRIVATE)
@@ -96,7 +97,10 @@ class SettingsRepository(context: Context) {
         }
 
         fun decode(raw: String): LauncherSettings? = try {
-            json.decodeFromString(LauncherSettings.serializer(), raw).sanitized()
+            val s = json.decodeFromString(LauncherSettings.serializer(), raw)
+            // Settings saved by v1.6 or older have no phoneGridMigrated key yet.
+            val legacy = !json.parseToJsonElement(raw).jsonObject.containsKey("phoneGridMigrated")
+            (if (legacy) s.copy(phoneGridMigrated = false) else s).sanitized()
         } catch (_: Exception) {
             null
         }
@@ -115,14 +119,30 @@ fun LauncherSettings.sanitized(): LauncherSettings = copy(
         backgroundAlpha = drawer.backgroundAlpha.coerceIn(0f, 1f),
     ),
     overlays = overlays.copy(panelY = overlays.panelY.coerceIn(0.05f, 0.85f)),
+    phoneGrid = (if (!phoneGridMigrated) {
+        // v1.6 and older: the iPhone and Galaxy styles had no measured grid yet.
+        when (styleId) { "island" -> "iphone"; "oneui" -> "galaxy"; else -> phoneGrid }
+    } else phoneGrid).takeIf { PhoneGrids.of(it) != null } ?: "",
+    iconShape = if (!phoneGridMigrated && iconShape == "squircle") {
+        when (styleId) { "island" -> "ios"; "oneui" -> "oneui"; else -> iconShape }
+    } else iconShape,
+    phoneGridMigrated = true,
     pages = pages.copy(
         appPages = pages.appPages.coerceIn(0, 8),
         columns = pages.columns.coerceIn(3, 6),
         rows = pages.rows.coerceIn(3, 8),
     ),
-    homeBlocks = homeBlocks.map { it.clamped() }.distinctBy { it.id },
+    homeBlocks = migrateIphoneGap().map { it.clamped() }.distinctBy { it.id },
     todayBlocks = todayBlocks.map { it.clamped() }.distinctBy { it.id }.filter { b -> homeBlocks.none { it.id == b.id } },
 )
+
+/** v1.6 and older: the iPhone widgets now take two full icon rows themselves, so the gap under them goes. */
+private fun LauncherSettings.migrateIphoneGap(): List<HomeBlock> =
+    if (phoneGridMigrated || styleId != "island") homeBlocks
+    else homeBlocks.mapIndexed { i, b ->
+        val prev = homeBlocks.getOrNull(i - 1)
+        if (b.type == BlockType.SPACER && b.heightDp == 18 && prev?.type == BlockType.CLOCK && prev.style == "pair") b.copy(heightDp = 0) else b
+    }
 
 private fun HomeBlock.clamped() = copy(
     columns = columns.coerceIn(1, 7),

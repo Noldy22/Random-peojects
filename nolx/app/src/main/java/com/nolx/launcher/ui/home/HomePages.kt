@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -105,7 +107,9 @@ fun PagedHome(
     val t = LocalNolxTheme.current
     val labels = LocalLabels.current
     val cfg = settings.pages
-    val pad = settings.homePaddingDp.dp
+    val grid = com.nolx.launcher.ui.components.LocalPhoneGrid.current
+    // With a phone grid the page edges are the real phone's, so icons line up with its columns.
+    val pad = grid?.edge ?: settings.homePaddingDp.dp
 
     val onHome = remember(settings.homeBlocks, apps) { homeAppKeys(settings.homeBlocks, apps) }
     val pageApps = remember(data, onHome, cfg.sort, cfg.removed, labels) {
@@ -209,7 +213,8 @@ fun PagedHome(
                         val slice = if (start < pageApps.size) pageApps.subList(start, min(pageApps.size, start + perPage)) else emptyList()
                         AppsPage(slice, cfg.columns, cfg.rows, settings.iconSize, cfg.showLabels,
                             Modifier.windowInsetsPadding(WindowInsets.statusBars)
-                                .padding(horizontal = (pad - 8.dp).coerceAtLeast(0.dp)).padding(top = 14.dp, bottom = footer + 6.dp))
+                                .padding(horizontal = if (grid != null) pad else (pad - 8.dp).coerceAtLeast(0.dp))
+                                .padding(top = 14.dp, bottom = footer + 6.dp))
                     }
                     PageKind.Library -> Box(Modifier.fillMaxSize().background(t.background.copy(alpha = 0.35f))) {
                         AppLibrary(state, data, Modifier.windowInsetsPadding(WindowInsets.systemBars).padding(top = 10.dp))
@@ -223,8 +228,8 @@ fun PagedHome(
                     Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                         .graphicsLayer { alpha = footerAlpha }
                         .onSizeChanged { footerPx = it.height }
-                        .windowInsetsPadding(WindowInsets.navigationBars)
-                        .padding(horizontal = pad).padding(bottom = 8.dp),
+                        .then(footerBottom(grid))
+                        .padding(horizontal = pad),
                 ) {
                     if (dotsRow) Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) { PageDotsRow(info) }
                     BlockList(pinned, apps, settings)
@@ -236,6 +241,26 @@ fun PagedHome(
 
 @Composable
 private fun AppsPage(slice: List<AppEntry>, cols: Int, rows: Int, iconSizeDp: Int, showLabels: Boolean, modifier: Modifier) {
+    val grid = com.nolx.launcher.ui.components.LocalPhoneGrid.current
+    if (grid != null) {
+        // Real phone spacing: rows a fixed distance apart from the top, like iOS and One UI.
+        BoxWithConstraints(modifier.fillMaxSize()) {
+            val pitch = if (grid.rowPitch * rows <= maxHeight) grid.rowPitch else maxHeight / rows
+            Column(Modifier.fillMaxWidth()) {
+                for (r in 0 until rows) {
+                    Row(Modifier.height(pitch).fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                        for (c in 0 until cols) {
+                            val idx = r * cols + c
+                            Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                                if (idx < slice.size) AppIcon(slice[idx], size = iconSizeDp.dp, showLabel = showLabels)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val rowH = maxHeight / rows
         val labelSpace = if (showLabels) 30.dp else 10.dp
@@ -252,5 +277,19 @@ private fun AppsPage(slice: List<AppEntry>, cols: Int, rows: Int, iconSizeDp: In
                 }
             }
         }
+    }
+}
+
+/**
+ * Space under the dock. iPhone: the dock sits 3.3% of the screen width above the bottom edge
+ * (over the gesture bar, as on iOS); with on-screen navigation buttons it stays above them.
+ */
+@Composable
+private fun footerBottom(grid: com.nolx.launcher.ui.components.PhoneGridMetrics?): Modifier {
+    val nav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    return if (grid != null && grid.hasDockPlatter && nav < 32.dp) {
+        Modifier.padding(bottom = maxOf(grid.dockBottom, 10.dp))
+    } else {
+        Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 8.dp)
     }
 }

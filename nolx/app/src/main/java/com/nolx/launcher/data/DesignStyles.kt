@@ -28,6 +28,8 @@ data class DesignStyle(
     val drawerRows: Int = 6,
     /** What this style shows over other apps when the user allows it. */
     val overlays: OverlayConfig = OverlayConfig(),
+    /** Exact proportions of a real phone's home screen, see [PhoneGrids]. */
+    val phoneGrid: String = "",
 )
 
 object DesignStyles {
@@ -35,12 +37,12 @@ object DesignStyles {
         DesignStyle("neon", "Neon HUD", "Cyberpunk dashboard with live system stats", "neon", "hud",
             "themed", "squircle", 54, "pages", 4, true, 0.3f, "scanlines", "neon_grid", overlays = OverlayConfig(ring = true, edgeLighting = true)),
         DesignStyle("island", "iPhone", "Dynamic Island, swipe-able pages, Today view, App Library, glass dock", "island", "island",
-            "glass", "squircle", 60, "library", 4, false, 0f, "none", "island_flow", drawerAlpha = 0.45f, blurDrawer = true,
+            "glass", "ios", 70, "library", 4, false, 0f, "none", "island_flow", drawerAlpha = 0.45f, blurDrawer = true,
             pages = PagesConfig(enabled = true, today = true, library = true, appPages = 2, columns = 4, rows = 6, indicator = "auto"),
-            dynamicIsland = true, overlays = OverlayConfig(island = true)),
+            dynamicIsland = true, overlays = OverlayConfig(island = true), phoneGrid = "iphone"),
         DesignStyle("oneui", "Galaxy", "Samsung One UI: big clock, home pages, dock and page dots", "oneui", "oneui",
-            "original", "squircle", 58, "pages", 4, true, 0.05f, "none", "oneui_bloom", drawerAlpha = 0.55f, blurDrawer = true,
-            pages = PagesConfig(enabled = true, today = false, library = false, appPages = 2, columns = 4, rows = 6, indicator = "dots"), overlays = OverlayConfig(edgePanel = true, edgeLighting = true)),
+            "original", "oneui", 70, "pages", 4, true, 0.05f, "none", "oneui_bloom", drawerAlpha = 0.55f, blurDrawer = true,
+            pages = PagesConfig(enabled = true, today = false, library = false, appPages = 2, columns = 4, rows = 6, indicator = "dots"), overlays = OverlayConfig(edgePanel = true, edgeLighting = true), phoneGrid = "galaxy"),
         DesignStyle("pixel", "Pixel", "Clean Material You, colours from the wallpaper", "you", "pixel",
             "original", "circle", 56, "pages", 5, false, 0.05f, "none", "you_sage",
             pages = PagesConfig(enabled = true, today = true, library = false, appPages = 1, columns = 5, rows = 5, indicator = "dots")),
@@ -87,6 +89,7 @@ object DesignStyles {
             todayBlocks = Presets.today(),
             pages = style.pages.copy(removed = s.pages.removed),
             dynamicIsland = style.dynamicIsland,
+            phoneGrid = style.phoneGrid,
             overlays = if (everywhere) {
                 s.overlays.copy(island = style.overlays.island, ring = style.overlays.ring,
                     edgePanel = style.overlays.edgePanel, edgeLighting = style.overlays.edgeLighting)

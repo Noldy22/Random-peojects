@@ -58,6 +58,21 @@ class LogicTest {
     }
 
     @Test
+    fun phoneGridMigration() {
+        val old = LauncherSettings(styleId = "island", iconShape = "squircle", homeBlocks = Presets.music())
+        val enc = SettingsRepository.json.encodeToString(LauncherSettings.serializer(), old)
+        // v1.6 files have no phoneGridMigrated key: they get the measured iPhone grid and shape.
+        val legacy = SettingsRepository.decode(enc.replace("\"phoneGridMigrated\":true,", ""))!!
+        assertTrue(enc.contains("\"phoneGridMigrated\":true,"))
+        assertEquals("iphone", legacy.phoneGrid)
+        assertEquals("ios", legacy.iconShape)
+        // Once migrated, turning the grid off sticks.
+        val off = legacy.copy(phoneGrid = "")
+        val again = SettingsRepository.decode(SettingsRepository.json.encodeToString(LauncherSettings.serializer(), off))!!
+        assertEquals("", again.phoneGrid)
+    }
+
+    @Test
     fun blockOps() {
         var s = LauncherSettings(homeBlocks = Presets.hud())
         val clock = s.homeBlocks.first { it.type == BlockType.CLOCK }

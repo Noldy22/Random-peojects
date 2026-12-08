@@ -383,6 +383,26 @@ class UiSmokeTest {
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], application = NolxApp::class)
 class IconRenderTest {
+
+    /** The iPhone and Galaxy outlines, drawn by the app itself, saved for checking against the real phones. */
+    @Test
+    fun phoneShapesMatchMeasurements() {
+        val out = File(System.getProperty("user.dir") ?: ".", "build/screens").apply { mkdirs() }
+        val size = 512
+        for (id in listOf("ios", "oneui")) {
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            Canvas(bmp).drawPath(com.nolx.launcher.data.IconShapes.path(id, size.toFloat()), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.BLACK })
+            File(out, "shape_$id.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            var filled = 0.0
+            val px = IntArray(size * size)
+            bmp.getPixels(px, 0, size, 0, 0, size, size)
+            for (p in px) filled += (p ushr 24) / 255.0
+            val area = filled / (size * size)
+            // Reference areas of the fitted outlines: Apple continuous corner r = 26.2%, Samsung superellipse n = 2.71.
+            val expected = if (id == "ios") 0.9381 else 0.8632
+            org.junit.Assert.assertEquals("area of $id", expected, area, 0.004)
+        }
+    }
     @Test
     fun rendersEveryStyleAndShape() {
         org.robolectric.shadows.ShadowLog.stream = System.out
